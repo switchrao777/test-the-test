@@ -107,7 +107,8 @@ def test_the_benchmark_saves_every_case_and_carries_on(tmp_path, monkeypatch):
         return await solve(case, mode, Scripted(model="scripted", case=case))
 
     go = lambda: asyncio.run(harness.bench("t", lambda s: Case(s, 3), patchy, "test_my_checks", 2))
-    go()
+    with pytest.raises(SystemExit):
+        go()
     left["calls"] = 99
     go()
     rows = (tmp_path / "results" / f"t_{harness.MODEL}.csv").read_text().splitlines()

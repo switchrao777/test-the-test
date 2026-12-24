@@ -5,6 +5,7 @@
   gate    the same, and its final answer is blocked until the test has been shown able to fail
 """
 import csv
+import logging
 import os
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from google.adk.models import Gemini
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
+logging.getLogger("google_adk").setLevel(logging.CRITICAL)    # errors are reported once, by bench()
 MODES = ("plain", "tool", "gate")
 MODEL = os.environ.get("MODEL", "gemini-flash-latest")
 FIELDS = ("seed", "mode", "truth", "outcome", "blocked", "tested_its_test", "calls", "model")
@@ -64,9 +66,13 @@ async def bench(name, make, solve, test_tool, cases):
                 try:
                     said = await solve(case, mode)
                 except Exception as e:
-                    print(f"\nStopped at case {seed} ({mode}): {str(e)[:300]}\n"
+                    why = str(e).split("\n")[0][:200]
+                    if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
+                        why = "Google did not accept that API key. Check it and try again."
+                    summary(path)
+                    print(f"\nStopped at case {seed} ({mode}): {why}\n"
                           "Finished cases are saved. Run the same command again to carry on.")
-                    return summary(path)
+                    raise SystemExit(1)
                 row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked, test_tool in case.calls,
                                         " ".join(case.calls), case.model)))
                 w.writerow(row)
