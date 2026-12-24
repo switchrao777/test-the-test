@@ -161,6 +161,30 @@ def second_figure():
     save(fig, "fig2_unseen_driver_and_gate")
 
 
+def drift_figure():
+    rows = [[float(x) for x in r] for r in list(csv.reader(open(R / "drift.csv")))[1:]]
+    x = np.arange(len(rows))
+    fig, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot([-0.3, len(rows) - 0.95], [5, 5], color=SOFT, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
+    ax.text(len(rows) - 0.82, 5, "5%: a sound test", color=SOFT, fontsize=8, va="center")
+    for k, (name, style, mark) in enumerate((("Usual test", "-", "o"), ("Separate blocks", "--", "s"),
+                                             ("Rolled in time", ":", "D"))):
+        y = [r[k + 1] for r in rows]
+        ax.plot(x, y, style, color=ORANGE, lw=2)
+        ax.plot(x, y, mark, color=ORANGE if k == 0 else "white", mec=ORANGE, mew=1.5, ms=6 if mark != "D" else 5.5)
+        ax.text(x[-1] + 0.18, y[-1], name, va="center", fontsize=8.5)
+    ax.set(xlim=(-0.3, len(x) + 1.0), ylim=(-3, 106), xticks=x, yticks=(0, 25, 50, 75, 100),
+           xlabel="How many samples back each value remembers (simulated, 360 samples)")
+    ax.set_xticklabels([f"{r[0]:.0f}" for r in rows])
+    ax.set_yticklabels([f"{k}%" for k in (0, 25, 50, 75, 100)])
+    ax.xaxis.set_label_coords(0.42, -0.13)
+    ax.set_title("False alarms when signal and outcome are unrelated but drift", loc="left", fontsize=9.5, fontweight="bold")
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    clean(ax)
+    fig.subplots_adjust(left=0.09, right=0.99, top=0.90, bottom=0.15)
+    save(fig, "fig3_drift_simulation")
+
+
 def save(fig, name):
     out = HERE / "figures"
     out.mkdir(exist_ok=True)
@@ -173,3 +197,4 @@ def save(fig, name):
 if __name__ == "__main__":
     main_figure()
     second_figure()
+    drift_figure()

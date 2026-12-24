@@ -16,7 +16,11 @@ Here the signal comes from one person and the outcome from another. Nothing real
 | Brain waves to the 90 s average reaction | 77% | 85% |
 | Wristband to blood sugar (16 people) | 92%, or 100% with nearest neighbours | |
 
-It is not one weak model. A pretrained EEG model (CBraMod) says yes to 50 to 58% of impossible pairs on the 90 s average, and a small network trained from scratch to 78 to 91%. Random numbers in place of the signal give 4 to 6%, so the code is sound. The cause is slow drift: both people change over the hour, and shuffling destroys that.
+It is not one weak model. A pretrained EEG model (CBraMod) says yes to 50 to 58% of impossible pairs on the 90 s average, and a small network trained from scratch to 78 to 91%. Random numbers in place of the signal give 4 to 6%, so the code is sound.
+
+The cause is slow drift: both people change over the hour, and shuffling destroys that. In simulation, unrelated signals with no drift give 2% false alarms. If each value remembers three samples back it is 87%, and at ten samples 100% (`drift.py`).
+
+![False alarms against drift](figures/fig3_drift_simulation.png)
 
 ## The fix
 
