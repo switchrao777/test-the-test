@@ -18,6 +18,7 @@ Rules, fixed on 24 Dec 2026 before the first run:
 
     python own_vs_stranger.py drivers data        # or: drivers confirm, drivers data_cbramod,
     python own_vs_stranger.py wristband ridge     #     drivers confirm_cbramod, wristband neighbours
+    python own_vs_stranger.py mouse ridge         # opened only after the rank rule was fixed
 """
 import sys
 from pathlib import Path
@@ -36,6 +37,13 @@ def people(kind, which):
     if kind == "drivers":
         return ({k: (d["driver"], d["t"], d["regions"], {t: d[t] for t in TARGETS}) for k, d in load(which).items()},
                 "ridge", wrong_driver.MIN)
+    if kind == "mouse":
+        wrong_driver.GAP, D = 0.5, {}
+        for f in sorted((HERE / "wrong_mouse" / "data").glob("*.npz")):
+            d = np.load(f)
+            if np.isfinite(d["pupil"]).all() and d["pupil"].std() > 0 and np.isfinite(d["response"]).all():
+                D[f.stem] = (str(d["mouse"]), d["t"], d["F"], {"response": d["response"], "pupil": d["pupil"]})
+        return D, which, 100
     wrong_driver.GAP = 300.0
     D = {f.stem: dict(np.load(f)) for f in sorted((HERE / "wrong_wristband" / "data").glob("*.npz"))}
     return {k: (k, d["t"], d["F"], {"log glucose": np.log(d["glucose"])}) for k, d in D.items()}, which, 500
