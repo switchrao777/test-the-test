@@ -1,0 +1,4 @@
+[confirm_cbramod_ridge_real_before] 35 sessions, 19 drivers
+  90 s before   WRONG 1140 pairs  standard   57% (45-67)   blocked    3% (1-4)   circular   15% (9-21)
+  90 s before   right   35        standard   80%   blocked   20%   circular   46%
+  90 s before   own-brain test: right drivers 23% of 35, false alarms 3%

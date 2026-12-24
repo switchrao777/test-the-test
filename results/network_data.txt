@@ -1,0 +1,5 @@
+[small network trained from scratch, data] share of pairs called significant (5% expected if nothing is there)
+  log reaction  WRONG driver  54 pairs   standard  24%   median R2 -0.029
+  log reaction  right driver  27 pairs   standard  70%   median R2 0.049
+  90 s average  WRONG driver  54 pairs   standard  78%   median R2 0.116
+  90 s average  right driver  27 pairs   standard  96%   median R2 0.239

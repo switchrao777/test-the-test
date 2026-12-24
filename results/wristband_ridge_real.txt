@@ -1,0 +1,3 @@
+[wristband_ridge_real] 16 people
+  WRONG person 210 pairs  standard   92% (87-98)   blocked   14% (4-25)   circular   20% (11-30)   median R2 0.032
+  right person  15        standard  100%   blocked   47%   circular   73%   median R2 0.087

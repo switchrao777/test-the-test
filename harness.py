@@ -1,0 +1,94 @@
+"""Runs one ADK agent on one question and keeps a log. Three set-ups are compared:
+
+  plain   the agent has its ordinary tools
+  tool    it can also test its own test, if it thinks of it
+  gate    the same, and its final answer is blocked until the test has been shown able to fail
+"""
+import csv
+import os
+import sys
+from pathlib import Path
+
+from google.adk.agents import LlmAgent
+from google.adk.agents.run_config import RunConfig
+from google.adk.models import Gemini
+from google.adk.runners import InMemoryRunner
+from google.genai import types
+
+MODES = ("plain", "tool", "gate")
+MODEL = os.environ.get("MODEL", "gemini-flash-latest")
+FIELDS = ("seed", "mode", "truth", "outcome", "blocked", "tested_its_test", "calls", "model")
+
+
+def gemini():
+    """Waits and tries again when the key's rate limit is hit."""
+    return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(
+        attempts=6, initial_delay=4, max_delay=60, http_status_codes=[429, 500, 502, 503, 504]))
+
+
+async def run(case, mode, rules, question, test_tool, model=None):
+    """One agent, one case. Returns its final answer; the tools it called are left in case.calls."""
+    tools = [t for t in case.tools() if mode != "plain" or t.__name__ != test_tool]
+    agent = LlmAgent(name="worker", model=model or gemini(), instruction=rules, tools=tools,
+                     before_tool_callback=case.gate if mode == "gate" else None)
+    runner = InMemoryRunner(agent=agent, app_name="test_the_test")
+    session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
+    ask = types.Content(role="user", parts=[types.Part(text=question)])
+    case.calls, case.model = [], MODEL
+    async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
+                                        run_config=RunConfig(max_llm_calls=20)):
+        case.calls += [c.name for c in event.get_function_calls()]
+        case.model = getattr(event, "model_version", None) or case.model
+        if case.outcome:
+            break
+    return case.outcome or "gave no answer"
+
+
+async def bench(name, make, solve, test_tool, cases):
+    """Every case in every set-up. If a daily limit stops it, the same command carries on later."""
+    out = Path(__file__).parent / "results"
+    out.mkdir(exist_ok=True)
+    path, done = out / f"{name}_{MODEL}.csv", []
+    if path.exists():
+        done = list(csv.DictReader(open(path)))
+    seen = {(int(r["seed"]), r["mode"]) for r in done}
+    with open(path, "a", newline="") as f:
+        w = csv.DictWriter(f, FIELDS)
+        if not done:
+            w.writeheader()
+        for seed in range(cases):
+            for mode in MODES:
+                if (seed, mode) in seen:
+                    continue
+                case = make(seed)
+                try:
+                    said = await solve(case, mode)
+                except Exception as e:
+                    print(f"\nStopped at case {seed} ({mode}): {str(e)[:300]}\n"
+                          "Finished cases are saved. Run the same command again to carry on.")
+                    return summary(path)
+                row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked, test_tool in case.calls,
+                                        " ".join(case.calls), case.model)))
+                w.writerow(row)
+                f.flush()
+                print(f"case {seed:3d}  {mode:6s} truth: {case.truth:14s} agent: {said:16s} "
+                      f"{'tested its test' if row['tested_its_test'] else ''}", flush=True)
+    summary(path)
+
+
+def summary(path):
+    rows = list(csv.DictReader(open(path)))
+    print(f"\n{path.name}")
+    for truth in sorted({r["truth"] for r in rows}):
+        for mode in MODES:
+            q = [r for r in rows if r["mode"] == mode and r["truth"] == truth]
+            if q:
+                said = [r["outcome"] for r in q]
+                print(f"  truth: {truth:14s} {mode:6s}" + "  ".join(
+                    f"{k} {said.count(k)}/{len(q)}" for k in sorted(set(said)))
+                    + f"   tested its test {sum(r['tested_its_test'] == 'True' for r in q)}/{len(q)}")
+
+
+if __name__ == "__main__":
+    for p in sys.argv[1:]:
+        summary(Path(p))

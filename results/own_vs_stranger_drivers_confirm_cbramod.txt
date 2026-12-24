@@ -1,0 +1,7 @@
+[drivers confirm_cbramod]
+  log reaction  R2: own  0.033, strangers -0.077
+    mean: own signal wins for 16 of 19 people, p = 0.00008, false alarms 7%
+    rank: own signal wins for 17 of 19 people, p = 0.00027, false alarms 4%
+  90 s average  R2: own  0.104, strangers -0.015
+    mean: own signal wins for 16 of 19 people, p = 0.00013, false alarms 4%
+    rank: own signal wins for 16 of 19 people, p = 0.00042, false alarms 4%

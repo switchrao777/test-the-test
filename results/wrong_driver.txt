@@ -1,0 +1,7 @@
+27 drivers. Share of pairs each test calls significant (p < 0.05).
+
+                                   pairs    standard     blocked    circular   median R2
+log reaction, WRONG driver           702         25%          6%          8%      -0.068
+log reaction, right driver            27         74%         52%         74%       0.053
+90 s average, WRONG driver           702         77%          6%         19%       0.034
+90 s average, right driver            27        100%         33%         52%       0.147

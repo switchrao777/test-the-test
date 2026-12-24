@@ -1,0 +1,3 @@
+[data_ridge_clock] 27 sessions, 27 drivers
+  log reaction  WRONG  702 pairs  standard   65% (50-78)   blocked   21% (10-32)   circular   28% (16-40)
+  90 s average  WRONG  702 pairs  standard   97% (93-99)   blocked   23% (13-32)   circular   44% (28-60)

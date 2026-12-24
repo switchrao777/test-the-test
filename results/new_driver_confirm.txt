@@ -1,0 +1,8 @@
+[confirm] 22 sessions from 11 drivers have enough alert and drowsy drifts
+balanced accuracy on a driver the model never saw (chance 50%)
+  right brain        70.6%  (64.0 to 76.8)
+  wrong brain        55.7%  (54.2 to 57.0)
+  clock, no brain    67.7%  (58.7 to 76.1)
+  right minus wrong  14.9%  (7.7 to 22.0)
+  right minus clock   2.9%  (-6.6 to 14.5)
+  right brain beats wrong brain in 20 of 22 sessions, and the clock in 11

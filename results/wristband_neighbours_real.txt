@@ -1,0 +1,3 @@
+[wristband_neighbours_real] 16 people
+  WRONG person 210 pairs  standard  100% (100-100)   blocked   12% (3-25)   circular   20% (10-31)   median R2 0.145
+  right person  15        standard  100%   blocked   47%   circular   60%   median R2 0.209

@@ -1,0 +1,3 @@
+[confirm_ridge_clock] 35 sessions, 19 drivers
+  log reaction  WRONG 1140 pairs  standard   81% (68-91)   blocked   24% (14-34)   circular   22% (8-35)
+  90 s average  WRONG 1140 pairs  standard   98% (95-100)   blocked   26% (16-35)   circular   29% (14-43)

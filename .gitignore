@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+wrong_brain/data*/
+wrong_brain/confirm*/
+wrong_brain/raw/
+wrong_wristband/data/
+PAPER_PLAN.md

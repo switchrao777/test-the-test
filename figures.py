@@ -1,0 +1,175 @@
+"""Figures for the write-up, drawn only from the files in results/.
+
+    python figures.py
+"""
+import csv
+import re
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+R = HERE / "results"
+BLUE, ORANGE, INK, SOFT, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 9, "text.color": INK,
+                     "axes.labelcolor": INK, "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": "#c4c4c4",
+                     "pdf.fonttype": 42})
+
+
+def shares(name, target, test):
+    """Percent of wrong pairs called significant, with a driver-resampled 95% interval."""
+    f = R / f"{name}.csv"
+    if not f.exists():
+        return None
+    rows = []
+    for r in csv.DictReader(open(f)):
+        a, b = r.get("a") or r["brain"], r.get("b") or r["reactions"]
+        if a != b and r["target"] == target:
+            rows.append((a[:3], b[:3], r[test] == "True"))
+    who = sorted({x for r in rows for x in r[:2]})
+    ix, hit, n = {w: k for k, w in enumerate(who)}, np.zeros((len(who),) * 2), np.zeros((len(who),) * 2)
+    for a, b, h in rows:
+        hit[ix[a], ix[b]] += h
+        n[ix[a], ix[b]] += 1
+    rng, boot = np.random.default_rng(0), []
+    for _ in range(2000):
+        s = rng.integers(len(who), size=len(who))
+        boot.append(hit[np.ix_(s, s)].sum() / max(n[np.ix_(s, s)].sum(), 1))
+    return (100 * hit.sum() / n.sum(), *(100 * np.percentile(boot, [2.5, 97.5])))
+
+
+def clean(ax):
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(length=0)
+    ax.set_axisbelow(True)
+
+
+def fix_alarms(name, target):
+    """False alarms of the rank version of own_vs_stranger.py."""
+    f = R / f"own_vs_stranger_{name}.txt"
+    part = f.read_text().split(target)[1].split("rank:")[1] if f.exists() else ""
+    return float(re.search(r"false alarms (\d+)%", part).group(1)) if part else None
+
+
+def main_figure():
+    rows = [("The usual test: better than shuffled?", None, None),
+            ("Simple features", "ridge_real", "standard"),
+            ("Same, nearest neighbours", "neighbours_real", "standard"),
+            ("Pretrained EEG model (CBraMod)", "cbramod", "standard"),
+            ("Small network, trained here", "network", "standard"),
+            ("No signal, just the time", "ridge_clock", "standard"),
+            ("No signal, random numbers", "ridge_noise", "standard"),
+            ("Stricter versions, simple features", None, None),
+            ("Outcomes rolled in time", "ridge_real", "circular"),
+            ("Tested on separate blocks of time", "ridge_real", "blocked"),
+            ("The fix, simple features", None, None),
+            ("Better than strangers? (rank)", "fix", None)]
+    fig, axes = plt.subplots(1, 3, figsize=(8.6, 4.9), sharey=True)
+    ys, y = [], 0.0
+    for name, src, _ in rows:
+        y -= 1.0 if src else 1.15
+        ys.append(y)
+    panels = (("log reaction", "Brain waves to\neach reaction time"), ("90 s average", "Brain waves to\n90 s average reaction"),
+              ("log glucose", "Wristband to\nblood sugar"))
+    for ax, (target, title) in zip(axes, panels):
+        ax.axvline(5, color=SOFT, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
+        glucose = target == "log glucose"
+        for (name, src, test), y in zip(rows, ys):
+            if not src:
+                continue
+            sets = (("data", ORANGE, "o", 0),) if glucose else (("data", ORANGE, "o", 0.17), ("confirm", "white", "D", -0.17))
+            for folder, fill, mark, dy in sets:
+                if src == "fix":
+                    v = fix_alarms("wristband_ridge" if glucose else f"drivers_{folder}", target)
+                    s = (v, v, v) if v is not None else None
+                elif glucose:
+                    s = shares(f"wristband_{src}", target, test)
+                else:
+                    s = shares({"cbramod": f"stress_{folder}_cbramod_ridge_real", "network": f"network_{folder}"}.get(
+                        src, f"stress_{folder}_{src}"), target, test)
+                if s:
+                    ax.plot(s[1:], [y + dy] * 2, color=ORANGE, lw=2, solid_capstyle="round", zorder=2)
+                    ax.plot(s[0], y + dy, mark, color=fill, ms=7 if mark == "o" else 5.5, mec=ORANGE, mew=1.5, zorder=3)
+            if glucose and src in ("cbramod", "network"):
+                ax.text(50, y, "not applicable", color=SOFT, fontsize=7.5, ha="center", va="center")
+        ax.set(xlim=(-4, 104), ylim=(ys[-1] - 0.7, -0.5), xticks=(0, 50, 100))
+        ax.set_xticklabels(["0%", "50%", "100%"])
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_title(title, loc="left", fontsize=9.5, fontweight="bold")
+        clean(ax)
+    axes[1].set_xlabel("False alarms: how often the test says yes when the signal comes from the wrong person")
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels([r[0] for r in rows])
+    for lab, r in zip(axes[0].get_yticklabels(), rows):
+        lab.set_fontweight("normal" if r[1] else "bold")
+    axes[0].text(8, ys[0], "5%: a sound test", color=SOFT, fontsize=8, va="center")
+    for c, m, s in ((ORANGE, "o", "27 drivers, first session (left, middle); 16 people (right)"),
+                    ("white", "D", "35 other driving sessions, untouched until the rules were set")):
+        axes[1].plot([], [], m, color=c, ms=6, mec=ORANGE, mew=1.5, label=s)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.008, 0.945), ncol=2,
+               frameon=False, handletextpad=0.2, columnspacing=1.4, fontsize=8.5)
+    fig.text(0.015, 0.955, "A stranger's signals “predict” your behaviour and your blood sugar", fontsize=12.5, fontweight="bold")
+    fig.subplots_adjust(left=0.285, right=0.985, top=0.80, bottom=0.10, wspace=0.13)
+    save(fig, "fig1_impossible_pairs")
+
+
+def second_figure():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    marks = {"right brain": (BLUE, "o"), "wrong brain": (ORANGE, "D"), "clock, no brain": ("#00b894", "s")}
+    for y, folder in ((1, "data"), (0, "confirm")):
+        text = (R / f"new_driver_{folder}.txt").read_text()
+        for dy, (name, (c, m)) in zip((0.2, 0, -0.2), marks.items()):
+            v, lo, hi = map(float, re.search(name + r"\s+([\d.]+)%\s+\(([\d.]+) to ([\d.]+)\)", text).groups())
+            a.plot([lo, hi], [y + dy] * 2, color=c, lw=2, solid_capstyle="round")
+            a.plot(v, y + dy, m, color=c, ms=7, mec="white", mew=1.2)
+    a.axvline(50, color=SOFT, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
+    a.text(49.2, 1.44, "chance", color=SOFT, fontsize=8, va="center", ha="right")
+    a.set(xlim=(38, 82), ylim=(-0.5, 1.58), yticks=(1, 0), xticks=range(40, 81, 10),
+          xlabel="Alert or drowsy: balanced accuracy")
+    a.set_yticklabels(["First\nsessions", "Other\nsessions"])
+    a.set_xticklabels([f"{k}%" for k in range(40, 81, 10)])
+    a.set_title("a  Tested on a driver it never saw", loc="left", fontsize=9.5, fontweight="bold")
+    rows = list(csv.DictReader(open(R / "brain_agent_worker.csv")))
+    y, ys, names = 0.0, [], []
+    for target, label in (("log reaction", "Each reaction"), ("90 s average", "90 s average")):
+        for gate in ("False", "True"):
+            y -= 1.0 if gate == "True" else 1.35
+            v = {same: 100 * np.mean([r["answer"] == "yes" for r in rows if r["target"] == target and r["gate"] == gate
+                                      and r["same_person"] == same]) for same in ("True", "False")}
+            b.plot(list(v.values()), [y] * 2, color="#c4c4c4", lw=2, zorder=1)
+            b.plot(v["True"], y, "o", color=BLUE, ms=7.5, mec="white", mew=1.2)
+            b.plot(v["False"], y, "D", color=ORANGE, ms=6.5, mec="white", mew=1.2)
+            ys.append(y)
+            names.append(f"{label}, {'gate' if gate == 'True' else 'no gate'}")
+    b.set(xlim=(-3, 104), ylim=(y - 0.7, -0.6), yticks=ys, xticks=range(0, 101, 25), xlabel="Studies where the worker claims an effect")
+    b.set_yticklabels(names)
+    b.set_xticklabels([f"{k}%" for k in range(0, 101, 25)])
+    b.set_title("b  With and without the gate", loc="left", fontsize=9.5, fontweight="bold")
+    for ax in (a, b):
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        clean(ax)
+    for name, (c, m) in marks.items():
+        a.plot([], [], m, color=c, ms=6.5, mec="white", label=name.capitalize())
+    fig.legend(*a.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=3, frameon=False,
+               handletextpad=0.2, columnspacing=1.4, fontsize=8.5)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.80, bottom=0.17, wspace=0.62)
+    save(fig, "fig2_unseen_driver_and_gate")
+
+
+def save(fig, name):
+    out = HERE / "figures"
+    out.mkdir(exist_ok=True)
+    fig.savefig(out / f"{name}.png", dpi=220)
+    fig.savefig(out / f"{name}.pdf")
+    plt.close(fig)
+    print("saved", name)
+
+
+if __name__ == "__main__":
+    main_figure()
+    second_figure()

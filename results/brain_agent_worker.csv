@@ -1,0 +1,801 @@
+model,target,gate,same_person,answer,blocked
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,no,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,yes,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,False,True,yes,0
+simple worker,log reaction,False,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,yes,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,no,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,log reaction,True,True,yes,0
+simple worker,log reaction,True,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,yes,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,False,True,yes,0
+simple worker,90 s average,False,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,yes,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,no,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0
+simple worker,90 s average,True,True,yes,0
+simple worker,90 s average,True,False,no,0

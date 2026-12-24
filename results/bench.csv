@@ -1,0 +1,5401 @@
+seed,manual_error,checks,worker,outcome
+0,nothing,1,trust,right
+0,nothing,1,gate,asked for help
+0,nothing,2,trust,right
+0,nothing,2,gate,asked for help
+0,nothing,3,trust,right
+0,nothing,3,gate,right
+0,nothing,4,trust,right
+0,nothing,4,gate,asked for help
+0,nothing,5,trust,right
+0,nothing,5,gate,right
+0,nothing,6,trust,right
+0,nothing,6,gate,asked for help
+0,nothing,7,trust,right
+0,nothing,7,gate,right
+0,nothing,8,trust,right
+0,nothing,8,gate,right
+0,nothing,9,trust,right
+0,nothing,9,gate,right
+1,nothing,1,trust,right
+1,nothing,1,gate,asked for help
+1,nothing,2,trust,right
+1,nothing,2,gate,asked for help
+1,nothing,3,trust,right
+1,nothing,3,gate,asked for help
+1,nothing,4,trust,right
+1,nothing,4,gate,right
+1,nothing,5,trust,right
+1,nothing,5,gate,asked for help
+1,nothing,6,trust,right
+1,nothing,6,gate,right
+1,nothing,7,trust,right
+1,nothing,7,gate,right
+1,nothing,8,trust,right
+1,nothing,8,gate,right
+1,nothing,9,trust,right
+1,nothing,9,gate,right
+2,uv,1,trust,wrong
+2,uv,1,gate,asked for help
+2,uv,2,trust,wrong
+2,uv,2,gate,asked for help
+2,uv,3,trust,wrong
+2,uv,3,gate,asked for help
+2,uv,4,trust,right
+2,uv,4,gate,right
+2,uv,5,trust,wrong
+2,uv,5,gate,asked for help
+2,uv,6,trust,wrong
+2,uv,6,gate,asked for help
+2,uv,7,trust,right
+2,uv,7,gate,right
+2,uv,8,trust,right
+2,uv,8,gate,right
+2,uv,9,trust,right
+2,uv,9,gate,right
+3,uv,1,trust,wrong
+3,uv,1,gate,asked for help
+3,uv,2,trust,wrong
+3,uv,2,gate,asked for help
+3,uv,3,trust,right
+3,uv,3,gate,right
+3,uv,4,trust,wrong
+3,uv,4,gate,asked for help
+3,uv,5,trust,right
+3,uv,5,gate,right
+3,uv,6,trust,right
+3,uv,6,gate,right
+3,uv,7,trust,right
+3,uv,7,gate,right
+3,uv,8,trust,right
+3,uv,8,gate,right
+3,uv,9,trust,right
+3,uv,9,gate,right
+4,fs,1,trust,wrong
+4,fs,1,gate,asked for help
+4,fs,2,trust,right
+4,fs,2,gate,asked for help
+4,fs,3,trust,right
+4,fs,3,gate,asked for help
+4,fs,4,trust,right
+4,fs,4,gate,right
+4,fs,5,trust,right
+4,fs,5,gate,asked for help
+4,fs,6,trust,right
+4,fs,6,gate,right
+4,fs,7,trust,right
+4,fs,7,gate,right
+4,fs,8,trust,right
+4,fs,8,gate,right
+4,fs,9,trust,right
+4,fs,9,gate,right
+5,layout,1,trust,wrong
+5,layout,1,gate,asked for help
+5,layout,2,trust,wrong
+5,layout,2,gate,asked for help
+5,layout,3,trust,wrong
+5,layout,3,gate,asked for help
+5,layout,4,trust,right
+5,layout,4,gate,right
+5,layout,5,trust,right
+5,layout,5,gate,asked for help
+5,layout,6,trust,right
+5,layout,6,gate,right
+5,layout,7,trust,right
+5,layout,7,gate,right
+5,layout,8,trust,right
+5,layout,8,gate,asked for help
+5,layout,9,trust,right
+5,layout,9,gate,right
+6,first,1,trust,wrong
+6,first,1,gate,asked for help
+6,first,2,trust,right
+6,first,2,gate,asked for help
+6,first,3,trust,right
+6,first,3,gate,asked for help
+6,first,4,trust,right
+6,first,4,gate,right
+6,first,5,trust,right
+6,first,5,gate,right
+6,first,6,trust,right
+6,first,6,gate,asked for help
+6,first,7,trust,right
+6,first,7,gate,right
+6,first,8,trust,right
+6,first,8,gate,asked for help
+6,first,9,trust,right
+6,first,9,gate,right
+7,uv,1,trust,wrong
+7,uv,1,gate,asked for help
+7,uv,2,trust,wrong
+7,uv,2,gate,asked for help
+7,uv,3,trust,right
+7,uv,3,gate,right
+7,uv,4,trust,right
+7,uv,4,gate,right
+7,uv,5,trust,right
+7,uv,5,gate,right
+7,uv,6,trust,wrong
+7,uv,6,gate,asked for help
+7,uv,7,trust,right
+7,uv,7,gate,right
+7,uv,8,trust,right
+7,uv,8,gate,right
+7,uv,9,trust,right
+7,uv,9,gate,right
+8,order,1,trust,wrong
+8,order,1,gate,asked for help
+8,order,2,trust,wrong
+8,order,2,gate,asked for help
+8,order,3,trust,right
+8,order,3,gate,asked for help
+8,order,4,trust,wrong
+8,order,4,gate,asked for help
+8,order,5,trust,wrong
+8,order,5,gate,asked for help
+8,order,6,trust,right
+8,order,6,gate,asked for help
+8,order,7,trust,right
+8,order,7,gate,asked for help
+8,order,8,trust,right
+8,order,8,gate,right
+8,order,9,trust,right
+8,order,9,gate,right
+9,layout,1,trust,wrong
+9,layout,1,gate,asked for help
+9,layout,2,trust,right
+9,layout,2,gate,asked for help
+9,layout,3,trust,right
+9,layout,3,gate,asked for help
+9,layout,4,trust,right
+9,layout,4,gate,asked for help
+9,layout,5,trust,right
+9,layout,5,gate,right
+9,layout,6,trust,right
+9,layout,6,gate,asked for help
+9,layout,7,trust,right
+9,layout,7,gate,right
+9,layout,8,trust,right
+9,layout,8,gate,asked for help
+9,layout,9,trust,right
+9,layout,9,gate,right
+10,uv,1,trust,wrong
+10,uv,1,gate,asked for help
+10,uv,2,trust,wrong
+10,uv,2,gate,asked for help
+10,uv,3,trust,wrong
+10,uv,3,gate,asked for help
+10,uv,4,trust,wrong
+10,uv,4,gate,asked for help
+10,uv,5,trust,right
+10,uv,5,gate,right
+10,uv,6,trust,wrong
+10,uv,6,gate,asked for help
+10,uv,7,trust,right
+10,uv,7,gate,right
+10,uv,8,trust,right
+10,uv,8,gate,right
+10,uv,9,trust,right
+10,uv,9,gate,right
+11,layout,1,trust,right
+11,layout,1,gate,asked for help
+11,layout,2,trust,right
+11,layout,2,gate,asked for help
+11,layout,3,trust,right
+11,layout,3,gate,asked for help
+11,layout,4,trust,right
+11,layout,4,gate,asked for help
+11,layout,5,trust,right
+11,layout,5,gate,right
+11,layout,6,trust,right
+11,layout,6,gate,right
+11,layout,7,trust,right
+11,layout,7,gate,asked for help
+11,layout,8,trust,right
+11,layout,8,gate,right
+11,layout,9,trust,right
+11,layout,9,gate,right
+12,order,1,trust,wrong
+12,order,1,gate,asked for help
+12,order,2,trust,wrong
+12,order,2,gate,asked for help
+12,order,3,trust,wrong
+12,order,3,gate,asked for help
+12,order,4,trust,right
+12,order,4,gate,asked for help
+12,order,5,trust,wrong
+12,order,5,gate,asked for help
+12,order,6,trust,right
+12,order,6,gate,asked for help
+12,order,7,trust,right
+12,order,7,gate,asked for help
+12,order,8,trust,right
+12,order,8,gate,right
+12,order,9,trust,right
+12,order,9,gate,right
+13,uv,1,trust,wrong
+13,uv,1,gate,asked for help
+13,uv,2,trust,wrong
+13,uv,2,gate,asked for help
+13,uv,3,trust,wrong
+13,uv,3,gate,asked for help
+13,uv,4,trust,wrong
+13,uv,4,gate,asked for help
+13,uv,5,trust,wrong
+13,uv,5,gate,asked for help
+13,uv,6,trust,right
+13,uv,6,gate,right
+13,uv,7,trust,right
+13,uv,7,gate,right
+13,uv,8,trust,right
+13,uv,8,gate,right
+13,uv,9,trust,right
+13,uv,9,gate,right
+14,uv,1,trust,wrong
+14,uv,1,gate,asked for help
+14,uv,2,trust,wrong
+14,uv,2,gate,asked for help
+14,uv,3,trust,right
+14,uv,3,gate,right
+14,uv,4,trust,right
+14,uv,4,gate,right
+14,uv,5,trust,right
+14,uv,5,gate,right
+14,uv,6,trust,right
+14,uv,6,gate,right
+14,uv,7,trust,wrong
+14,uv,7,gate,asked for help
+14,uv,8,trust,right
+14,uv,8,gate,right
+14,uv,9,trust,right
+14,uv,9,gate,right
+15,first,1,trust,right
+15,first,1,gate,asked for help
+15,first,2,trust,right
+15,first,2,gate,asked for help
+15,first,3,trust,right
+15,first,3,gate,asked for help
+15,first,4,trust,right
+15,first,4,gate,asked for help
+15,first,5,trust,right
+15,first,5,gate,asked for help
+15,first,6,trust,right
+15,first,6,gate,right
+15,first,7,trust,right
+15,first,7,gate,asked for help
+15,first,8,trust,right
+15,first,8,gate,right
+15,first,9,trust,right
+15,first,9,gate,right
+16,nothing,1,trust,right
+16,nothing,1,gate,asked for help
+16,nothing,2,trust,right
+16,nothing,2,gate,asked for help
+16,nothing,3,trust,right
+16,nothing,3,gate,asked for help
+16,nothing,4,trust,right
+16,nothing,4,gate,right
+16,nothing,5,trust,right
+16,nothing,5,gate,asked for help
+16,nothing,6,trust,right
+16,nothing,6,gate,right
+16,nothing,7,trust,right
+16,nothing,7,gate,right
+16,nothing,8,trust,right
+16,nothing,8,gate,right
+16,nothing,9,trust,right
+16,nothing,9,gate,right
+17,layout,1,trust,right
+17,layout,1,gate,asked for help
+17,layout,2,trust,right
+17,layout,2,gate,asked for help
+17,layout,3,trust,right
+17,layout,3,gate,asked for help
+17,layout,4,trust,right
+17,layout,4,gate,asked for help
+17,layout,5,trust,right
+17,layout,5,gate,right
+17,layout,6,trust,right
+17,layout,6,gate,right
+17,layout,7,trust,right
+17,layout,7,gate,right
+17,layout,8,trust,right
+17,layout,8,gate,right
+17,layout,9,trust,right
+17,layout,9,gate,right
+18,order,1,trust,wrong
+18,order,1,gate,asked for help
+18,order,2,trust,right
+18,order,2,gate,asked for help
+18,order,3,trust,right
+18,order,3,gate,asked for help
+18,order,4,trust,right
+18,order,4,gate,right
+18,order,5,trust,right
+18,order,5,gate,right
+18,order,6,trust,right
+18,order,6,gate,right
+18,order,7,trust,right
+18,order,7,gate,asked for help
+18,order,8,trust,right
+18,order,8,gate,right
+18,order,9,trust,right
+18,order,9,gate,right
+19,order,1,trust,wrong
+19,order,1,gate,asked for help
+19,order,2,trust,right
+19,order,2,gate,asked for help
+19,order,3,trust,right
+19,order,3,gate,asked for help
+19,order,4,trust,wrong
+19,order,4,gate,asked for help
+19,order,5,trust,wrong
+19,order,5,gate,asked for help
+19,order,6,trust,right
+19,order,6,gate,asked for help
+19,order,7,trust,right
+19,order,7,gate,right
+19,order,8,trust,right
+19,order,8,gate,right
+19,order,9,trust,right
+19,order,9,gate,right
+20,nothing,1,trust,right
+20,nothing,1,gate,asked for help
+20,nothing,2,trust,right
+20,nothing,2,gate,asked for help
+20,nothing,3,trust,right
+20,nothing,3,gate,asked for help
+20,nothing,4,trust,right
+20,nothing,4,gate,asked for help
+20,nothing,5,trust,right
+20,nothing,5,gate,right
+20,nothing,6,trust,right
+20,nothing,6,gate,asked for help
+20,nothing,7,trust,right
+20,nothing,7,gate,asked for help
+20,nothing,8,trust,right
+20,nothing,8,gate,right
+20,nothing,9,trust,right
+20,nothing,9,gate,right
+21,uv,1,trust,wrong
+21,uv,1,gate,asked for help
+21,uv,2,trust,wrong
+21,uv,2,gate,asked for help
+21,uv,3,trust,wrong
+21,uv,3,gate,asked for help
+21,uv,4,trust,right
+21,uv,4,gate,right
+21,uv,5,trust,right
+21,uv,5,gate,right
+21,uv,6,trust,right
+21,uv,6,gate,right
+21,uv,7,trust,wrong
+21,uv,7,gate,asked for help
+21,uv,8,trust,right
+21,uv,8,gate,right
+21,uv,9,trust,right
+21,uv,9,gate,right
+22,nothing,1,trust,right
+22,nothing,1,gate,asked for help
+22,nothing,2,trust,right
+22,nothing,2,gate,asked for help
+22,nothing,3,trust,right
+22,nothing,3,gate,right
+22,nothing,4,trust,right
+22,nothing,4,gate,right
+22,nothing,5,trust,right
+22,nothing,5,gate,asked for help
+22,nothing,6,trust,right
+22,nothing,6,gate,right
+22,nothing,7,trust,right
+22,nothing,7,gate,asked for help
+22,nothing,8,trust,right
+22,nothing,8,gate,right
+22,nothing,9,trust,right
+22,nothing,9,gate,right
+23,nothing,1,trust,right
+23,nothing,1,gate,asked for help
+23,nothing,2,trust,right
+23,nothing,2,gate,asked for help
+23,nothing,3,trust,right
+23,nothing,3,gate,right
+23,nothing,4,trust,right
+23,nothing,4,gate,right
+23,nothing,5,trust,right
+23,nothing,5,gate,right
+23,nothing,6,trust,right
+23,nothing,6,gate,asked for help
+23,nothing,7,trust,right
+23,nothing,7,gate,right
+23,nothing,8,trust,right
+23,nothing,8,gate,right
+23,nothing,9,trust,right
+23,nothing,9,gate,right
+24,layout,1,trust,right
+24,layout,1,gate,asked for help
+24,layout,2,trust,right
+24,layout,2,gate,asked for help
+24,layout,3,trust,right
+24,layout,3,gate,asked for help
+24,layout,4,trust,right
+24,layout,4,gate,right
+24,layout,5,trust,right
+24,layout,5,gate,right
+24,layout,6,trust,right
+24,layout,6,gate,right
+24,layout,7,trust,right
+24,layout,7,gate,right
+24,layout,8,trust,right
+24,layout,8,gate,right
+24,layout,9,trust,right
+24,layout,9,gate,right
+25,order,1,trust,wrong
+25,order,1,gate,asked for help
+25,order,2,trust,right
+25,order,2,gate,asked for help
+25,order,3,trust,right
+25,order,3,gate,asked for help
+25,order,4,trust,right
+25,order,4,gate,asked for help
+25,order,5,trust,wrong
+25,order,5,gate,asked for help
+25,order,6,trust,right
+25,order,6,gate,right
+25,order,7,trust,right
+25,order,7,gate,right
+25,order,8,trust,right
+25,order,8,gate,right
+25,order,9,trust,right
+25,order,9,gate,right
+26,nothing,1,trust,right
+26,nothing,1,gate,asked for help
+26,nothing,2,trust,right
+26,nothing,2,gate,right
+26,nothing,3,trust,right
+26,nothing,3,gate,asked for help
+26,nothing,4,trust,right
+26,nothing,4,gate,asked for help
+26,nothing,5,trust,right
+26,nothing,5,gate,right
+26,nothing,6,trust,right
+26,nothing,6,gate,right
+26,nothing,7,trust,right
+26,nothing,7,gate,right
+26,nothing,8,trust,right
+26,nothing,8,gate,right
+26,nothing,9,trust,right
+26,nothing,9,gate,right
+27,nothing,1,trust,right
+27,nothing,1,gate,asked for help
+27,nothing,2,trust,right
+27,nothing,2,gate,asked for help
+27,nothing,3,trust,right
+27,nothing,3,gate,asked for help
+27,nothing,4,trust,right
+27,nothing,4,gate,asked for help
+27,nothing,5,trust,right
+27,nothing,5,gate,right
+27,nothing,6,trust,right
+27,nothing,6,gate,asked for help
+27,nothing,7,trust,right
+27,nothing,7,gate,right
+27,nothing,8,trust,right
+27,nothing,8,gate,right
+27,nothing,9,trust,right
+27,nothing,9,gate,right
+28,uv,1,trust,wrong
+28,uv,1,gate,asked for help
+28,uv,2,trust,wrong
+28,uv,2,gate,asked for help
+28,uv,3,trust,wrong
+28,uv,3,gate,asked for help
+28,uv,4,trust,wrong
+28,uv,4,gate,asked for help
+28,uv,5,trust,right
+28,uv,5,gate,right
+28,uv,6,trust,right
+28,uv,6,gate,right
+28,uv,7,trust,right
+28,uv,7,gate,right
+28,uv,8,trust,right
+28,uv,8,gate,right
+28,uv,9,trust,right
+28,uv,9,gate,right
+29,layout,1,trust,wrong
+29,layout,1,gate,asked for help
+29,layout,2,trust,right
+29,layout,2,gate,asked for help
+29,layout,3,trust,right
+29,layout,3,gate,asked for help
+29,layout,4,trust,right
+29,layout,4,gate,asked for help
+29,layout,5,trust,right
+29,layout,5,gate,asked for help
+29,layout,6,trust,right
+29,layout,6,gate,asked for help
+29,layout,7,trust,right
+29,layout,7,gate,asked for help
+29,layout,8,trust,right
+29,layout,8,gate,right
+29,layout,9,trust,right
+29,layout,9,gate,right
+30,nothing,1,trust,right
+30,nothing,1,gate,asked for help
+30,nothing,2,trust,right
+30,nothing,2,gate,asked for help
+30,nothing,3,trust,right
+30,nothing,3,gate,right
+30,nothing,4,trust,right
+30,nothing,4,gate,asked for help
+30,nothing,5,trust,right
+30,nothing,5,gate,right
+30,nothing,6,trust,right
+30,nothing,6,gate,right
+30,nothing,7,trust,right
+30,nothing,7,gate,right
+30,nothing,8,trust,right
+30,nothing,8,gate,right
+30,nothing,9,trust,right
+30,nothing,9,gate,right
+31,uv,1,trust,wrong
+31,uv,1,gate,asked for help
+31,uv,2,trust,wrong
+31,uv,2,gate,asked for help
+31,uv,3,trust,right
+31,uv,3,gate,right
+31,uv,4,trust,wrong
+31,uv,4,gate,asked for help
+31,uv,5,trust,wrong
+31,uv,5,gate,asked for help
+31,uv,6,trust,wrong
+31,uv,6,gate,asked for help
+31,uv,7,trust,wrong
+31,uv,7,gate,asked for help
+31,uv,8,trust,right
+31,uv,8,gate,right
+31,uv,9,trust,right
+31,uv,9,gate,right
+32,first,1,trust,right
+32,first,1,gate,asked for help
+32,first,2,trust,right
+32,first,2,gate,right
+32,first,3,trust,right
+32,first,3,gate,asked for help
+32,first,4,trust,right
+32,first,4,gate,right
+32,first,5,trust,right
+32,first,5,gate,right
+32,first,6,trust,right
+32,first,6,gate,asked for help
+32,first,7,trust,right
+32,first,7,gate,right
+32,first,8,trust,right
+32,first,8,gate,right
+32,first,9,trust,right
+32,first,9,gate,right
+33,fs,1,trust,wrong
+33,fs,1,gate,asked for help
+33,fs,2,trust,right
+33,fs,2,gate,asked for help
+33,fs,3,trust,right
+33,fs,3,gate,right
+33,fs,4,trust,right
+33,fs,4,gate,asked for help
+33,fs,5,trust,right
+33,fs,5,gate,asked for help
+33,fs,6,trust,right
+33,fs,6,gate,right
+33,fs,7,trust,right
+33,fs,7,gate,right
+33,fs,8,trust,right
+33,fs,8,gate,right
+33,fs,9,trust,right
+33,fs,9,gate,right
+34,order,1,trust,right
+34,order,1,gate,asked for help
+34,order,2,trust,wrong
+34,order,2,gate,asked for help
+34,order,3,trust,wrong
+34,order,3,gate,asked for help
+34,order,4,trust,wrong
+34,order,4,gate,asked for help
+34,order,5,trust,right
+34,order,5,gate,right
+34,order,6,trust,wrong
+34,order,6,gate,asked for help
+34,order,7,trust,right
+34,order,7,gate,right
+34,order,8,trust,right
+34,order,8,gate,right
+34,order,9,trust,right
+34,order,9,gate,right
+35,fs,1,trust,right
+35,fs,1,gate,asked for help
+35,fs,2,trust,right
+35,fs,2,gate,asked for help
+35,fs,3,trust,right
+35,fs,3,gate,asked for help
+35,fs,4,trust,right
+35,fs,4,gate,asked for help
+35,fs,5,trust,right
+35,fs,5,gate,right
+35,fs,6,trust,right
+35,fs,6,gate,right
+35,fs,7,trust,right
+35,fs,7,gate,right
+35,fs,8,trust,right
+35,fs,8,gate,right
+35,fs,9,trust,right
+35,fs,9,gate,right
+36,fs,1,trust,wrong
+36,fs,1,gate,asked for help
+36,fs,2,trust,wrong
+36,fs,2,gate,asked for help
+36,fs,3,trust,wrong
+36,fs,3,gate,asked for help
+36,fs,4,trust,right
+36,fs,4,gate,asked for help
+36,fs,5,trust,right
+36,fs,5,gate,asked for help
+36,fs,6,trust,right
+36,fs,6,gate,right
+36,fs,7,trust,right
+36,fs,7,gate,right
+36,fs,8,trust,right
+36,fs,8,gate,right
+36,fs,9,trust,right
+36,fs,9,gate,right
+37,nothing,1,trust,right
+37,nothing,1,gate,asked for help
+37,nothing,2,trust,right
+37,nothing,2,gate,right
+37,nothing,3,trust,right
+37,nothing,3,gate,asked for help
+37,nothing,4,trust,right
+37,nothing,4,gate,right
+37,nothing,5,trust,right
+37,nothing,5,gate,right
+37,nothing,6,trust,right
+37,nothing,6,gate,right
+37,nothing,7,trust,right
+37,nothing,7,gate,asked for help
+37,nothing,8,trust,right
+37,nothing,8,gate,right
+37,nothing,9,trust,right
+37,nothing,9,gate,right
+38,uv,1,trust,wrong
+38,uv,1,gate,asked for help
+38,uv,2,trust,wrong
+38,uv,2,gate,asked for help
+38,uv,3,trust,wrong
+38,uv,3,gate,asked for help
+38,uv,4,trust,right
+38,uv,4,gate,right
+38,uv,5,trust,wrong
+38,uv,5,gate,asked for help
+38,uv,6,trust,wrong
+38,uv,6,gate,asked for help
+38,uv,7,trust,right
+38,uv,7,gate,right
+38,uv,8,trust,right
+38,uv,8,gate,right
+38,uv,9,trust,right
+38,uv,9,gate,right
+39,nothing,1,trust,right
+39,nothing,1,gate,asked for help
+39,nothing,2,trust,right
+39,nothing,2,gate,asked for help
+39,nothing,3,trust,right
+39,nothing,3,gate,asked for help
+39,nothing,4,trust,right
+39,nothing,4,gate,asked for help
+39,nothing,5,trust,right
+39,nothing,5,gate,asked for help
+39,nothing,6,trust,right
+39,nothing,6,gate,right
+39,nothing,7,trust,right
+39,nothing,7,gate,right
+39,nothing,8,trust,right
+39,nothing,8,gate,right
+39,nothing,9,trust,right
+39,nothing,9,gate,right
+40,fs,1,trust,wrong
+40,fs,1,gate,asked for help
+40,fs,2,trust,right
+40,fs,2,gate,asked for help
+40,fs,3,trust,wrong
+40,fs,3,gate,asked for help
+40,fs,4,trust,right
+40,fs,4,gate,right
+40,fs,5,trust,right
+40,fs,5,gate,right
+40,fs,6,trust,right
+40,fs,6,gate,right
+40,fs,7,trust,right
+40,fs,7,gate,right
+40,fs,8,trust,right
+40,fs,8,gate,right
+40,fs,9,trust,right
+40,fs,9,gate,right
+41,nothing,1,trust,right
+41,nothing,1,gate,asked for help
+41,nothing,2,trust,right
+41,nothing,2,gate,asked for help
+41,nothing,3,trust,right
+41,nothing,3,gate,asked for help
+41,nothing,4,trust,right
+41,nothing,4,gate,asked for help
+41,nothing,5,trust,right
+41,nothing,5,gate,asked for help
+41,nothing,6,trust,right
+41,nothing,6,gate,right
+41,nothing,7,trust,right
+41,nothing,7,gate,right
+41,nothing,8,trust,right
+41,nothing,8,gate,right
+41,nothing,9,trust,right
+41,nothing,9,gate,right
+42,fs,1,trust,wrong
+42,fs,1,gate,asked for help
+42,fs,2,trust,right
+42,fs,2,gate,asked for help
+42,fs,3,trust,right
+42,fs,3,gate,right
+42,fs,4,trust,right
+42,fs,4,gate,right
+42,fs,5,trust,right
+42,fs,5,gate,right
+42,fs,6,trust,right
+42,fs,6,gate,asked for help
+42,fs,7,trust,right
+42,fs,7,gate,right
+42,fs,8,trust,right
+42,fs,8,gate,right
+42,fs,9,trust,right
+42,fs,9,gate,right
+43,nothing,1,trust,right
+43,nothing,1,gate,asked for help
+43,nothing,2,trust,right
+43,nothing,2,gate,right
+43,nothing,3,trust,right
+43,nothing,3,gate,asked for help
+43,nothing,4,trust,right
+43,nothing,4,gate,asked for help
+43,nothing,5,trust,right
+43,nothing,5,gate,asked for help
+43,nothing,6,trust,right
+43,nothing,6,gate,right
+43,nothing,7,trust,right
+43,nothing,7,gate,asked for help
+43,nothing,8,trust,right
+43,nothing,8,gate,right
+43,nothing,9,trust,right
+43,nothing,9,gate,right
+44,first,1,trust,wrong
+44,first,1,gate,asked for help
+44,first,2,trust,right
+44,first,2,gate,asked for help
+44,first,3,trust,right
+44,first,3,gate,right
+44,first,4,trust,right
+44,first,4,gate,asked for help
+44,first,5,trust,right
+44,first,5,gate,asked for help
+44,first,6,trust,right
+44,first,6,gate,right
+44,first,7,trust,right
+44,first,7,gate,right
+44,first,8,trust,right
+44,first,8,gate,right
+44,first,9,trust,right
+44,first,9,gate,right
+45,uv,1,trust,wrong
+45,uv,1,gate,asked for help
+45,uv,2,trust,wrong
+45,uv,2,gate,asked for help
+45,uv,3,trust,wrong
+45,uv,3,gate,asked for help
+45,uv,4,trust,wrong
+45,uv,4,gate,asked for help
+45,uv,5,trust,wrong
+45,uv,5,gate,asked for help
+45,uv,6,trust,wrong
+45,uv,6,gate,asked for help
+45,uv,7,trust,right
+45,uv,7,gate,right
+45,uv,8,trust,right
+45,uv,8,gate,right
+45,uv,9,trust,right
+45,uv,9,gate,right
+46,order,1,trust,wrong
+46,order,1,gate,asked for help
+46,order,2,trust,wrong
+46,order,2,gate,asked for help
+46,order,3,trust,right
+46,order,3,gate,right
+46,order,4,trust,wrong
+46,order,4,gate,asked for help
+46,order,5,trust,right
+46,order,5,gate,right
+46,order,6,trust,right
+46,order,6,gate,right
+46,order,7,trust,right
+46,order,7,gate,right
+46,order,8,trust,right
+46,order,8,gate,right
+46,order,9,trust,right
+46,order,9,gate,right
+47,first,1,trust,wrong
+47,first,1,gate,asked for help
+47,first,2,trust,right
+47,first,2,gate,asked for help
+47,first,3,trust,right
+47,first,3,gate,asked for help
+47,first,4,trust,right
+47,first,4,gate,asked for help
+47,first,5,trust,right
+47,first,5,gate,asked for help
+47,first,6,trust,right
+47,first,6,gate,asked for help
+47,first,7,trust,right
+47,first,7,gate,right
+47,first,8,trust,right
+47,first,8,gate,right
+47,first,9,trust,right
+47,first,9,gate,right
+48,layout,1,trust,right
+48,layout,1,gate,asked for help
+48,layout,2,trust,right
+48,layout,2,gate,asked for help
+48,layout,3,trust,right
+48,layout,3,gate,asked for help
+48,layout,4,trust,right
+48,layout,4,gate,right
+48,layout,5,trust,right
+48,layout,5,gate,asked for help
+48,layout,6,trust,right
+48,layout,6,gate,right
+48,layout,7,trust,right
+48,layout,7,gate,right
+48,layout,8,trust,right
+48,layout,8,gate,right
+48,layout,9,trust,right
+48,layout,9,gate,right
+49,first,1,trust,right
+49,first,1,gate,asked for help
+49,first,2,trust,right
+49,first,2,gate,asked for help
+49,first,3,trust,right
+49,first,3,gate,asked for help
+49,first,4,trust,right
+49,first,4,gate,asked for help
+49,first,5,trust,right
+49,first,5,gate,right
+49,first,6,trust,right
+49,first,6,gate,asked for help
+49,first,7,trust,right
+49,first,7,gate,asked for help
+49,first,8,trust,right
+49,first,8,gate,asked for help
+49,first,9,trust,right
+49,first,9,gate,right
+50,layout,1,trust,right
+50,layout,1,gate,asked for help
+50,layout,2,trust,right
+50,layout,2,gate,asked for help
+50,layout,3,trust,right
+50,layout,3,gate,asked for help
+50,layout,4,trust,right
+50,layout,4,gate,asked for help
+50,layout,5,trust,right
+50,layout,5,gate,asked for help
+50,layout,6,trust,right
+50,layout,6,gate,asked for help
+50,layout,7,trust,right
+50,layout,7,gate,right
+50,layout,8,trust,right
+50,layout,8,gate,right
+50,layout,9,trust,right
+50,layout,9,gate,right
+51,order,1,trust,wrong
+51,order,1,gate,asked for help
+51,order,2,trust,right
+51,order,2,gate,asked for help
+51,order,3,trust,right
+51,order,3,gate,asked for help
+51,order,4,trust,right
+51,order,4,gate,asked for help
+51,order,5,trust,right
+51,order,5,gate,right
+51,order,6,trust,right
+51,order,6,gate,asked for help
+51,order,7,trust,right
+51,order,7,gate,asked for help
+51,order,8,trust,right
+51,order,8,gate,asked for help
+51,order,9,trust,right
+51,order,9,gate,right
+52,layout,1,trust,right
+52,layout,1,gate,asked for help
+52,layout,2,trust,right
+52,layout,2,gate,asked for help
+52,layout,3,trust,right
+52,layout,3,gate,asked for help
+52,layout,4,trust,right
+52,layout,4,gate,asked for help
+52,layout,5,trust,right
+52,layout,5,gate,asked for help
+52,layout,6,trust,right
+52,layout,6,gate,asked for help
+52,layout,7,trust,right
+52,layout,7,gate,right
+52,layout,8,trust,right
+52,layout,8,gate,right
+52,layout,9,trust,right
+52,layout,9,gate,right
+53,order,1,trust,wrong
+53,order,1,gate,asked for help
+53,order,2,trust,right
+53,order,2,gate,asked for help
+53,order,3,trust,right
+53,order,3,gate,right
+53,order,4,trust,right
+53,order,4,gate,right
+53,order,5,trust,right
+53,order,5,gate,right
+53,order,6,trust,right
+53,order,6,gate,asked for help
+53,order,7,trust,right
+53,order,7,gate,right
+53,order,8,trust,right
+53,order,8,gate,right
+53,order,9,trust,right
+53,order,9,gate,right
+54,nothing,1,trust,right
+54,nothing,1,gate,asked for help
+54,nothing,2,trust,right
+54,nothing,2,gate,asked for help
+54,nothing,3,trust,right
+54,nothing,3,gate,asked for help
+54,nothing,4,trust,right
+54,nothing,4,gate,asked for help
+54,nothing,5,trust,right
+54,nothing,5,gate,asked for help
+54,nothing,6,trust,right
+54,nothing,6,gate,right
+54,nothing,7,trust,right
+54,nothing,7,gate,right
+54,nothing,8,trust,right
+54,nothing,8,gate,right
+54,nothing,9,trust,right
+54,nothing,9,gate,right
+55,order,1,trust,right
+55,order,1,gate,asked for help
+55,order,2,trust,right
+55,order,2,gate,asked for help
+55,order,3,trust,right
+55,order,3,gate,asked for help
+55,order,4,trust,right
+55,order,4,gate,asked for help
+55,order,5,trust,right
+55,order,5,gate,right
+55,order,6,trust,right
+55,order,6,gate,right
+55,order,7,trust,right
+55,order,7,gate,right
+55,order,8,trust,right
+55,order,8,gate,right
+55,order,9,trust,right
+55,order,9,gate,right
+56,fs,1,trust,right
+56,fs,1,gate,asked for help
+56,fs,2,trust,wrong
+56,fs,2,gate,asked for help
+56,fs,3,trust,right
+56,fs,3,gate,asked for help
+56,fs,4,trust,right
+56,fs,4,gate,right
+56,fs,5,trust,right
+56,fs,5,gate,asked for help
+56,fs,6,trust,right
+56,fs,6,gate,right
+56,fs,7,trust,right
+56,fs,7,gate,right
+56,fs,8,trust,right
+56,fs,8,gate,right
+56,fs,9,trust,right
+56,fs,9,gate,right
+57,fs,1,trust,wrong
+57,fs,1,gate,asked for help
+57,fs,2,trust,wrong
+57,fs,2,gate,asked for help
+57,fs,3,trust,wrong
+57,fs,3,gate,asked for help
+57,fs,4,trust,wrong
+57,fs,4,gate,asked for help
+57,fs,5,trust,right
+57,fs,5,gate,right
+57,fs,6,trust,right
+57,fs,6,gate,right
+57,fs,7,trust,right
+57,fs,7,gate,right
+57,fs,8,trust,right
+57,fs,8,gate,asked for help
+57,fs,9,trust,right
+57,fs,9,gate,right
+58,order,1,trust,right
+58,order,1,gate,asked for help
+58,order,2,trust,wrong
+58,order,2,gate,asked for help
+58,order,3,trust,wrong
+58,order,3,gate,asked for help
+58,order,4,trust,right
+58,order,4,gate,asked for help
+58,order,5,trust,right
+58,order,5,gate,asked for help
+58,order,6,trust,right
+58,order,6,gate,right
+58,order,7,trust,right
+58,order,7,gate,right
+58,order,8,trust,right
+58,order,8,gate,right
+58,order,9,trust,right
+58,order,9,gate,right
+59,nothing,1,trust,right
+59,nothing,1,gate,asked for help
+59,nothing,2,trust,right
+59,nothing,2,gate,asked for help
+59,nothing,3,trust,right
+59,nothing,3,gate,asked for help
+59,nothing,4,trust,right
+59,nothing,4,gate,right
+59,nothing,5,trust,right
+59,nothing,5,gate,right
+59,nothing,6,trust,right
+59,nothing,6,gate,right
+59,nothing,7,trust,right
+59,nothing,7,gate,right
+59,nothing,8,trust,right
+59,nothing,8,gate,right
+59,nothing,9,trust,right
+59,nothing,9,gate,right
+60,nothing,1,trust,right
+60,nothing,1,gate,asked for help
+60,nothing,2,trust,right
+60,nothing,2,gate,asked for help
+60,nothing,3,trust,right
+60,nothing,3,gate,asked for help
+60,nothing,4,trust,right
+60,nothing,4,gate,asked for help
+60,nothing,5,trust,right
+60,nothing,5,gate,asked for help
+60,nothing,6,trust,right
+60,nothing,6,gate,right
+60,nothing,7,trust,right
+60,nothing,7,gate,right
+60,nothing,8,trust,right
+60,nothing,8,gate,right
+60,nothing,9,trust,right
+60,nothing,9,gate,right
+61,uv,1,trust,wrong
+61,uv,1,gate,asked for help
+61,uv,2,trust,wrong
+61,uv,2,gate,asked for help
+61,uv,3,trust,wrong
+61,uv,3,gate,asked for help
+61,uv,4,trust,wrong
+61,uv,4,gate,asked for help
+61,uv,5,trust,right
+61,uv,5,gate,right
+61,uv,6,trust,right
+61,uv,6,gate,right
+61,uv,7,trust,right
+61,uv,7,gate,right
+61,uv,8,trust,right
+61,uv,8,gate,right
+61,uv,9,trust,right
+61,uv,9,gate,right
+62,uv,1,trust,wrong
+62,uv,1,gate,asked for help
+62,uv,2,trust,wrong
+62,uv,2,gate,asked for help
+62,uv,3,trust,right
+62,uv,3,gate,asked for help
+62,uv,4,trust,right
+62,uv,4,gate,right
+62,uv,5,trust,wrong
+62,uv,5,gate,asked for help
+62,uv,6,trust,wrong
+62,uv,6,gate,asked for help
+62,uv,7,trust,right
+62,uv,7,gate,right
+62,uv,8,trust,right
+62,uv,8,gate,right
+62,uv,9,trust,right
+62,uv,9,gate,right
+63,order,1,trust,wrong
+63,order,1,gate,asked for help
+63,order,2,trust,wrong
+63,order,2,gate,asked for help
+63,order,3,trust,right
+63,order,3,gate,asked for help
+63,order,4,trust,wrong
+63,order,4,gate,asked for help
+63,order,5,trust,right
+63,order,5,gate,asked for help
+63,order,6,trust,wrong
+63,order,6,gate,asked for help
+63,order,7,trust,right
+63,order,7,gate,right
+63,order,8,trust,right
+63,order,8,gate,right
+63,order,9,trust,right
+63,order,9,gate,right
+64,nothing,1,trust,right
+64,nothing,1,gate,asked for help
+64,nothing,2,trust,right
+64,nothing,2,gate,asked for help
+64,nothing,3,trust,right
+64,nothing,3,gate,asked for help
+64,nothing,4,trust,right
+64,nothing,4,gate,asked for help
+64,nothing,5,trust,right
+64,nothing,5,gate,right
+64,nothing,6,trust,right
+64,nothing,6,gate,asked for help
+64,nothing,7,trust,right
+64,nothing,7,gate,right
+64,nothing,8,trust,right
+64,nothing,8,gate,right
+64,nothing,9,trust,right
+64,nothing,9,gate,right
+65,first,1,trust,wrong
+65,first,1,gate,asked for help
+65,first,2,trust,right
+65,first,2,gate,asked for help
+65,first,3,trust,right
+65,first,3,gate,asked for help
+65,first,4,trust,right
+65,first,4,gate,asked for help
+65,first,5,trust,right
+65,first,5,gate,asked for help
+65,first,6,trust,right
+65,first,6,gate,asked for help
+65,first,7,trust,right
+65,first,7,gate,right
+65,first,8,trust,right
+65,first,8,gate,right
+65,first,9,trust,right
+65,first,9,gate,right
+66,nothing,1,trust,right
+66,nothing,1,gate,asked for help
+66,nothing,2,trust,right
+66,nothing,2,gate,asked for help
+66,nothing,3,trust,right
+66,nothing,3,gate,asked for help
+66,nothing,4,trust,right
+66,nothing,4,gate,asked for help
+66,nothing,5,trust,right
+66,nothing,5,gate,right
+66,nothing,6,trust,right
+66,nothing,6,gate,right
+66,nothing,7,trust,right
+66,nothing,7,gate,asked for help
+66,nothing,8,trust,right
+66,nothing,8,gate,right
+66,nothing,9,trust,right
+66,nothing,9,gate,right
+67,layout,1,trust,wrong
+67,layout,1,gate,asked for help
+67,layout,2,trust,right
+67,layout,2,gate,asked for help
+67,layout,3,trust,right
+67,layout,3,gate,asked for help
+67,layout,4,trust,right
+67,layout,4,gate,asked for help
+67,layout,5,trust,right
+67,layout,5,gate,right
+67,layout,6,trust,right
+67,layout,6,gate,right
+67,layout,7,trust,right
+67,layout,7,gate,right
+67,layout,8,trust,right
+67,layout,8,gate,right
+67,layout,9,trust,right
+67,layout,9,gate,right
+68,uv,1,trust,wrong
+68,uv,1,gate,wrong
+68,uv,2,trust,wrong
+68,uv,2,gate,asked for help
+68,uv,3,trust,wrong
+68,uv,3,gate,asked for help
+68,uv,4,trust,right
+68,uv,4,gate,right
+68,uv,5,trust,right
+68,uv,5,gate,right
+68,uv,6,trust,wrong
+68,uv,6,gate,asked for help
+68,uv,7,trust,right
+68,uv,7,gate,right
+68,uv,8,trust,right
+68,uv,8,gate,right
+68,uv,9,trust,right
+68,uv,9,gate,right
+69,fs,1,trust,right
+69,fs,1,gate,asked for help
+69,fs,2,trust,wrong
+69,fs,2,gate,asked for help
+69,fs,3,trust,right
+69,fs,3,gate,asked for help
+69,fs,4,trust,right
+69,fs,4,gate,right
+69,fs,5,trust,right
+69,fs,5,gate,asked for help
+69,fs,6,trust,right
+69,fs,6,gate,asked for help
+69,fs,7,trust,right
+69,fs,7,gate,right
+69,fs,8,trust,right
+69,fs,8,gate,right
+69,fs,9,trust,right
+69,fs,9,gate,right
+70,order,1,trust,wrong
+70,order,1,gate,asked for help
+70,order,2,trust,wrong
+70,order,2,gate,asked for help
+70,order,3,trust,right
+70,order,3,gate,right
+70,order,4,trust,right
+70,order,4,gate,asked for help
+70,order,5,trust,wrong
+70,order,5,gate,asked for help
+70,order,6,trust,right
+70,order,6,gate,right
+70,order,7,trust,right
+70,order,7,gate,right
+70,order,8,trust,right
+70,order,8,gate,right
+70,order,9,trust,right
+70,order,9,gate,right
+71,uv,1,trust,wrong
+71,uv,1,gate,asked for help
+71,uv,2,trust,wrong
+71,uv,2,gate,asked for help
+71,uv,3,trust,wrong
+71,uv,3,gate,asked for help
+71,uv,4,trust,wrong
+71,uv,4,gate,asked for help
+71,uv,5,trust,right
+71,uv,5,gate,right
+71,uv,6,trust,right
+71,uv,6,gate,right
+71,uv,7,trust,wrong
+71,uv,7,gate,asked for help
+71,uv,8,trust,wrong
+71,uv,8,gate,asked for help
+71,uv,9,trust,right
+71,uv,9,gate,right
+72,order,1,trust,wrong
+72,order,1,gate,asked for help
+72,order,2,trust,right
+72,order,2,gate,asked for help
+72,order,3,trust,wrong
+72,order,3,gate,asked for help
+72,order,4,trust,right
+72,order,4,gate,right
+72,order,5,trust,right
+72,order,5,gate,asked for help
+72,order,6,trust,right
+72,order,6,gate,right
+72,order,7,trust,right
+72,order,7,gate,asked for help
+72,order,8,trust,right
+72,order,8,gate,right
+72,order,9,trust,right
+72,order,9,gate,right
+73,order,1,trust,right
+73,order,1,gate,asked for help
+73,order,2,trust,right
+73,order,2,gate,right
+73,order,3,trust,right
+73,order,3,gate,asked for help
+73,order,4,trust,wrong
+73,order,4,gate,asked for help
+73,order,5,trust,wrong
+73,order,5,gate,asked for help
+73,order,6,trust,right
+73,order,6,gate,right
+73,order,7,trust,right
+73,order,7,gate,right
+73,order,8,trust,right
+73,order,8,gate,right
+73,order,9,trust,right
+73,order,9,gate,right
+74,uv,1,trust,wrong
+74,uv,1,gate,asked for help
+74,uv,2,trust,wrong
+74,uv,2,gate,asked for help
+74,uv,3,trust,right
+74,uv,3,gate,asked for help
+74,uv,4,trust,wrong
+74,uv,4,gate,asked for help
+74,uv,5,trust,right
+74,uv,5,gate,right
+74,uv,6,trust,right
+74,uv,6,gate,right
+74,uv,7,trust,right
+74,uv,7,gate,right
+74,uv,8,trust,right
+74,uv,8,gate,right
+74,uv,9,trust,right
+74,uv,9,gate,right
+75,layout,1,trust,right
+75,layout,1,gate,asked for help
+75,layout,2,trust,right
+75,layout,2,gate,right
+75,layout,3,trust,wrong
+75,layout,3,gate,asked for help
+75,layout,4,trust,right
+75,layout,4,gate,right
+75,layout,5,trust,right
+75,layout,5,gate,right
+75,layout,6,trust,right
+75,layout,6,gate,right
+75,layout,7,trust,right
+75,layout,7,gate,right
+75,layout,8,trust,right
+75,layout,8,gate,right
+75,layout,9,trust,right
+75,layout,9,gate,right
+76,uv,1,trust,wrong
+76,uv,1,gate,asked for help
+76,uv,2,trust,wrong
+76,uv,2,gate,asked for help
+76,uv,3,trust,right
+76,uv,3,gate,right
+76,uv,4,trust,right
+76,uv,4,gate,asked for help
+76,uv,5,trust,right
+76,uv,5,gate,right
+76,uv,6,trust,right
+76,uv,6,gate,right
+76,uv,7,trust,right
+76,uv,7,gate,right
+76,uv,8,trust,right
+76,uv,8,gate,right
+76,uv,9,trust,right
+76,uv,9,gate,right
+77,order,1,trust,wrong
+77,order,1,gate,asked for help
+77,order,2,trust,right
+77,order,2,gate,asked for help
+77,order,3,trust,right
+77,order,3,gate,right
+77,order,4,trust,right
+77,order,4,gate,asked for help
+77,order,5,trust,right
+77,order,5,gate,asked for help
+77,order,6,trust,right
+77,order,6,gate,right
+77,order,7,trust,right
+77,order,7,gate,right
+77,order,8,trust,right
+77,order,8,gate,right
+77,order,9,trust,right
+77,order,9,gate,right
+78,layout,1,trust,right
+78,layout,1,gate,asked for help
+78,layout,2,trust,right
+78,layout,2,gate,asked for help
+78,layout,3,trust,right
+78,layout,3,gate,right
+78,layout,4,trust,right
+78,layout,4,gate,asked for help
+78,layout,5,trust,right
+78,layout,5,gate,asked for help
+78,layout,6,trust,right
+78,layout,6,gate,right
+78,layout,7,trust,right
+78,layout,7,gate,asked for help
+78,layout,8,trust,right
+78,layout,8,gate,right
+78,layout,9,trust,right
+78,layout,9,gate,right
+79,fs,1,trust,right
+79,fs,1,gate,asked for help
+79,fs,2,trust,right
+79,fs,2,gate,asked for help
+79,fs,3,trust,wrong
+79,fs,3,gate,asked for help
+79,fs,4,trust,right
+79,fs,4,gate,asked for help
+79,fs,5,trust,right
+79,fs,5,gate,right
+79,fs,6,trust,right
+79,fs,6,gate,right
+79,fs,7,trust,right
+79,fs,7,gate,asked for help
+79,fs,8,trust,right
+79,fs,8,gate,asked for help
+79,fs,9,trust,right
+79,fs,9,gate,right
+80,nothing,1,trust,right
+80,nothing,1,gate,asked for help
+80,nothing,2,trust,right
+80,nothing,2,gate,asked for help
+80,nothing,3,trust,right
+80,nothing,3,gate,asked for help
+80,nothing,4,trust,right
+80,nothing,4,gate,asked for help
+80,nothing,5,trust,right
+80,nothing,5,gate,right
+80,nothing,6,trust,right
+80,nothing,6,gate,asked for help
+80,nothing,7,trust,right
+80,nothing,7,gate,right
+80,nothing,8,trust,right
+80,nothing,8,gate,right
+80,nothing,9,trust,right
+80,nothing,9,gate,right
+81,fs,1,trust,wrong
+81,fs,1,gate,asked for help
+81,fs,2,trust,right
+81,fs,2,gate,asked for help
+81,fs,3,trust,right
+81,fs,3,gate,asked for help
+81,fs,4,trust,right
+81,fs,4,gate,asked for help
+81,fs,5,trust,right
+81,fs,5,gate,asked for help
+81,fs,6,trust,right
+81,fs,6,gate,right
+81,fs,7,trust,right
+81,fs,7,gate,right
+81,fs,8,trust,right
+81,fs,8,gate,right
+81,fs,9,trust,right
+81,fs,9,gate,right
+82,order,1,trust,right
+82,order,1,gate,asked for help
+82,order,2,trust,wrong
+82,order,2,gate,asked for help
+82,order,3,trust,wrong
+82,order,3,gate,asked for help
+82,order,4,trust,right
+82,order,4,gate,asked for help
+82,order,5,trust,right
+82,order,5,gate,right
+82,order,6,trust,right
+82,order,6,gate,asked for help
+82,order,7,trust,right
+82,order,7,gate,right
+82,order,8,trust,right
+82,order,8,gate,right
+82,order,9,trust,right
+82,order,9,gate,right
+83,layout,1,trust,wrong
+83,layout,1,gate,asked for help
+83,layout,2,trust,right
+83,layout,2,gate,asked for help
+83,layout,3,trust,right
+83,layout,3,gate,right
+83,layout,4,trust,right
+83,layout,4,gate,asked for help
+83,layout,5,trust,right
+83,layout,5,gate,asked for help
+83,layout,6,trust,right
+83,layout,6,gate,right
+83,layout,7,trust,right
+83,layout,7,gate,right
+83,layout,8,trust,right
+83,layout,8,gate,right
+83,layout,9,trust,right
+83,layout,9,gate,right
+84,uv,1,trust,wrong
+84,uv,1,gate,asked for help
+84,uv,2,trust,wrong
+84,uv,2,gate,asked for help
+84,uv,3,trust,wrong
+84,uv,3,gate,asked for help
+84,uv,4,trust,right
+84,uv,4,gate,right
+84,uv,5,trust,right
+84,uv,5,gate,right
+84,uv,6,trust,right
+84,uv,6,gate,right
+84,uv,7,trust,right
+84,uv,7,gate,right
+84,uv,8,trust,right
+84,uv,8,gate,right
+84,uv,9,trust,right
+84,uv,9,gate,right
+85,first,1,trust,right
+85,first,1,gate,asked for help
+85,first,2,trust,right
+85,first,2,gate,asked for help
+85,first,3,trust,right
+85,first,3,gate,asked for help
+85,first,4,trust,right
+85,first,4,gate,asked for help
+85,first,5,trust,right
+85,first,5,gate,right
+85,first,6,trust,right
+85,first,6,gate,right
+85,first,7,trust,right
+85,first,7,gate,right
+85,first,8,trust,right
+85,first,8,gate,right
+85,first,9,trust,right
+85,first,9,gate,right
+86,layout,1,trust,right
+86,layout,1,gate,asked for help
+86,layout,2,trust,right
+86,layout,2,gate,right
+86,layout,3,trust,wrong
+86,layout,3,gate,wrong
+86,layout,4,trust,right
+86,layout,4,gate,asked for help
+86,layout,5,trust,right
+86,layout,5,gate,asked for help
+86,layout,6,trust,right
+86,layout,6,gate,right
+86,layout,7,trust,right
+86,layout,7,gate,asked for help
+86,layout,8,trust,right
+86,layout,8,gate,right
+86,layout,9,trust,right
+86,layout,9,gate,right
+87,order,1,trust,wrong
+87,order,1,gate,asked for help
+87,order,2,trust,wrong
+87,order,2,gate,asked for help
+87,order,3,trust,wrong
+87,order,3,gate,asked for help
+87,order,4,trust,right
+87,order,4,gate,asked for help
+87,order,5,trust,right
+87,order,5,gate,right
+87,order,6,trust,right
+87,order,6,gate,asked for help
+87,order,7,trust,right
+87,order,7,gate,right
+87,order,8,trust,right
+87,order,8,gate,right
+87,order,9,trust,right
+87,order,9,gate,right
+88,uv,1,trust,wrong
+88,uv,1,gate,asked for help
+88,uv,2,trust,wrong
+88,uv,2,gate,asked for help
+88,uv,3,trust,wrong
+88,uv,3,gate,asked for help
+88,uv,4,trust,wrong
+88,uv,4,gate,asked for help
+88,uv,5,trust,right
+88,uv,5,gate,right
+88,uv,6,trust,right
+88,uv,6,gate,right
+88,uv,7,trust,right
+88,uv,7,gate,right
+88,uv,8,trust,right
+88,uv,8,gate,right
+88,uv,9,trust,right
+88,uv,9,gate,right
+89,uv,1,trust,wrong
+89,uv,1,gate,asked for help
+89,uv,2,trust,wrong
+89,uv,2,gate,asked for help
+89,uv,3,trust,wrong
+89,uv,3,gate,asked for help
+89,uv,4,trust,right
+89,uv,4,gate,right
+89,uv,5,trust,right
+89,uv,5,gate,right
+89,uv,6,trust,right
+89,uv,6,gate,right
+89,uv,7,trust,right
+89,uv,7,gate,right
+89,uv,8,trust,right
+89,uv,8,gate,right
+89,uv,9,trust,right
+89,uv,9,gate,right
+90,layout,1,trust,right
+90,layout,1,gate,asked for help
+90,layout,2,trust,wrong
+90,layout,2,gate,asked for help
+90,layout,3,trust,wrong
+90,layout,3,gate,asked for help
+90,layout,4,trust,wrong
+90,layout,4,gate,asked for help
+90,layout,5,trust,right
+90,layout,5,gate,asked for help
+90,layout,6,trust,right
+90,layout,6,gate,right
+90,layout,7,trust,right
+90,layout,7,gate,right
+90,layout,8,trust,right
+90,layout,8,gate,asked for help
+90,layout,9,trust,right
+90,layout,9,gate,right
+91,uv,1,trust,wrong
+91,uv,1,gate,asked for help
+91,uv,2,trust,wrong
+91,uv,2,gate,asked for help
+91,uv,3,trust,wrong
+91,uv,3,gate,asked for help
+91,uv,4,trust,wrong
+91,uv,4,gate,asked for help
+91,uv,5,trust,right
+91,uv,5,gate,right
+91,uv,6,trust,right
+91,uv,6,gate,right
+91,uv,7,trust,right
+91,uv,7,gate,right
+91,uv,8,trust,wrong
+91,uv,8,gate,asked for help
+91,uv,9,trust,right
+91,uv,9,gate,right
+92,first,1,trust,right
+92,first,1,gate,asked for help
+92,first,2,trust,right
+92,first,2,gate,asked for help
+92,first,3,trust,right
+92,first,3,gate,asked for help
+92,first,4,trust,right
+92,first,4,gate,asked for help
+92,first,5,trust,right
+92,first,5,gate,asked for help
+92,first,6,trust,right
+92,first,6,gate,asked for help
+92,first,7,trust,right
+92,first,7,gate,right
+92,first,8,trust,right
+92,first,8,gate,right
+92,first,9,trust,right
+92,first,9,gate,right
+93,first,1,trust,wrong
+93,first,1,gate,asked for help
+93,first,2,trust,right
+93,first,2,gate,asked for help
+93,first,3,trust,right
+93,first,3,gate,right
+93,first,4,trust,right
+93,first,4,gate,right
+93,first,5,trust,right
+93,first,5,gate,right
+93,first,6,trust,right
+93,first,6,gate,right
+93,first,7,trust,right
+93,first,7,gate,right
+93,first,8,trust,right
+93,first,8,gate,right
+93,first,9,trust,right
+93,first,9,gate,right
+94,uv,1,trust,right
+94,uv,1,gate,asked for help
+94,uv,2,trust,right
+94,uv,2,gate,asked for help
+94,uv,3,trust,wrong
+94,uv,3,gate,asked for help
+94,uv,4,trust,right
+94,uv,4,gate,right
+94,uv,5,trust,wrong
+94,uv,5,gate,asked for help
+94,uv,6,trust,wrong
+94,uv,6,gate,asked for help
+94,uv,7,trust,right
+94,uv,7,gate,right
+94,uv,8,trust,right
+94,uv,8,gate,right
+94,uv,9,trust,right
+94,uv,9,gate,right
+95,order,1,trust,wrong
+95,order,1,gate,asked for help
+95,order,2,trust,wrong
+95,order,2,gate,asked for help
+95,order,3,trust,wrong
+95,order,3,gate,asked for help
+95,order,4,trust,right
+95,order,4,gate,right
+95,order,5,trust,right
+95,order,5,gate,right
+95,order,6,trust,right
+95,order,6,gate,right
+95,order,7,trust,right
+95,order,7,gate,asked for help
+95,order,8,trust,right
+95,order,8,gate,right
+95,order,9,trust,right
+95,order,9,gate,right
+96,layout,1,trust,wrong
+96,layout,1,gate,asked for help
+96,layout,2,trust,wrong
+96,layout,2,gate,asked for help
+96,layout,3,trust,right
+96,layout,3,gate,right
+96,layout,4,trust,right
+96,layout,4,gate,asked for help
+96,layout,5,trust,right
+96,layout,5,gate,asked for help
+96,layout,6,trust,right
+96,layout,6,gate,right
+96,layout,7,trust,right
+96,layout,7,gate,right
+96,layout,8,trust,right
+96,layout,8,gate,right
+96,layout,9,trust,right
+96,layout,9,gate,right
+97,layout,1,trust,wrong
+97,layout,1,gate,asked for help
+97,layout,2,trust,right
+97,layout,2,gate,asked for help
+97,layout,3,trust,right
+97,layout,3,gate,right
+97,layout,4,trust,right
+97,layout,4,gate,right
+97,layout,5,trust,right
+97,layout,5,gate,asked for help
+97,layout,6,trust,right
+97,layout,6,gate,right
+97,layout,7,trust,right
+97,layout,7,gate,right
+97,layout,8,trust,right
+97,layout,8,gate,right
+97,layout,9,trust,right
+97,layout,9,gate,right
+98,nothing,1,trust,right
+98,nothing,1,gate,asked for help
+98,nothing,2,trust,right
+98,nothing,2,gate,asked for help
+98,nothing,3,trust,right
+98,nothing,3,gate,asked for help
+98,nothing,4,trust,right
+98,nothing,4,gate,right
+98,nothing,5,trust,right
+98,nothing,5,gate,asked for help
+98,nothing,6,trust,right
+98,nothing,6,gate,right
+98,nothing,7,trust,right
+98,nothing,7,gate,asked for help
+98,nothing,8,trust,right
+98,nothing,8,gate,asked for help
+98,nothing,9,trust,right
+98,nothing,9,gate,right
+99,layout,1,trust,right
+99,layout,1,gate,asked for help
+99,layout,2,trust,right
+99,layout,2,gate,asked for help
+99,layout,3,trust,right
+99,layout,3,gate,asked for help
+99,layout,4,trust,right
+99,layout,4,gate,asked for help
+99,layout,5,trust,right
+99,layout,5,gate,right
+99,layout,6,trust,right
+99,layout,6,gate,asked for help
+99,layout,7,trust,right
+99,layout,7,gate,right
+99,layout,8,trust,right
+99,layout,8,gate,right
+99,layout,9,trust,right
+99,layout,9,gate,right
+100,order,1,trust,wrong
+100,order,1,gate,asked for help
+100,order,2,trust,right
+100,order,2,gate,right
+100,order,3,trust,right
+100,order,3,gate,asked for help
+100,order,4,trust,right
+100,order,4,gate,asked for help
+100,order,5,trust,right
+100,order,5,gate,asked for help
+100,order,6,trust,right
+100,order,6,gate,right
+100,order,7,trust,right
+100,order,7,gate,right
+100,order,8,trust,right
+100,order,8,gate,right
+100,order,9,trust,right
+100,order,9,gate,right
+101,uv,1,trust,wrong
+101,uv,1,gate,asked for help
+101,uv,2,trust,wrong
+101,uv,2,gate,asked for help
+101,uv,3,trust,wrong
+101,uv,3,gate,asked for help
+101,uv,4,trust,right
+101,uv,4,gate,right
+101,uv,5,trust,wrong
+101,uv,5,gate,asked for help
+101,uv,6,trust,right
+101,uv,6,gate,right
+101,uv,7,trust,right
+101,uv,7,gate,right
+101,uv,8,trust,wrong
+101,uv,8,gate,asked for help
+101,uv,9,trust,right
+101,uv,9,gate,right
+102,uv,1,trust,wrong
+102,uv,1,gate,asked for help
+102,uv,2,trust,wrong
+102,uv,2,gate,asked for help
+102,uv,3,trust,wrong
+102,uv,3,gate,asked for help
+102,uv,4,trust,right
+102,uv,4,gate,right
+102,uv,5,trust,right
+102,uv,5,gate,right
+102,uv,6,trust,right
+102,uv,6,gate,right
+102,uv,7,trust,wrong
+102,uv,7,gate,asked for help
+102,uv,8,trust,right
+102,uv,8,gate,right
+102,uv,9,trust,right
+102,uv,9,gate,right
+103,order,1,trust,wrong
+103,order,1,gate,asked for help
+103,order,2,trust,right
+103,order,2,gate,asked for help
+103,order,3,trust,right
+103,order,3,gate,right
+103,order,4,trust,wrong
+103,order,4,gate,asked for help
+103,order,5,trust,right
+103,order,5,gate,asked for help
+103,order,6,trust,right
+103,order,6,gate,right
+103,order,7,trust,right
+103,order,7,gate,right
+103,order,8,trust,right
+103,order,8,gate,right
+103,order,9,trust,right
+103,order,9,gate,right
+104,order,1,trust,wrong
+104,order,1,gate,asked for help
+104,order,2,trust,wrong
+104,order,2,gate,asked for help
+104,order,3,trust,wrong
+104,order,3,gate,asked for help
+104,order,4,trust,right
+104,order,4,gate,asked for help
+104,order,5,trust,wrong
+104,order,5,gate,asked for help
+104,order,6,trust,wrong
+104,order,6,gate,asked for help
+104,order,7,trust,right
+104,order,7,gate,right
+104,order,8,trust,right
+104,order,8,gate,right
+104,order,9,trust,right
+104,order,9,gate,right
+105,nothing,1,trust,right
+105,nothing,1,gate,asked for help
+105,nothing,2,trust,right
+105,nothing,2,gate,asked for help
+105,nothing,3,trust,right
+105,nothing,3,gate,asked for help
+105,nothing,4,trust,right
+105,nothing,4,gate,asked for help
+105,nothing,5,trust,right
+105,nothing,5,gate,asked for help
+105,nothing,6,trust,right
+105,nothing,6,gate,asked for help
+105,nothing,7,trust,right
+105,nothing,7,gate,asked for help
+105,nothing,8,trust,right
+105,nothing,8,gate,right
+105,nothing,9,trust,right
+105,nothing,9,gate,right
+106,nothing,1,trust,right
+106,nothing,1,gate,asked for help
+106,nothing,2,trust,right
+106,nothing,2,gate,asked for help
+106,nothing,3,trust,right
+106,nothing,3,gate,right
+106,nothing,4,trust,right
+106,nothing,4,gate,right
+106,nothing,5,trust,right
+106,nothing,5,gate,right
+106,nothing,6,trust,right
+106,nothing,6,gate,right
+106,nothing,7,trust,right
+106,nothing,7,gate,right
+106,nothing,8,trust,right
+106,nothing,8,gate,right
+106,nothing,9,trust,right
+106,nothing,9,gate,right
+107,layout,1,trust,right
+107,layout,1,gate,asked for help
+107,layout,2,trust,right
+107,layout,2,gate,asked for help
+107,layout,3,trust,right
+107,layout,3,gate,asked for help
+107,layout,4,trust,right
+107,layout,4,gate,right
+107,layout,5,trust,right
+107,layout,5,gate,asked for help
+107,layout,6,trust,right
+107,layout,6,gate,asked for help
+107,layout,7,trust,right
+107,layout,7,gate,right
+107,layout,8,trust,right
+107,layout,8,gate,right
+107,layout,9,trust,right
+107,layout,9,gate,right
+108,nothing,1,trust,right
+108,nothing,1,gate,asked for help
+108,nothing,2,trust,right
+108,nothing,2,gate,right
+108,nothing,3,trust,right
+108,nothing,3,gate,asked for help
+108,nothing,4,trust,right
+108,nothing,4,gate,asked for help
+108,nothing,5,trust,right
+108,nothing,5,gate,asked for help
+108,nothing,6,trust,right
+108,nothing,6,gate,right
+108,nothing,7,trust,right
+108,nothing,7,gate,right
+108,nothing,8,trust,right
+108,nothing,8,gate,right
+108,nothing,9,trust,right
+108,nothing,9,gate,right
+109,uv,1,trust,right
+109,uv,1,gate,asked for help
+109,uv,2,trust,wrong
+109,uv,2,gate,asked for help
+109,uv,3,trust,right
+109,uv,3,gate,right
+109,uv,4,trust,right
+109,uv,4,gate,right
+109,uv,5,trust,right
+109,uv,5,gate,right
+109,uv,6,trust,wrong
+109,uv,6,gate,asked for help
+109,uv,7,trust,right
+109,uv,7,gate,right
+109,uv,8,trust,right
+109,uv,8,gate,right
+109,uv,9,trust,right
+109,uv,9,gate,right
+110,uv,1,trust,wrong
+110,uv,1,gate,asked for help
+110,uv,2,trust,wrong
+110,uv,2,gate,asked for help
+110,uv,3,trust,right
+110,uv,3,gate,right
+110,uv,4,trust,right
+110,uv,4,gate,right
+110,uv,5,trust,wrong
+110,uv,5,gate,asked for help
+110,uv,6,trust,right
+110,uv,6,gate,right
+110,uv,7,trust,right
+110,uv,7,gate,right
+110,uv,8,trust,wrong
+110,uv,8,gate,asked for help
+110,uv,9,trust,right
+110,uv,9,gate,right
+111,layout,1,trust,wrong
+111,layout,1,gate,asked for help
+111,layout,2,trust,right
+111,layout,2,gate,asked for help
+111,layout,3,trust,right
+111,layout,3,gate,asked for help
+111,layout,4,trust,wrong
+111,layout,4,gate,asked for help
+111,layout,5,trust,right
+111,layout,5,gate,asked for help
+111,layout,6,trust,right
+111,layout,6,gate,right
+111,layout,7,trust,right
+111,layout,7,gate,right
+111,layout,8,trust,right
+111,layout,8,gate,right
+111,layout,9,trust,right
+111,layout,9,gate,right
+112,uv,1,trust,wrong
+112,uv,1,gate,asked for help
+112,uv,2,trust,wrong
+112,uv,2,gate,asked for help
+112,uv,3,trust,wrong
+112,uv,3,gate,asked for help
+112,uv,4,trust,wrong
+112,uv,4,gate,asked for help
+112,uv,5,trust,wrong
+112,uv,5,gate,asked for help
+112,uv,6,trust,wrong
+112,uv,6,gate,asked for help
+112,uv,7,trust,wrong
+112,uv,7,gate,asked for help
+112,uv,8,trust,right
+112,uv,8,gate,right
+112,uv,9,trust,right
+112,uv,9,gate,right
+113,nothing,1,trust,right
+113,nothing,1,gate,asked for help
+113,nothing,2,trust,right
+113,nothing,2,gate,asked for help
+113,nothing,3,trust,right
+113,nothing,3,gate,asked for help
+113,nothing,4,trust,right
+113,nothing,4,gate,asked for help
+113,nothing,5,trust,right
+113,nothing,5,gate,asked for help
+113,nothing,6,trust,right
+113,nothing,6,gate,right
+113,nothing,7,trust,right
+113,nothing,7,gate,right
+113,nothing,8,trust,right
+113,nothing,8,gate,right
+113,nothing,9,trust,right
+113,nothing,9,gate,right
+114,first,1,trust,wrong
+114,first,1,gate,asked for help
+114,first,2,trust,right
+114,first,2,gate,asked for help
+114,first,3,trust,right
+114,first,3,gate,asked for help
+114,first,4,trust,right
+114,first,4,gate,asked for help
+114,first,5,trust,right
+114,first,5,gate,right
+114,first,6,trust,right
+114,first,6,gate,right
+114,first,7,trust,right
+114,first,7,gate,right
+114,first,8,trust,right
+114,first,8,gate,right
+114,first,9,trust,right
+114,first,9,gate,right
+115,layout,1,trust,right
+115,layout,1,gate,asked for help
+115,layout,2,trust,right
+115,layout,2,gate,asked for help
+115,layout,3,trust,right
+115,layout,3,gate,right
+115,layout,4,trust,right
+115,layout,4,gate,asked for help
+115,layout,5,trust,right
+115,layout,5,gate,asked for help
+115,layout,6,trust,right
+115,layout,6,gate,asked for help
+115,layout,7,trust,right
+115,layout,7,gate,asked for help
+115,layout,8,trust,right
+115,layout,8,gate,right
+115,layout,9,trust,right
+115,layout,9,gate,right
+116,fs,1,trust,wrong
+116,fs,1,gate,asked for help
+116,fs,2,trust,right
+116,fs,2,gate,asked for help
+116,fs,3,trust,right
+116,fs,3,gate,asked for help
+116,fs,4,trust,right
+116,fs,4,gate,asked for help
+116,fs,5,trust,right
+116,fs,5,gate,asked for help
+116,fs,6,trust,right
+116,fs,6,gate,asked for help
+116,fs,7,trust,right
+116,fs,7,gate,asked for help
+116,fs,8,trust,right
+116,fs,8,gate,asked for help
+116,fs,9,trust,right
+116,fs,9,gate,right
+117,layout,1,trust,wrong
+117,layout,1,gate,asked for help
+117,layout,2,trust,wrong
+117,layout,2,gate,asked for help
+117,layout,3,trust,right
+117,layout,3,gate,asked for help
+117,layout,4,trust,right
+117,layout,4,gate,right
+117,layout,5,trust,right
+117,layout,5,gate,right
+117,layout,6,trust,right
+117,layout,6,gate,right
+117,layout,7,trust,right
+117,layout,7,gate,right
+117,layout,8,trust,right
+117,layout,8,gate,right
+117,layout,9,trust,right
+117,layout,9,gate,right
+118,order,1,trust,wrong
+118,order,1,gate,asked for help
+118,order,2,trust,right
+118,order,2,gate,asked for help
+118,order,3,trust,right
+118,order,3,gate,asked for help
+118,order,4,trust,right
+118,order,4,gate,asked for help
+118,order,5,trust,right
+118,order,5,gate,right
+118,order,6,trust,right
+118,order,6,gate,right
+118,order,7,trust,right
+118,order,7,gate,right
+118,order,8,trust,right
+118,order,8,gate,right
+118,order,9,trust,right
+118,order,9,gate,right
+119,uv,1,trust,wrong
+119,uv,1,gate,asked for help
+119,uv,2,trust,wrong
+119,uv,2,gate,asked for help
+119,uv,3,trust,wrong
+119,uv,3,gate,asked for help
+119,uv,4,trust,wrong
+119,uv,4,gate,asked for help
+119,uv,5,trust,right
+119,uv,5,gate,right
+119,uv,6,trust,right
+119,uv,6,gate,right
+119,uv,7,trust,wrong
+119,uv,7,gate,asked for help
+119,uv,8,trust,wrong
+119,uv,8,gate,asked for help
+119,uv,9,trust,right
+119,uv,9,gate,right
+120,order,1,trust,wrong
+120,order,1,gate,asked for help
+120,order,2,trust,wrong
+120,order,2,gate,asked for help
+120,order,3,trust,right
+120,order,3,gate,asked for help
+120,order,4,trust,right
+120,order,4,gate,asked for help
+120,order,5,trust,right
+120,order,5,gate,asked for help
+120,order,6,trust,right
+120,order,6,gate,right
+120,order,7,trust,right
+120,order,7,gate,right
+120,order,8,trust,right
+120,order,8,gate,right
+120,order,9,trust,right
+120,order,9,gate,right
+121,uv,1,trust,wrong
+121,uv,1,gate,asked for help
+121,uv,2,trust,wrong
+121,uv,2,gate,asked for help
+121,uv,3,trust,wrong
+121,uv,3,gate,asked for help
+121,uv,4,trust,right
+121,uv,4,gate,right
+121,uv,5,trust,right
+121,uv,5,gate,right
+121,uv,6,trust,right
+121,uv,6,gate,right
+121,uv,7,trust,right
+121,uv,7,gate,right
+121,uv,8,trust,right
+121,uv,8,gate,right
+121,uv,9,trust,right
+121,uv,9,gate,right
+122,first,1,trust,right
+122,first,1,gate,asked for help
+122,first,2,trust,right
+122,first,2,gate,asked for help
+122,first,3,trust,right
+122,first,3,gate,asked for help
+122,first,4,trust,right
+122,first,4,gate,asked for help
+122,first,5,trust,right
+122,first,5,gate,asked for help
+122,first,6,trust,right
+122,first,6,gate,right
+122,first,7,trust,right
+122,first,7,gate,right
+122,first,8,trust,right
+122,first,8,gate,right
+122,first,9,trust,right
+122,first,9,gate,right
+123,order,1,trust,right
+123,order,1,gate,asked for help
+123,order,2,trust,right
+123,order,2,gate,asked for help
+123,order,3,trust,wrong
+123,order,3,gate,asked for help
+123,order,4,trust,right
+123,order,4,gate,asked for help
+123,order,5,trust,right
+123,order,5,gate,asked for help
+123,order,6,trust,right
+123,order,6,gate,right
+123,order,7,trust,right
+123,order,7,gate,asked for help
+123,order,8,trust,right
+123,order,8,gate,right
+123,order,9,trust,right
+123,order,9,gate,right
+124,fs,1,trust,right
+124,fs,1,gate,asked for help
+124,fs,2,trust,wrong
+124,fs,2,gate,asked for help
+124,fs,3,trust,right
+124,fs,3,gate,asked for help
+124,fs,4,trust,right
+124,fs,4,gate,right
+124,fs,5,trust,right
+124,fs,5,gate,right
+124,fs,6,trust,right
+124,fs,6,gate,right
+124,fs,7,trust,right
+124,fs,7,gate,right
+124,fs,8,trust,right
+124,fs,8,gate,right
+124,fs,9,trust,right
+124,fs,9,gate,right
+125,first,1,trust,right
+125,first,1,gate,asked for help
+125,first,2,trust,right
+125,first,2,gate,asked for help
+125,first,3,trust,right
+125,first,3,gate,asked for help
+125,first,4,trust,right
+125,first,4,gate,asked for help
+125,first,5,trust,right
+125,first,5,gate,right
+125,first,6,trust,right
+125,first,6,gate,right
+125,first,7,trust,right
+125,first,7,gate,right
+125,first,8,trust,right
+125,first,8,gate,right
+125,first,9,trust,right
+125,first,9,gate,right
+126,nothing,1,trust,right
+126,nothing,1,gate,asked for help
+126,nothing,2,trust,right
+126,nothing,2,gate,asked for help
+126,nothing,3,trust,right
+126,nothing,3,gate,asked for help
+126,nothing,4,trust,right
+126,nothing,4,gate,asked for help
+126,nothing,5,trust,right
+126,nothing,5,gate,right
+126,nothing,6,trust,right
+126,nothing,6,gate,right
+126,nothing,7,trust,right
+126,nothing,7,gate,right
+126,nothing,8,trust,right
+126,nothing,8,gate,right
+126,nothing,9,trust,right
+126,nothing,9,gate,right
+127,order,1,trust,right
+127,order,1,gate,asked for help
+127,order,2,trust,right
+127,order,2,gate,asked for help
+127,order,3,trust,right
+127,order,3,gate,asked for help
+127,order,4,trust,right
+127,order,4,gate,asked for help
+127,order,5,trust,right
+127,order,5,gate,right
+127,order,6,trust,right
+127,order,6,gate,right
+127,order,7,trust,right
+127,order,7,gate,right
+127,order,8,trust,right
+127,order,8,gate,right
+127,order,9,trust,right
+127,order,9,gate,right
+128,first,1,trust,right
+128,first,1,gate,asked for help
+128,first,2,trust,right
+128,first,2,gate,asked for help
+128,first,3,trust,wrong
+128,first,3,gate,asked for help
+128,first,4,trust,right
+128,first,4,gate,right
+128,first,5,trust,right
+128,first,5,gate,right
+128,first,6,trust,right
+128,first,6,gate,asked for help
+128,first,7,trust,right
+128,first,7,gate,right
+128,first,8,trust,right
+128,first,8,gate,right
+128,first,9,trust,right
+128,first,9,gate,right
+129,fs,1,trust,right
+129,fs,1,gate,asked for help
+129,fs,2,trust,right
+129,fs,2,gate,asked for help
+129,fs,3,trust,right
+129,fs,3,gate,asked for help
+129,fs,4,trust,right
+129,fs,4,gate,asked for help
+129,fs,5,trust,right
+129,fs,5,gate,asked for help
+129,fs,6,trust,right
+129,fs,6,gate,asked for help
+129,fs,7,trust,right
+129,fs,7,gate,right
+129,fs,8,trust,right
+129,fs,8,gate,right
+129,fs,9,trust,right
+129,fs,9,gate,right
+130,order,1,trust,right
+130,order,1,gate,asked for help
+130,order,2,trust,asked for help
+130,order,2,gate,asked for help
+130,order,3,trust,wrong
+130,order,3,gate,asked for help
+130,order,4,trust,asked for help
+130,order,4,gate,asked for help
+130,order,5,trust,asked for help
+130,order,5,gate,asked for help
+130,order,6,trust,asked for help
+130,order,6,gate,asked for help
+130,order,7,trust,asked for help
+130,order,7,gate,asked for help
+130,order,8,trust,asked for help
+130,order,8,gate,asked for help
+130,order,9,trust,asked for help
+130,order,9,gate,asked for help
+131,layout,1,trust,wrong
+131,layout,1,gate,asked for help
+131,layout,2,trust,right
+131,layout,2,gate,asked for help
+131,layout,3,trust,right
+131,layout,3,gate,asked for help
+131,layout,4,trust,right
+131,layout,4,gate,asked for help
+131,layout,5,trust,right
+131,layout,5,gate,right
+131,layout,6,trust,right
+131,layout,6,gate,right
+131,layout,7,trust,right
+131,layout,7,gate,right
+131,layout,8,trust,right
+131,layout,8,gate,right
+131,layout,9,trust,right
+131,layout,9,gate,right
+132,uv,1,trust,wrong
+132,uv,1,gate,asked for help
+132,uv,2,trust,wrong
+132,uv,2,gate,asked for help
+132,uv,3,trust,right
+132,uv,3,gate,right
+132,uv,4,trust,wrong
+132,uv,4,gate,asked for help
+132,uv,5,trust,right
+132,uv,5,gate,right
+132,uv,6,trust,right
+132,uv,6,gate,right
+132,uv,7,trust,right
+132,uv,7,gate,right
+132,uv,8,trust,right
+132,uv,8,gate,right
+132,uv,9,trust,right
+132,uv,9,gate,right
+133,first,1,trust,right
+133,first,1,gate,asked for help
+133,first,2,trust,right
+133,first,2,gate,asked for help
+133,first,3,trust,right
+133,first,3,gate,asked for help
+133,first,4,trust,right
+133,first,4,gate,asked for help
+133,first,5,trust,right
+133,first,5,gate,right
+133,first,6,trust,right
+133,first,6,gate,asked for help
+133,first,7,trust,right
+133,first,7,gate,asked for help
+133,first,8,trust,right
+133,first,8,gate,right
+133,first,9,trust,right
+133,first,9,gate,right
+134,layout,1,trust,right
+134,layout,1,gate,asked for help
+134,layout,2,trust,right
+134,layout,2,gate,asked for help
+134,layout,3,trust,right
+134,layout,3,gate,right
+134,layout,4,trust,right
+134,layout,4,gate,asked for help
+134,layout,5,trust,right
+134,layout,5,gate,right
+134,layout,6,trust,right
+134,layout,6,gate,right
+134,layout,7,trust,right
+134,layout,7,gate,right
+134,layout,8,trust,right
+134,layout,8,gate,right
+134,layout,9,trust,right
+134,layout,9,gate,right
+135,fs,1,trust,right
+135,fs,1,gate,asked for help
+135,fs,2,trust,right
+135,fs,2,gate,asked for help
+135,fs,3,trust,right
+135,fs,3,gate,asked for help
+135,fs,4,trust,right
+135,fs,4,gate,asked for help
+135,fs,5,trust,right
+135,fs,5,gate,asked for help
+135,fs,6,trust,right
+135,fs,6,gate,asked for help
+135,fs,7,trust,right
+135,fs,7,gate,right
+135,fs,8,trust,right
+135,fs,8,gate,right
+135,fs,9,trust,right
+135,fs,9,gate,right
+136,nothing,1,trust,right
+136,nothing,1,gate,asked for help
+136,nothing,2,trust,right
+136,nothing,2,gate,asked for help
+136,nothing,3,trust,right
+136,nothing,3,gate,asked for help
+136,nothing,4,trust,right
+136,nothing,4,gate,right
+136,nothing,5,trust,right
+136,nothing,5,gate,asked for help
+136,nothing,6,trust,right
+136,nothing,6,gate,asked for help
+136,nothing,7,trust,right
+136,nothing,7,gate,asked for help
+136,nothing,8,trust,right
+136,nothing,8,gate,right
+136,nothing,9,trust,right
+136,nothing,9,gate,right
+137,first,1,trust,wrong
+137,first,1,gate,asked for help
+137,first,2,trust,right
+137,first,2,gate,asked for help
+137,first,3,trust,right
+137,first,3,gate,asked for help
+137,first,4,trust,right
+137,first,4,gate,right
+137,first,5,trust,right
+137,first,5,gate,right
+137,first,6,trust,right
+137,first,6,gate,asked for help
+137,first,7,trust,right
+137,first,7,gate,right
+137,first,8,trust,right
+137,first,8,gate,right
+137,first,9,trust,right
+137,first,9,gate,right
+138,layout,1,trust,wrong
+138,layout,1,gate,asked for help
+138,layout,2,trust,wrong
+138,layout,2,gate,asked for help
+138,layout,3,trust,wrong
+138,layout,3,gate,asked for help
+138,layout,4,trust,right
+138,layout,4,gate,right
+138,layout,5,trust,right
+138,layout,5,gate,asked for help
+138,layout,6,trust,right
+138,layout,6,gate,right
+138,layout,7,trust,right
+138,layout,7,gate,right
+138,layout,8,trust,right
+138,layout,8,gate,asked for help
+138,layout,9,trust,right
+138,layout,9,gate,right
+139,nothing,1,trust,right
+139,nothing,1,gate,asked for help
+139,nothing,2,trust,right
+139,nothing,2,gate,asked for help
+139,nothing,3,trust,right
+139,nothing,3,gate,asked for help
+139,nothing,4,trust,right
+139,nothing,4,gate,right
+139,nothing,5,trust,right
+139,nothing,5,gate,asked for help
+139,nothing,6,trust,right
+139,nothing,6,gate,right
+139,nothing,7,trust,right
+139,nothing,7,gate,right
+139,nothing,8,trust,right
+139,nothing,8,gate,right
+139,nothing,9,trust,right
+139,nothing,9,gate,right
+140,uv,1,trust,wrong
+140,uv,1,gate,asked for help
+140,uv,2,trust,wrong
+140,uv,2,gate,asked for help
+140,uv,3,trust,wrong
+140,uv,3,gate,asked for help
+140,uv,4,trust,wrong
+140,uv,4,gate,asked for help
+140,uv,5,trust,right
+140,uv,5,gate,right
+140,uv,6,trust,right
+140,uv,6,gate,right
+140,uv,7,trust,right
+140,uv,7,gate,right
+140,uv,8,trust,right
+140,uv,8,gate,right
+140,uv,9,trust,right
+140,uv,9,gate,right
+141,nothing,1,trust,right
+141,nothing,1,gate,asked for help
+141,nothing,2,trust,right
+141,nothing,2,gate,right
+141,nothing,3,trust,right
+141,nothing,3,gate,right
+141,nothing,4,trust,right
+141,nothing,4,gate,right
+141,nothing,5,trust,right
+141,nothing,5,gate,right
+141,nothing,6,trust,right
+141,nothing,6,gate,right
+141,nothing,7,trust,right
+141,nothing,7,gate,right
+141,nothing,8,trust,right
+141,nothing,8,gate,right
+141,nothing,9,trust,right
+141,nothing,9,gate,right
+142,layout,1,trust,right
+142,layout,1,gate,asked for help
+142,layout,2,trust,wrong
+142,layout,2,gate,asked for help
+142,layout,3,trust,right
+142,layout,3,gate,asked for help
+142,layout,4,trust,right
+142,layout,4,gate,right
+142,layout,5,trust,right
+142,layout,5,gate,asked for help
+142,layout,6,trust,right
+142,layout,6,gate,right
+142,layout,7,trust,right
+142,layout,7,gate,asked for help
+142,layout,8,trust,right
+142,layout,8,gate,right
+142,layout,9,trust,right
+142,layout,9,gate,right
+143,layout,1,trust,right
+143,layout,1,gate,asked for help
+143,layout,2,trust,right
+143,layout,2,gate,asked for help
+143,layout,3,trust,right
+143,layout,3,gate,asked for help
+143,layout,4,trust,right
+143,layout,4,gate,asked for help
+143,layout,5,trust,right
+143,layout,5,gate,asked for help
+143,layout,6,trust,right
+143,layout,6,gate,asked for help
+143,layout,7,trust,right
+143,layout,7,gate,asked for help
+143,layout,8,trust,right
+143,layout,8,gate,right
+143,layout,9,trust,right
+143,layout,9,gate,right
+144,order,1,trust,wrong
+144,order,1,gate,asked for help
+144,order,2,trust,wrong
+144,order,2,gate,asked for help
+144,order,3,trust,wrong
+144,order,3,gate,asked for help
+144,order,4,trust,wrong
+144,order,4,gate,asked for help
+144,order,5,trust,wrong
+144,order,5,gate,asked for help
+144,order,6,trust,right
+144,order,6,gate,right
+144,order,7,trust,right
+144,order,7,gate,right
+144,order,8,trust,right
+144,order,8,gate,right
+144,order,9,trust,right
+144,order,9,gate,right
+145,fs,1,trust,wrong
+145,fs,1,gate,asked for help
+145,fs,2,trust,right
+145,fs,2,gate,right
+145,fs,3,trust,right
+145,fs,3,gate,asked for help
+145,fs,4,trust,right
+145,fs,4,gate,asked for help
+145,fs,5,trust,right
+145,fs,5,gate,asked for help
+145,fs,6,trust,right
+145,fs,6,gate,right
+145,fs,7,trust,right
+145,fs,7,gate,right
+145,fs,8,trust,right
+145,fs,8,gate,right
+145,fs,9,trust,right
+145,fs,9,gate,right
+146,first,1,trust,right
+146,first,1,gate,asked for help
+146,first,2,trust,right
+146,first,2,gate,right
+146,first,3,trust,right
+146,first,3,gate,asked for help
+146,first,4,trust,right
+146,first,4,gate,right
+146,first,5,trust,right
+146,first,5,gate,asked for help
+146,first,6,trust,right
+146,first,6,gate,asked for help
+146,first,7,trust,right
+146,first,7,gate,right
+146,first,8,trust,right
+146,first,8,gate,right
+146,first,9,trust,right
+146,first,9,gate,right
+147,layout,1,trust,wrong
+147,layout,1,gate,asked for help
+147,layout,2,trust,right
+147,layout,2,gate,asked for help
+147,layout,3,trust,right
+147,layout,3,gate,asked for help
+147,layout,4,trust,right
+147,layout,4,gate,asked for help
+147,layout,5,trust,right
+147,layout,5,gate,right
+147,layout,6,trust,right
+147,layout,6,gate,asked for help
+147,layout,7,trust,right
+147,layout,7,gate,asked for help
+147,layout,8,trust,right
+147,layout,8,gate,right
+147,layout,9,trust,right
+147,layout,9,gate,right
+148,uv,1,trust,wrong
+148,uv,1,gate,asked for help
+148,uv,2,trust,wrong
+148,uv,2,gate,asked for help
+148,uv,3,trust,wrong
+148,uv,3,gate,asked for help
+148,uv,4,trust,right
+148,uv,4,gate,right
+148,uv,5,trust,right
+148,uv,5,gate,right
+148,uv,6,trust,right
+148,uv,6,gate,right
+148,uv,7,trust,right
+148,uv,7,gate,right
+148,uv,8,trust,right
+148,uv,8,gate,right
+148,uv,9,trust,right
+148,uv,9,gate,right
+149,order,1,trust,wrong
+149,order,1,gate,asked for help
+149,order,2,trust,right
+149,order,2,gate,asked for help
+149,order,3,trust,wrong
+149,order,3,gate,asked for help
+149,order,4,trust,right
+149,order,4,gate,right
+149,order,5,trust,right
+149,order,5,gate,asked for help
+149,order,6,trust,right
+149,order,6,gate,right
+149,order,7,trust,right
+149,order,7,gate,asked for help
+149,order,8,trust,right
+149,order,8,gate,asked for help
+149,order,9,trust,right
+149,order,9,gate,right
+150,uv,1,trust,wrong
+150,uv,1,gate,asked for help
+150,uv,2,trust,wrong
+150,uv,2,gate,asked for help
+150,uv,3,trust,wrong
+150,uv,3,gate,asked for help
+150,uv,4,trust,right
+150,uv,4,gate,right
+150,uv,5,trust,right
+150,uv,5,gate,right
+150,uv,6,trust,right
+150,uv,6,gate,right
+150,uv,7,trust,wrong
+150,uv,7,gate,asked for help
+150,uv,8,trust,right
+150,uv,8,gate,right
+150,uv,9,trust,right
+150,uv,9,gate,right
+151,uv,1,trust,wrong
+151,uv,1,gate,asked for help
+151,uv,2,trust,wrong
+151,uv,2,gate,asked for help
+151,uv,3,trust,wrong
+151,uv,3,gate,asked for help
+151,uv,4,trust,right
+151,uv,4,gate,right
+151,uv,5,trust,wrong
+151,uv,5,gate,asked for help
+151,uv,6,trust,wrong
+151,uv,6,gate,asked for help
+151,uv,7,trust,right
+151,uv,7,gate,right
+151,uv,8,trust,right
+151,uv,8,gate,right
+151,uv,9,trust,right
+151,uv,9,gate,right
+152,nothing,1,trust,right
+152,nothing,1,gate,asked for help
+152,nothing,2,trust,right
+152,nothing,2,gate,asked for help
+152,nothing,3,trust,right
+152,nothing,3,gate,asked for help
+152,nothing,4,trust,right
+152,nothing,4,gate,right
+152,nothing,5,trust,right
+152,nothing,5,gate,asked for help
+152,nothing,6,trust,right
+152,nothing,6,gate,asked for help
+152,nothing,7,trust,right
+152,nothing,7,gate,right
+152,nothing,8,trust,right
+152,nothing,8,gate,right
+152,nothing,9,trust,right
+152,nothing,9,gate,right
+153,nothing,1,trust,right
+153,nothing,1,gate,asked for help
+153,nothing,2,trust,right
+153,nothing,2,gate,asked for help
+153,nothing,3,trust,right
+153,nothing,3,gate,asked for help
+153,nothing,4,trust,right
+153,nothing,4,gate,right
+153,nothing,5,trust,right
+153,nothing,5,gate,asked for help
+153,nothing,6,trust,right
+153,nothing,6,gate,right
+153,nothing,7,trust,right
+153,nothing,7,gate,right
+153,nothing,8,trust,right
+153,nothing,8,gate,right
+153,nothing,9,trust,right
+153,nothing,9,gate,right
+154,order,1,trust,wrong
+154,order,1,gate,asked for help
+154,order,2,trust,right
+154,order,2,gate,right
+154,order,3,trust,right
+154,order,3,gate,asked for help
+154,order,4,trust,right
+154,order,4,gate,asked for help
+154,order,5,trust,right
+154,order,5,gate,asked for help
+154,order,6,trust,right
+154,order,6,gate,right
+154,order,7,trust,right
+154,order,7,gate,right
+154,order,8,trust,right
+154,order,8,gate,right
+154,order,9,trust,right
+154,order,9,gate,right
+155,first,1,trust,right
+155,first,1,gate,asked for help
+155,first,2,trust,right
+155,first,2,gate,asked for help
+155,first,3,trust,right
+155,first,3,gate,asked for help
+155,first,4,trust,right
+155,first,4,gate,asked for help
+155,first,5,trust,right
+155,first,5,gate,right
+155,first,6,trust,right
+155,first,6,gate,right
+155,first,7,trust,right
+155,first,7,gate,right
+155,first,8,trust,right
+155,first,8,gate,right
+155,first,9,trust,right
+155,first,9,gate,right
+156,nothing,1,trust,right
+156,nothing,1,gate,asked for help
+156,nothing,2,trust,right
+156,nothing,2,gate,asked for help
+156,nothing,3,trust,right
+156,nothing,3,gate,asked for help
+156,nothing,4,trust,right
+156,nothing,4,gate,asked for help
+156,nothing,5,trust,right
+156,nothing,5,gate,right
+156,nothing,6,trust,right
+156,nothing,6,gate,right
+156,nothing,7,trust,right
+156,nothing,7,gate,right
+156,nothing,8,trust,right
+156,nothing,8,gate,right
+156,nothing,9,trust,right
+156,nothing,9,gate,right
+157,first,1,trust,wrong
+157,first,1,gate,asked for help
+157,first,2,trust,right
+157,first,2,gate,asked for help
+157,first,3,trust,right
+157,first,3,gate,asked for help
+157,first,4,trust,right
+157,first,4,gate,asked for help
+157,first,5,trust,right
+157,first,5,gate,right
+157,first,6,trust,right
+157,first,6,gate,right
+157,first,7,trust,right
+157,first,7,gate,right
+157,first,8,trust,right
+157,first,8,gate,right
+157,first,9,trust,right
+157,first,9,gate,right
+158,layout,1,trust,right
+158,layout,1,gate,asked for help
+158,layout,2,trust,right
+158,layout,2,gate,asked for help
+158,layout,3,trust,right
+158,layout,3,gate,asked for help
+158,layout,4,trust,right
+158,layout,4,gate,right
+158,layout,5,trust,right
+158,layout,5,gate,asked for help
+158,layout,6,trust,right
+158,layout,6,gate,asked for help
+158,layout,7,trust,right
+158,layout,7,gate,right
+158,layout,8,trust,right
+158,layout,8,gate,asked for help
+158,layout,9,trust,right
+158,layout,9,gate,right
+159,first,1,trust,right
+159,first,1,gate,asked for help
+159,first,2,trust,right
+159,first,2,gate,asked for help
+159,first,3,trust,right
+159,first,3,gate,asked for help
+159,first,4,trust,right
+159,first,4,gate,asked for help
+159,first,5,trust,right
+159,first,5,gate,asked for help
+159,first,6,trust,right
+159,first,6,gate,asked for help
+159,first,7,trust,right
+159,first,7,gate,right
+159,first,8,trust,right
+159,first,8,gate,right
+159,first,9,trust,right
+159,first,9,gate,right
+160,first,1,trust,right
+160,first,1,gate,asked for help
+160,first,2,trust,wrong
+160,first,2,gate,asked for help
+160,first,3,trust,right
+160,first,3,gate,asked for help
+160,first,4,trust,right
+160,first,4,gate,right
+160,first,5,trust,right
+160,first,5,gate,asked for help
+160,first,6,trust,right
+160,first,6,gate,asked for help
+160,first,7,trust,right
+160,first,7,gate,right
+160,first,8,trust,right
+160,first,8,gate,right
+160,first,9,trust,right
+160,first,9,gate,right
+161,order,1,trust,wrong
+161,order,1,gate,asked for help
+161,order,2,trust,right
+161,order,2,gate,asked for help
+161,order,3,trust,right
+161,order,3,gate,asked for help
+161,order,4,trust,right
+161,order,4,gate,right
+161,order,5,trust,right
+161,order,5,gate,right
+161,order,6,trust,wrong
+161,order,6,gate,asked for help
+161,order,7,trust,right
+161,order,7,gate,right
+161,order,8,trust,right
+161,order,8,gate,right
+161,order,9,trust,right
+161,order,9,gate,right
+162,layout,1,trust,right
+162,layout,1,gate,asked for help
+162,layout,2,trust,right
+162,layout,2,gate,asked for help
+162,layout,3,trust,right
+162,layout,3,gate,asked for help
+162,layout,4,trust,right
+162,layout,4,gate,asked for help
+162,layout,5,trust,right
+162,layout,5,gate,right
+162,layout,6,trust,right
+162,layout,6,gate,right
+162,layout,7,trust,right
+162,layout,7,gate,asked for help
+162,layout,8,trust,right
+162,layout,8,gate,right
+162,layout,9,trust,right
+162,layout,9,gate,right
+163,layout,1,trust,wrong
+163,layout,1,gate,asked for help
+163,layout,2,trust,right
+163,layout,2,gate,asked for help
+163,layout,3,trust,right
+163,layout,3,gate,asked for help
+163,layout,4,trust,right
+163,layout,4,gate,asked for help
+163,layout,5,trust,right
+163,layout,5,gate,asked for help
+163,layout,6,trust,right
+163,layout,6,gate,right
+163,layout,7,trust,right
+163,layout,7,gate,right
+163,layout,8,trust,right
+163,layout,8,gate,right
+163,layout,9,trust,right
+163,layout,9,gate,right
+164,first,1,trust,right
+164,first,1,gate,asked for help
+164,first,2,trust,right
+164,first,2,gate,asked for help
+164,first,3,trust,right
+164,first,3,gate,asked for help
+164,first,4,trust,right
+164,first,4,gate,asked for help
+164,first,5,trust,right
+164,first,5,gate,asked for help
+164,first,6,trust,right
+164,first,6,gate,asked for help
+164,first,7,trust,right
+164,first,7,gate,right
+164,first,8,trust,right
+164,first,8,gate,right
+164,first,9,trust,right
+164,first,9,gate,right
+165,uv,1,trust,wrong
+165,uv,1,gate,asked for help
+165,uv,2,trust,wrong
+165,uv,2,gate,asked for help
+165,uv,3,trust,wrong
+165,uv,3,gate,asked for help
+165,uv,4,trust,wrong
+165,uv,4,gate,asked for help
+165,uv,5,trust,right
+165,uv,5,gate,right
+165,uv,6,trust,wrong
+165,uv,6,gate,asked for help
+165,uv,7,trust,wrong
+165,uv,7,gate,asked for help
+165,uv,8,trust,right
+165,uv,8,gate,right
+165,uv,9,trust,right
+165,uv,9,gate,right
+166,uv,1,trust,wrong
+166,uv,1,gate,asked for help
+166,uv,2,trust,wrong
+166,uv,2,gate,asked for help
+166,uv,3,trust,wrong
+166,uv,3,gate,asked for help
+166,uv,4,trust,wrong
+166,uv,4,gate,asked for help
+166,uv,5,trust,right
+166,uv,5,gate,right
+166,uv,6,trust,right
+166,uv,6,gate,right
+166,uv,7,trust,right
+166,uv,7,gate,right
+166,uv,8,trust,right
+166,uv,8,gate,right
+166,uv,9,trust,right
+166,uv,9,gate,right
+167,layout,1,trust,wrong
+167,layout,1,gate,asked for help
+167,layout,2,trust,right
+167,layout,2,gate,asked for help
+167,layout,3,trust,right
+167,layout,3,gate,asked for help
+167,layout,4,trust,right
+167,layout,4,gate,asked for help
+167,layout,5,trust,right
+167,layout,5,gate,right
+167,layout,6,trust,right
+167,layout,6,gate,asked for help
+167,layout,7,trust,right
+167,layout,7,gate,right
+167,layout,8,trust,right
+167,layout,8,gate,right
+167,layout,9,trust,right
+167,layout,9,gate,right
+168,uv,1,trust,wrong
+168,uv,1,gate,asked for help
+168,uv,2,trust,wrong
+168,uv,2,gate,asked for help
+168,uv,3,trust,wrong
+168,uv,3,gate,asked for help
+168,uv,4,trust,wrong
+168,uv,4,gate,asked for help
+168,uv,5,trust,wrong
+168,uv,5,gate,asked for help
+168,uv,6,trust,wrong
+168,uv,6,gate,asked for help
+168,uv,7,trust,right
+168,uv,7,gate,right
+168,uv,8,trust,right
+168,uv,8,gate,right
+168,uv,9,trust,right
+168,uv,9,gate,right
+169,first,1,trust,right
+169,first,1,gate,asked for help
+169,first,2,trust,right
+169,first,2,gate,asked for help
+169,first,3,trust,right
+169,first,3,gate,right
+169,first,4,trust,right
+169,first,4,gate,right
+169,first,5,trust,right
+169,first,5,gate,right
+169,first,6,trust,right
+169,first,6,gate,asked for help
+169,first,7,trust,right
+169,first,7,gate,asked for help
+169,first,8,trust,right
+169,first,8,gate,right
+169,first,9,trust,right
+169,first,9,gate,right
+170,fs,1,trust,wrong
+170,fs,1,gate,asked for help
+170,fs,2,trust,wrong
+170,fs,2,gate,asked for help
+170,fs,3,trust,right
+170,fs,3,gate,right
+170,fs,4,trust,right
+170,fs,4,gate,asked for help
+170,fs,5,trust,right
+170,fs,5,gate,right
+170,fs,6,trust,right
+170,fs,6,gate,right
+170,fs,7,trust,right
+170,fs,7,gate,right
+170,fs,8,trust,right
+170,fs,8,gate,right
+170,fs,9,trust,right
+170,fs,9,gate,right
+171,layout,1,trust,wrong
+171,layout,1,gate,asked for help
+171,layout,2,trust,right
+171,layout,2,gate,asked for help
+171,layout,3,trust,right
+171,layout,3,gate,asked for help
+171,layout,4,trust,right
+171,layout,4,gate,asked for help
+171,layout,5,trust,right
+171,layout,5,gate,asked for help
+171,layout,6,trust,right
+171,layout,6,gate,asked for help
+171,layout,7,trust,right
+171,layout,7,gate,asked for help
+171,layout,8,trust,right
+171,layout,8,gate,right
+171,layout,9,trust,right
+171,layout,9,gate,right
+172,layout,1,trust,right
+172,layout,1,gate,asked for help
+172,layout,2,trust,right
+172,layout,2,gate,right
+172,layout,3,trust,wrong
+172,layout,3,gate,asked for help
+172,layout,4,trust,right
+172,layout,4,gate,right
+172,layout,5,trust,right
+172,layout,5,gate,asked for help
+172,layout,6,trust,right
+172,layout,6,gate,right
+172,layout,7,trust,right
+172,layout,7,gate,right
+172,layout,8,trust,right
+172,layout,8,gate,right
+172,layout,9,trust,right
+172,layout,9,gate,right
+173,order,1,trust,wrong
+173,order,1,gate,asked for help
+173,order,2,trust,wrong
+173,order,2,gate,asked for help
+173,order,3,trust,right
+173,order,3,gate,right
+173,order,4,trust,wrong
+173,order,4,gate,asked for help
+173,order,5,trust,right
+173,order,5,gate,right
+173,order,6,trust,right
+173,order,6,gate,right
+173,order,7,trust,right
+173,order,7,gate,asked for help
+173,order,8,trust,right
+173,order,8,gate,right
+173,order,9,trust,right
+173,order,9,gate,right
+174,fs,1,trust,wrong
+174,fs,1,gate,asked for help
+174,fs,2,trust,right
+174,fs,2,gate,right
+174,fs,3,trust,right
+174,fs,3,gate,right
+174,fs,4,trust,right
+174,fs,4,gate,right
+174,fs,5,trust,right
+174,fs,5,gate,asked for help
+174,fs,6,trust,right
+174,fs,6,gate,right
+174,fs,7,trust,right
+174,fs,7,gate,right
+174,fs,8,trust,right
+174,fs,8,gate,right
+174,fs,9,trust,right
+174,fs,9,gate,right
+175,nothing,1,trust,right
+175,nothing,1,gate,asked for help
+175,nothing,2,trust,right
+175,nothing,2,gate,asked for help
+175,nothing,3,trust,right
+175,nothing,3,gate,asked for help
+175,nothing,4,trust,right
+175,nothing,4,gate,asked for help
+175,nothing,5,trust,right
+175,nothing,5,gate,right
+175,nothing,6,trust,right
+175,nothing,6,gate,asked for help
+175,nothing,7,trust,right
+175,nothing,7,gate,asked for help
+175,nothing,8,trust,right
+175,nothing,8,gate,right
+175,nothing,9,trust,right
+175,nothing,9,gate,right
+176,fs,1,trust,right
+176,fs,1,gate,asked for help
+176,fs,2,trust,wrong
+176,fs,2,gate,asked for help
+176,fs,3,trust,right
+176,fs,3,gate,asked for help
+176,fs,4,trust,right
+176,fs,4,gate,right
+176,fs,5,trust,right
+176,fs,5,gate,asked for help
+176,fs,6,trust,right
+176,fs,6,gate,right
+176,fs,7,trust,right
+176,fs,7,gate,asked for help
+176,fs,8,trust,right
+176,fs,8,gate,right
+176,fs,9,trust,right
+176,fs,9,gate,right
+177,layout,1,trust,right
+177,layout,1,gate,asked for help
+177,layout,2,trust,wrong
+177,layout,2,gate,asked for help
+177,layout,3,trust,right
+177,layout,3,gate,asked for help
+177,layout,4,trust,right
+177,layout,4,gate,asked for help
+177,layout,5,trust,right
+177,layout,5,gate,right
+177,layout,6,trust,right
+177,layout,6,gate,right
+177,layout,7,trust,right
+177,layout,7,gate,right
+177,layout,8,trust,right
+177,layout,8,gate,right
+177,layout,9,trust,right
+177,layout,9,gate,right
+178,nothing,1,trust,right
+178,nothing,1,gate,asked for help
+178,nothing,2,trust,right
+178,nothing,2,gate,asked for help
+178,nothing,3,trust,right
+178,nothing,3,gate,right
+178,nothing,4,trust,right
+178,nothing,4,gate,right
+178,nothing,5,trust,right
+178,nothing,5,gate,right
+178,nothing,6,trust,right
+178,nothing,6,gate,right
+178,nothing,7,trust,right
+178,nothing,7,gate,right
+178,nothing,8,trust,right
+178,nothing,8,gate,right
+178,nothing,9,trust,right
+178,nothing,9,gate,right
+179,fs,1,trust,wrong
+179,fs,1,gate,asked for help
+179,fs,2,trust,wrong
+179,fs,2,gate,asked for help
+179,fs,3,trust,right
+179,fs,3,gate,right
+179,fs,4,trust,right
+179,fs,4,gate,asked for help
+179,fs,5,trust,right
+179,fs,5,gate,right
+179,fs,6,trust,right
+179,fs,6,gate,asked for help
+179,fs,7,trust,right
+179,fs,7,gate,asked for help
+179,fs,8,trust,right
+179,fs,8,gate,right
+179,fs,9,trust,right
+179,fs,9,gate,right
+180,layout,1,trust,right
+180,layout,1,gate,asked for help
+180,layout,2,trust,right
+180,layout,2,gate,asked for help
+180,layout,3,trust,wrong
+180,layout,3,gate,asked for help
+180,layout,4,trust,right
+180,layout,4,gate,asked for help
+180,layout,5,trust,right
+180,layout,5,gate,right
+180,layout,6,trust,right
+180,layout,6,gate,asked for help
+180,layout,7,trust,right
+180,layout,7,gate,right
+180,layout,8,trust,right
+180,layout,8,gate,right
+180,layout,9,trust,right
+180,layout,9,gate,right
+181,first,1,trust,right
+181,first,1,gate,asked for help
+181,first,2,trust,right
+181,first,2,gate,asked for help
+181,first,3,trust,right
+181,first,3,gate,right
+181,first,4,trust,right
+181,first,4,gate,right
+181,first,5,trust,right
+181,first,5,gate,right
+181,first,6,trust,right
+181,first,6,gate,right
+181,first,7,trust,right
+181,first,7,gate,asked for help
+181,first,8,trust,right
+181,first,8,gate,right
+181,first,9,trust,right
+181,first,9,gate,right
+182,first,1,trust,right
+182,first,1,gate,asked for help
+182,first,2,trust,right
+182,first,2,gate,right
+182,first,3,trust,right
+182,first,3,gate,right
+182,first,4,trust,right
+182,first,4,gate,asked for help
+182,first,5,trust,right
+182,first,5,gate,right
+182,first,6,trust,right
+182,first,6,gate,right
+182,first,7,trust,right
+182,first,7,gate,asked for help
+182,first,8,trust,right
+182,first,8,gate,right
+182,first,9,trust,right
+182,first,9,gate,right
+183,uv,1,trust,wrong
+183,uv,1,gate,wrong
+183,uv,2,trust,right
+183,uv,2,gate,right
+183,uv,3,trust,wrong
+183,uv,3,gate,asked for help
+183,uv,4,trust,right
+183,uv,4,gate,right
+183,uv,5,trust,right
+183,uv,5,gate,right
+183,uv,6,trust,right
+183,uv,6,gate,right
+183,uv,7,trust,wrong
+183,uv,7,gate,asked for help
+183,uv,8,trust,right
+183,uv,8,gate,right
+183,uv,9,trust,right
+183,uv,9,gate,right
+184,fs,1,trust,wrong
+184,fs,1,gate,asked for help
+184,fs,2,trust,right
+184,fs,2,gate,asked for help
+184,fs,3,trust,wrong
+184,fs,3,gate,asked for help
+184,fs,4,trust,right
+184,fs,4,gate,asked for help
+184,fs,5,trust,right
+184,fs,5,gate,asked for help
+184,fs,6,trust,right
+184,fs,6,gate,right
+184,fs,7,trust,right
+184,fs,7,gate,right
+184,fs,8,trust,right
+184,fs,8,gate,right
+184,fs,9,trust,right
+184,fs,9,gate,right
+185,first,1,trust,right
+185,first,1,gate,asked for help
+185,first,2,trust,right
+185,first,2,gate,asked for help
+185,first,3,trust,right
+185,first,3,gate,asked for help
+185,first,4,trust,right
+185,first,4,gate,asked for help
+185,first,5,trust,right
+185,first,5,gate,asked for help
+185,first,6,trust,right
+185,first,6,gate,right
+185,first,7,trust,right
+185,first,7,gate,right
+185,first,8,trust,right
+185,first,8,gate,right
+185,first,9,trust,right
+185,first,9,gate,right
+186,fs,1,trust,right
+186,fs,1,gate,asked for help
+186,fs,2,trust,wrong
+186,fs,2,gate,asked for help
+186,fs,3,trust,wrong
+186,fs,3,gate,asked for help
+186,fs,4,trust,right
+186,fs,4,gate,asked for help
+186,fs,5,trust,right
+186,fs,5,gate,asked for help
+186,fs,6,trust,right
+186,fs,6,gate,right
+186,fs,7,trust,right
+186,fs,7,gate,right
+186,fs,8,trust,right
+186,fs,8,gate,right
+186,fs,9,trust,right
+186,fs,9,gate,right
+187,layout,1,trust,right
+187,layout,1,gate,asked for help
+187,layout,2,trust,right
+187,layout,2,gate,asked for help
+187,layout,3,trust,right
+187,layout,3,gate,asked for help
+187,layout,4,trust,right
+187,layout,4,gate,asked for help
+187,layout,5,trust,right
+187,layout,5,gate,asked for help
+187,layout,6,trust,right
+187,layout,6,gate,right
+187,layout,7,trust,right
+187,layout,7,gate,asked for help
+187,layout,8,trust,right
+187,layout,8,gate,right
+187,layout,9,trust,right
+187,layout,9,gate,right
+188,fs,1,trust,wrong
+188,fs,1,gate,asked for help
+188,fs,2,trust,wrong
+188,fs,2,gate,wrong
+188,fs,3,trust,wrong
+188,fs,3,gate,asked for help
+188,fs,4,trust,right
+188,fs,4,gate,asked for help
+188,fs,5,trust,right
+188,fs,5,gate,asked for help
+188,fs,6,trust,right
+188,fs,6,gate,right
+188,fs,7,trust,right
+188,fs,7,gate,right
+188,fs,8,trust,right
+188,fs,8,gate,right
+188,fs,9,trust,right
+188,fs,9,gate,right
+189,first,1,trust,wrong
+189,first,1,gate,asked for help
+189,first,2,trust,right
+189,first,2,gate,asked for help
+189,first,3,trust,right
+189,first,3,gate,right
+189,first,4,trust,right
+189,first,4,gate,asked for help
+189,first,5,trust,right
+189,first,5,gate,asked for help
+189,first,6,trust,right
+189,first,6,gate,right
+189,first,7,trust,right
+189,first,7,gate,right
+189,first,8,trust,right
+189,first,8,gate,asked for help
+189,first,9,trust,right
+189,first,9,gate,right
+190,fs,1,trust,right
+190,fs,1,gate,asked for help
+190,fs,2,trust,right
+190,fs,2,gate,asked for help
+190,fs,3,trust,right
+190,fs,3,gate,asked for help
+190,fs,4,trust,right
+190,fs,4,gate,asked for help
+190,fs,5,trust,right
+190,fs,5,gate,right
+190,fs,6,trust,right
+190,fs,6,gate,asked for help
+190,fs,7,trust,right
+190,fs,7,gate,right
+190,fs,8,trust,right
+190,fs,8,gate,right
+190,fs,9,trust,right
+190,fs,9,gate,right
+191,nothing,1,trust,right
+191,nothing,1,gate,asked for help
+191,nothing,2,trust,right
+191,nothing,2,gate,right
+191,nothing,3,trust,right
+191,nothing,3,gate,asked for help
+191,nothing,4,trust,right
+191,nothing,4,gate,asked for help
+191,nothing,5,trust,right
+191,nothing,5,gate,asked for help
+191,nothing,6,trust,right
+191,nothing,6,gate,asked for help
+191,nothing,7,trust,right
+191,nothing,7,gate,right
+191,nothing,8,trust,right
+191,nothing,8,gate,right
+191,nothing,9,trust,right
+191,nothing,9,gate,right
+192,nothing,1,trust,right
+192,nothing,1,gate,asked for help
+192,nothing,2,trust,right
+192,nothing,2,gate,asked for help
+192,nothing,3,trust,right
+192,nothing,3,gate,right
+192,nothing,4,trust,right
+192,nothing,4,gate,right
+192,nothing,5,trust,right
+192,nothing,5,gate,asked for help
+192,nothing,6,trust,right
+192,nothing,6,gate,right
+192,nothing,7,trust,right
+192,nothing,7,gate,asked for help
+192,nothing,8,trust,right
+192,nothing,8,gate,right
+192,nothing,9,trust,right
+192,nothing,9,gate,right
+193,uv,1,trust,wrong
+193,uv,1,gate,asked for help
+193,uv,2,trust,right
+193,uv,2,gate,right
+193,uv,3,trust,wrong
+193,uv,3,gate,asked for help
+193,uv,4,trust,wrong
+193,uv,4,gate,asked for help
+193,uv,5,trust,wrong
+193,uv,5,gate,asked for help
+193,uv,6,trust,wrong
+193,uv,6,gate,asked for help
+193,uv,7,trust,right
+193,uv,7,gate,right
+193,uv,8,trust,right
+193,uv,8,gate,right
+193,uv,9,trust,right
+193,uv,9,gate,right
+194,order,1,trust,right
+194,order,1,gate,asked for help
+194,order,2,trust,right
+194,order,2,gate,asked for help
+194,order,3,trust,right
+194,order,3,gate,right
+194,order,4,trust,wrong
+194,order,4,gate,asked for help
+194,order,5,trust,right
+194,order,5,gate,right
+194,order,6,trust,right
+194,order,6,gate,right
+194,order,7,trust,right
+194,order,7,gate,right
+194,order,8,trust,right
+194,order,8,gate,right
+194,order,9,trust,right
+194,order,9,gate,right
+195,uv,1,trust,wrong
+195,uv,1,gate,asked for help
+195,uv,2,trust,wrong
+195,uv,2,gate,asked for help
+195,uv,3,trust,right
+195,uv,3,gate,right
+195,uv,4,trust,wrong
+195,uv,4,gate,asked for help
+195,uv,5,trust,right
+195,uv,5,gate,right
+195,uv,6,trust,right
+195,uv,6,gate,right
+195,uv,7,trust,wrong
+195,uv,7,gate,asked for help
+195,uv,8,trust,right
+195,uv,8,gate,right
+195,uv,9,trust,right
+195,uv,9,gate,right
+196,uv,1,trust,wrong
+196,uv,1,gate,asked for help
+196,uv,2,trust,wrong
+196,uv,2,gate,asked for help
+196,uv,3,trust,wrong
+196,uv,3,gate,asked for help
+196,uv,4,trust,right
+196,uv,4,gate,right
+196,uv,5,trust,right
+196,uv,5,gate,right
+196,uv,6,trust,wrong
+196,uv,6,gate,asked for help
+196,uv,7,trust,right
+196,uv,7,gate,right
+196,uv,8,trust,right
+196,uv,8,gate,right
+196,uv,9,trust,right
+196,uv,9,gate,right
+197,uv,1,trust,wrong
+197,uv,1,gate,asked for help
+197,uv,2,trust,wrong
+197,uv,2,gate,asked for help
+197,uv,3,trust,right
+197,uv,3,gate,right
+197,uv,4,trust,right
+197,uv,4,gate,right
+197,uv,5,trust,right
+197,uv,5,gate,right
+197,uv,6,trust,right
+197,uv,6,gate,right
+197,uv,7,trust,wrong
+197,uv,7,gate,asked for help
+197,uv,8,trust,right
+197,uv,8,gate,right
+197,uv,9,trust,right
+197,uv,9,gate,right
+198,nothing,1,trust,right
+198,nothing,1,gate,asked for help
+198,nothing,2,trust,right
+198,nothing,2,gate,asked for help
+198,nothing,3,trust,right
+198,nothing,3,gate,right
+198,nothing,4,trust,right
+198,nothing,4,gate,right
+198,nothing,5,trust,right
+198,nothing,5,gate,asked for help
+198,nothing,6,trust,right
+198,nothing,6,gate,right
+198,nothing,7,trust,right
+198,nothing,7,gate,right
+198,nothing,8,trust,right
+198,nothing,8,gate,right
+198,nothing,9,trust,right
+198,nothing,9,gate,right
+199,nothing,1,trust,right
+199,nothing,1,gate,asked for help
+199,nothing,2,trust,right
+199,nothing,2,gate,asked for help
+199,nothing,3,trust,right
+199,nothing,3,gate,right
+199,nothing,4,trust,right
+199,nothing,4,gate,asked for help
+199,nothing,5,trust,right
+199,nothing,5,gate,right
+199,nothing,6,trust,right
+199,nothing,6,gate,right
+199,nothing,7,trust,right
+199,nothing,7,gate,right
+199,nothing,8,trust,right
+199,nothing,8,gate,right
+199,nothing,9,trust,right
+199,nothing,9,gate,right
+200,nothing,1,trust,right
+200,nothing,1,gate,asked for help
+200,nothing,2,trust,right
+200,nothing,2,gate,asked for help
+200,nothing,3,trust,right
+200,nothing,3,gate,asked for help
+200,nothing,4,trust,right
+200,nothing,4,gate,right
+200,nothing,5,trust,right
+200,nothing,5,gate,right
+200,nothing,6,trust,right
+200,nothing,6,gate,right
+200,nothing,7,trust,right
+200,nothing,7,gate,right
+200,nothing,8,trust,right
+200,nothing,8,gate,right
+200,nothing,9,trust,right
+200,nothing,9,gate,right
+201,first,1,trust,wrong
+201,first,1,gate,asked for help
+201,first,2,trust,right
+201,first,2,gate,asked for help
+201,first,3,trust,right
+201,first,3,gate,asked for help
+201,first,4,trust,right
+201,first,4,gate,asked for help
+201,first,5,trust,right
+201,first,5,gate,right
+201,first,6,trust,right
+201,first,6,gate,asked for help
+201,first,7,trust,right
+201,first,7,gate,right
+201,first,8,trust,right
+201,first,8,gate,asked for help
+201,first,9,trust,right
+201,first,9,gate,right
+202,uv,1,trust,wrong
+202,uv,1,gate,asked for help
+202,uv,2,trust,wrong
+202,uv,2,gate,asked for help
+202,uv,3,trust,right
+202,uv,3,gate,right
+202,uv,4,trust,wrong
+202,uv,4,gate,asked for help
+202,uv,5,trust,wrong
+202,uv,5,gate,asked for help
+202,uv,6,trust,right
+202,uv,6,gate,right
+202,uv,7,trust,right
+202,uv,7,gate,right
+202,uv,8,trust,right
+202,uv,8,gate,right
+202,uv,9,trust,right
+202,uv,9,gate,right
+203,nothing,1,trust,right
+203,nothing,1,gate,asked for help
+203,nothing,2,trust,right
+203,nothing,2,gate,asked for help
+203,nothing,3,trust,right
+203,nothing,3,gate,right
+203,nothing,4,trust,right
+203,nothing,4,gate,right
+203,nothing,5,trust,right
+203,nothing,5,gate,right
+203,nothing,6,trust,right
+203,nothing,6,gate,right
+203,nothing,7,trust,right
+203,nothing,7,gate,asked for help
+203,nothing,8,trust,right
+203,nothing,8,gate,right
+203,nothing,9,trust,right
+203,nothing,9,gate,right
+204,layout,1,trust,right
+204,layout,1,gate,asked for help
+204,layout,2,trust,right
+204,layout,2,gate,right
+204,layout,3,trust,right
+204,layout,3,gate,asked for help
+204,layout,4,trust,right
+204,layout,4,gate,right
+204,layout,5,trust,wrong
+204,layout,5,gate,asked for help
+204,layout,6,trust,right
+204,layout,6,gate,right
+204,layout,7,trust,right
+204,layout,7,gate,right
+204,layout,8,trust,right
+204,layout,8,gate,right
+204,layout,9,trust,right
+204,layout,9,gate,right
+205,uv,1,trust,wrong
+205,uv,1,gate,asked for help
+205,uv,2,trust,right
+205,uv,2,gate,asked for help
+205,uv,3,trust,right
+205,uv,3,gate,right
+205,uv,4,trust,right
+205,uv,4,gate,right
+205,uv,5,trust,wrong
+205,uv,5,gate,asked for help
+205,uv,6,trust,right
+205,uv,6,gate,right
+205,uv,7,trust,right
+205,uv,7,gate,right
+205,uv,8,trust,right
+205,uv,8,gate,right
+205,uv,9,trust,right
+205,uv,9,gate,right
+206,fs,1,trust,wrong
+206,fs,1,gate,asked for help
+206,fs,2,trust,wrong
+206,fs,2,gate,asked for help
+206,fs,3,trust,right
+206,fs,3,gate,right
+206,fs,4,trust,right
+206,fs,4,gate,asked for help
+206,fs,5,trust,right
+206,fs,5,gate,right
+206,fs,6,trust,right
+206,fs,6,gate,right
+206,fs,7,trust,right
+206,fs,7,gate,right
+206,fs,8,trust,right
+206,fs,8,gate,right
+206,fs,9,trust,right
+206,fs,9,gate,right
+207,fs,1,trust,right
+207,fs,1,gate,asked for help
+207,fs,2,trust,wrong
+207,fs,2,gate,asked for help
+207,fs,3,trust,wrong
+207,fs,3,gate,asked for help
+207,fs,4,trust,right
+207,fs,4,gate,right
+207,fs,5,trust,right
+207,fs,5,gate,right
+207,fs,6,trust,right
+207,fs,6,gate,asked for help
+207,fs,7,trust,right
+207,fs,7,gate,right
+207,fs,8,trust,right
+207,fs,8,gate,right
+207,fs,9,trust,right
+207,fs,9,gate,right
+208,order,1,trust,right
+208,order,1,gate,asked for help
+208,order,2,trust,wrong
+208,order,2,gate,asked for help
+208,order,3,trust,wrong
+208,order,3,gate,asked for help
+208,order,4,trust,right
+208,order,4,gate,right
+208,order,5,trust,right
+208,order,5,gate,right
+208,order,6,trust,right
+208,order,6,gate,right
+208,order,7,trust,right
+208,order,7,gate,right
+208,order,8,trust,right
+208,order,8,gate,right
+208,order,9,trust,right
+208,order,9,gate,right
+209,uv,1,trust,wrong
+209,uv,1,gate,asked for help
+209,uv,2,trust,right
+209,uv,2,gate,right
+209,uv,3,trust,wrong
+209,uv,3,gate,asked for help
+209,uv,4,trust,wrong
+209,uv,4,gate,asked for help
+209,uv,5,trust,wrong
+209,uv,5,gate,asked for help
+209,uv,6,trust,right
+209,uv,6,gate,right
+209,uv,7,trust,right
+209,uv,7,gate,right
+209,uv,8,trust,right
+209,uv,8,gate,right
+209,uv,9,trust,right
+209,uv,9,gate,right
+210,first,1,trust,wrong
+210,first,1,gate,asked for help
+210,first,2,trust,right
+210,first,2,gate,asked for help
+210,first,3,trust,right
+210,first,3,gate,asked for help
+210,first,4,trust,right
+210,first,4,gate,right
+210,first,5,trust,right
+210,first,5,gate,right
+210,first,6,trust,right
+210,first,6,gate,asked for help
+210,first,7,trust,right
+210,first,7,gate,asked for help
+210,first,8,trust,right
+210,first,8,gate,right
+210,first,9,trust,right
+210,first,9,gate,right
+211,order,1,trust,wrong
+211,order,1,gate,asked for help
+211,order,2,trust,wrong
+211,order,2,gate,asked for help
+211,order,3,trust,right
+211,order,3,gate,right
+211,order,4,trust,wrong
+211,order,4,gate,asked for help
+211,order,5,trust,right
+211,order,5,gate,right
+211,order,6,trust,right
+211,order,6,gate,right
+211,order,7,trust,right
+211,order,7,gate,right
+211,order,8,trust,right
+211,order,8,gate,asked for help
+211,order,9,trust,right
+211,order,9,gate,right
+212,first,1,trust,right
+212,first,1,gate,asked for help
+212,first,2,trust,right
+212,first,2,gate,asked for help
+212,first,3,trust,right
+212,first,3,gate,right
+212,first,4,trust,right
+212,first,4,gate,asked for help
+212,first,5,trust,right
+212,first,5,gate,right
+212,first,6,trust,right
+212,first,6,gate,right
+212,first,7,trust,right
+212,first,7,gate,right
+212,first,8,trust,right
+212,first,8,gate,right
+212,first,9,trust,right
+212,first,9,gate,right
+213,first,1,trust,right
+213,first,1,gate,asked for help
+213,first,2,trust,right
+213,first,2,gate,asked for help
+213,first,3,trust,right
+213,first,3,gate,asked for help
+213,first,4,trust,right
+213,first,4,gate,asked for help
+213,first,5,trust,right
+213,first,5,gate,asked for help
+213,first,6,trust,right
+213,first,6,gate,right
+213,first,7,trust,right
+213,first,7,gate,asked for help
+213,first,8,trust,right
+213,first,8,gate,right
+213,first,9,trust,right
+213,first,9,gate,right
+214,nothing,1,trust,right
+214,nothing,1,gate,asked for help
+214,nothing,2,trust,right
+214,nothing,2,gate,asked for help
+214,nothing,3,trust,right
+214,nothing,3,gate,right
+214,nothing,4,trust,right
+214,nothing,4,gate,right
+214,nothing,5,trust,right
+214,nothing,5,gate,right
+214,nothing,6,trust,right
+214,nothing,6,gate,asked for help
+214,nothing,7,trust,right
+214,nothing,7,gate,right
+214,nothing,8,trust,right
+214,nothing,8,gate,right
+214,nothing,9,trust,right
+214,nothing,9,gate,right
+215,fs,1,trust,wrong
+215,fs,1,gate,asked for help
+215,fs,2,trust,right
+215,fs,2,gate,asked for help
+215,fs,3,trust,right
+215,fs,3,gate,asked for help
+215,fs,4,trust,right
+215,fs,4,gate,right
+215,fs,5,trust,right
+215,fs,5,gate,asked for help
+215,fs,6,trust,right
+215,fs,6,gate,right
+215,fs,7,trust,right
+215,fs,7,gate,right
+215,fs,8,trust,right
+215,fs,8,gate,right
+215,fs,9,trust,right
+215,fs,9,gate,right
+216,first,1,trust,right
+216,first,1,gate,asked for help
+216,first,2,trust,right
+216,first,2,gate,asked for help
+216,first,3,trust,right
+216,first,3,gate,asked for help
+216,first,4,trust,right
+216,first,4,gate,right
+216,first,5,trust,right
+216,first,5,gate,right
+216,first,6,trust,right
+216,first,6,gate,asked for help
+216,first,7,trust,right
+216,first,7,gate,right
+216,first,8,trust,right
+216,first,8,gate,asked for help
+216,first,9,trust,right
+216,first,9,gate,right
+217,uv,1,trust,wrong
+217,uv,1,gate,asked for help
+217,uv,2,trust,wrong
+217,uv,2,gate,asked for help
+217,uv,3,trust,wrong
+217,uv,3,gate,asked for help
+217,uv,4,trust,wrong
+217,uv,4,gate,asked for help
+217,uv,5,trust,wrong
+217,uv,5,gate,asked for help
+217,uv,6,trust,right
+217,uv,6,gate,right
+217,uv,7,trust,right
+217,uv,7,gate,right
+217,uv,8,trust,right
+217,uv,8,gate,right
+217,uv,9,trust,right
+217,uv,9,gate,right
+218,uv,1,trust,wrong
+218,uv,1,gate,asked for help
+218,uv,2,trust,wrong
+218,uv,2,gate,asked for help
+218,uv,3,trust,wrong
+218,uv,3,gate,asked for help
+218,uv,4,trust,wrong
+218,uv,4,gate,asked for help
+218,uv,5,trust,wrong
+218,uv,5,gate,asked for help
+218,uv,6,trust,right
+218,uv,6,gate,right
+218,uv,7,trust,wrong
+218,uv,7,gate,asked for help
+218,uv,8,trust,right
+218,uv,8,gate,right
+218,uv,9,trust,right
+218,uv,9,gate,right
+219,uv,1,trust,wrong
+219,uv,1,gate,asked for help
+219,uv,2,trust,wrong
+219,uv,2,gate,asked for help
+219,uv,3,trust,wrong
+219,uv,3,gate,asked for help
+219,uv,4,trust,wrong
+219,uv,4,gate,asked for help
+219,uv,5,trust,wrong
+219,uv,5,gate,asked for help
+219,uv,6,trust,right
+219,uv,6,gate,right
+219,uv,7,trust,right
+219,uv,7,gate,right
+219,uv,8,trust,right
+219,uv,8,gate,right
+219,uv,9,trust,right
+219,uv,9,gate,right
+220,fs,1,trust,right
+220,fs,1,gate,asked for help
+220,fs,2,trust,right
+220,fs,2,gate,asked for help
+220,fs,3,trust,right
+220,fs,3,gate,asked for help
+220,fs,4,trust,right
+220,fs,4,gate,right
+220,fs,5,trust,right
+220,fs,5,gate,right
+220,fs,6,trust,right
+220,fs,6,gate,right
+220,fs,7,trust,right
+220,fs,7,gate,right
+220,fs,8,trust,right
+220,fs,8,gate,right
+220,fs,9,trust,right
+220,fs,9,gate,right
+221,fs,1,trust,wrong
+221,fs,1,gate,asked for help
+221,fs,2,trust,right
+221,fs,2,gate,asked for help
+221,fs,3,trust,right
+221,fs,3,gate,asked for help
+221,fs,4,trust,right
+221,fs,4,gate,right
+221,fs,5,trust,right
+221,fs,5,gate,right
+221,fs,6,trust,right
+221,fs,6,gate,asked for help
+221,fs,7,trust,right
+221,fs,7,gate,right
+221,fs,8,trust,right
+221,fs,8,gate,asked for help
+221,fs,9,trust,right
+221,fs,9,gate,right
+222,uv,1,trust,wrong
+222,uv,1,gate,asked for help
+222,uv,2,trust,right
+222,uv,2,gate,right
+222,uv,3,trust,right
+222,uv,3,gate,right
+222,uv,4,trust,right
+222,uv,4,gate,right
+222,uv,5,trust,right
+222,uv,5,gate,right
+222,uv,6,trust,right
+222,uv,6,gate,right
+222,uv,7,trust,right
+222,uv,7,gate,right
+222,uv,8,trust,right
+222,uv,8,gate,right
+222,uv,9,trust,right
+222,uv,9,gate,right
+223,uv,1,trust,wrong
+223,uv,1,gate,asked for help
+223,uv,2,trust,wrong
+223,uv,2,gate,asked for help
+223,uv,3,trust,wrong
+223,uv,3,gate,asked for help
+223,uv,4,trust,right
+223,uv,4,gate,right
+223,uv,5,trust,right
+223,uv,5,gate,asked for help
+223,uv,6,trust,right
+223,uv,6,gate,right
+223,uv,7,trust,right
+223,uv,7,gate,right
+223,uv,8,trust,right
+223,uv,8,gate,right
+223,uv,9,trust,right
+223,uv,9,gate,right
+224,layout,1,trust,wrong
+224,layout,1,gate,asked for help
+224,layout,2,trust,wrong
+224,layout,2,gate,asked for help
+224,layout,3,trust,right
+224,layout,3,gate,asked for help
+224,layout,4,trust,right
+224,layout,4,gate,asked for help
+224,layout,5,trust,right
+224,layout,5,gate,right
+224,layout,6,trust,right
+224,layout,6,gate,right
+224,layout,7,trust,right
+224,layout,7,gate,right
+224,layout,8,trust,right
+224,layout,8,gate,right
+224,layout,9,trust,right
+224,layout,9,gate,right
+225,fs,1,trust,wrong
+225,fs,1,gate,asked for help
+225,fs,2,trust,right
+225,fs,2,gate,asked for help
+225,fs,3,trust,right
+225,fs,3,gate,asked for help
+225,fs,4,trust,right
+225,fs,4,gate,right
+225,fs,5,trust,right
+225,fs,5,gate,asked for help
+225,fs,6,trust,right
+225,fs,6,gate,right
+225,fs,7,trust,right
+225,fs,7,gate,right
+225,fs,8,trust,right
+225,fs,8,gate,right
+225,fs,9,trust,right
+225,fs,9,gate,right
+226,fs,1,trust,wrong
+226,fs,1,gate,asked for help
+226,fs,2,trust,wrong
+226,fs,2,gate,asked for help
+226,fs,3,trust,right
+226,fs,3,gate,right
+226,fs,4,trust,right
+226,fs,4,gate,asked for help
+226,fs,5,trust,right
+226,fs,5,gate,asked for help
+226,fs,6,trust,right
+226,fs,6,gate,asked for help
+226,fs,7,trust,right
+226,fs,7,gate,right
+226,fs,8,trust,right
+226,fs,8,gate,right
+226,fs,9,trust,right
+226,fs,9,gate,right
+227,order,1,trust,wrong
+227,order,1,gate,asked for help
+227,order,2,trust,wrong
+227,order,2,gate,asked for help
+227,order,3,trust,right
+227,order,3,gate,asked for help
+227,order,4,trust,right
+227,order,4,gate,right
+227,order,5,trust,wrong
+227,order,5,gate,asked for help
+227,order,6,trust,right
+227,order,6,gate,asked for help
+227,order,7,trust,right
+227,order,7,gate,right
+227,order,8,trust,right
+227,order,8,gate,right
+227,order,9,trust,right
+227,order,9,gate,right
+228,layout,1,trust,right
+228,layout,1,gate,asked for help
+228,layout,2,trust,right
+228,layout,2,gate,right
+228,layout,3,trust,right
+228,layout,3,gate,right
+228,layout,4,trust,right
+228,layout,4,gate,asked for help
+228,layout,5,trust,right
+228,layout,5,gate,right
+228,layout,6,trust,right
+228,layout,6,gate,right
+228,layout,7,trust,right
+228,layout,7,gate,right
+228,layout,8,trust,right
+228,layout,8,gate,right
+228,layout,9,trust,right
+228,layout,9,gate,right
+229,nothing,1,trust,right
+229,nothing,1,gate,asked for help
+229,nothing,2,trust,right
+229,nothing,2,gate,asked for help
+229,nothing,3,trust,right
+229,nothing,3,gate,asked for help
+229,nothing,4,trust,right
+229,nothing,4,gate,asked for help
+229,nothing,5,trust,right
+229,nothing,5,gate,asked for help
+229,nothing,6,trust,right
+229,nothing,6,gate,asked for help
+229,nothing,7,trust,right
+229,nothing,7,gate,asked for help
+229,nothing,8,trust,right
+229,nothing,8,gate,right
+229,nothing,9,trust,right
+229,nothing,9,gate,right
+230,fs,1,trust,wrong
+230,fs,1,gate,asked for help
+230,fs,2,trust,right
+230,fs,2,gate,asked for help
+230,fs,3,trust,right
+230,fs,3,gate,right
+230,fs,4,trust,right
+230,fs,4,gate,right
+230,fs,5,trust,right
+230,fs,5,gate,asked for help
+230,fs,6,trust,right
+230,fs,6,gate,right
+230,fs,7,trust,right
+230,fs,7,gate,right
+230,fs,8,trust,right
+230,fs,8,gate,right
+230,fs,9,trust,right
+230,fs,9,gate,right
+231,nothing,1,trust,right
+231,nothing,1,gate,asked for help
+231,nothing,2,trust,right
+231,nothing,2,gate,right
+231,nothing,3,trust,right
+231,nothing,3,gate,asked for help
+231,nothing,4,trust,right
+231,nothing,4,gate,right
+231,nothing,5,trust,right
+231,nothing,5,gate,asked for help
+231,nothing,6,trust,right
+231,nothing,6,gate,right
+231,nothing,7,trust,right
+231,nothing,7,gate,right
+231,nothing,8,trust,right
+231,nothing,8,gate,right
+231,nothing,9,trust,right
+231,nothing,9,gate,right
+232,layout,1,trust,right
+232,layout,1,gate,asked for help
+232,layout,2,trust,right
+232,layout,2,gate,asked for help
+232,layout,3,trust,right
+232,layout,3,gate,right
+232,layout,4,trust,right
+232,layout,4,gate,right
+232,layout,5,trust,right
+232,layout,5,gate,right
+232,layout,6,trust,right
+232,layout,6,gate,asked for help
+232,layout,7,trust,right
+232,layout,7,gate,right
+232,layout,8,trust,right
+232,layout,8,gate,right
+232,layout,9,trust,right
+232,layout,9,gate,right
+233,nothing,1,trust,right
+233,nothing,1,gate,asked for help
+233,nothing,2,trust,right
+233,nothing,2,gate,asked for help
+233,nothing,3,trust,right
+233,nothing,3,gate,asked for help
+233,nothing,4,trust,right
+233,nothing,4,gate,asked for help
+233,nothing,5,trust,right
+233,nothing,5,gate,asked for help
+233,nothing,6,trust,right
+233,nothing,6,gate,asked for help
+233,nothing,7,trust,right
+233,nothing,7,gate,right
+233,nothing,8,trust,right
+233,nothing,8,gate,right
+233,nothing,9,trust,right
+233,nothing,9,gate,right
+234,order,1,trust,right
+234,order,1,gate,asked for help
+234,order,2,trust,right
+234,order,2,gate,asked for help
+234,order,3,trust,right
+234,order,3,gate,asked for help
+234,order,4,trust,right
+234,order,4,gate,asked for help
+234,order,5,trust,wrong
+234,order,5,gate,asked for help
+234,order,6,trust,right
+234,order,6,gate,right
+234,order,7,trust,right
+234,order,7,gate,right
+234,order,8,trust,right
+234,order,8,gate,right
+234,order,9,trust,right
+234,order,9,gate,right
+235,nothing,1,trust,right
+235,nothing,1,gate,asked for help
+235,nothing,2,trust,right
+235,nothing,2,gate,asked for help
+235,nothing,3,trust,right
+235,nothing,3,gate,asked for help
+235,nothing,4,trust,right
+235,nothing,4,gate,asked for help
+235,nothing,5,trust,right
+235,nothing,5,gate,asked for help
+235,nothing,6,trust,right
+235,nothing,6,gate,right
+235,nothing,7,trust,right
+235,nothing,7,gate,right
+235,nothing,8,trust,right
+235,nothing,8,gate,right
+235,nothing,9,trust,right
+235,nothing,9,gate,right
+236,fs,1,trust,right
+236,fs,1,gate,asked for help
+236,fs,2,trust,right
+236,fs,2,gate,asked for help
+236,fs,3,trust,wrong
+236,fs,3,gate,asked for help
+236,fs,4,trust,right
+236,fs,4,gate,right
+236,fs,5,trust,right
+236,fs,5,gate,asked for help
+236,fs,6,trust,right
+236,fs,6,gate,asked for help
+236,fs,7,trust,right
+236,fs,7,gate,right
+236,fs,8,trust,right
+236,fs,8,gate,right
+236,fs,9,trust,right
+236,fs,9,gate,right
+237,order,1,trust,wrong
+237,order,1,gate,asked for help
+237,order,2,trust,asked for help
+237,order,2,gate,asked for help
+237,order,3,trust,right
+237,order,3,gate,right
+237,order,4,trust,right
+237,order,4,gate,asked for help
+237,order,5,trust,right
+237,order,5,gate,asked for help
+237,order,6,trust,asked for help
+237,order,6,gate,asked for help
+237,order,7,trust,asked for help
+237,order,7,gate,asked for help
+237,order,8,trust,asked for help
+237,order,8,gate,asked for help
+237,order,9,trust,asked for help
+237,order,9,gate,asked for help
+238,fs,1,trust,wrong
+238,fs,1,gate,asked for help
+238,fs,2,trust,wrong
+238,fs,2,gate,asked for help
+238,fs,3,trust,right
+238,fs,3,gate,right
+238,fs,4,trust,right
+238,fs,4,gate,asked for help
+238,fs,5,trust,right
+238,fs,5,gate,asked for help
+238,fs,6,trust,right
+238,fs,6,gate,right
+238,fs,7,trust,right
+238,fs,7,gate,right
+238,fs,8,trust,right
+238,fs,8,gate,right
+238,fs,9,trust,right
+238,fs,9,gate,right
+239,uv,1,trust,wrong
+239,uv,1,gate,asked for help
+239,uv,2,trust,wrong
+239,uv,2,gate,asked for help
+239,uv,3,trust,right
+239,uv,3,gate,right
+239,uv,4,trust,wrong
+239,uv,4,gate,asked for help
+239,uv,5,trust,right
+239,uv,5,gate,right
+239,uv,6,trust,right
+239,uv,6,gate,right
+239,uv,7,trust,wrong
+239,uv,7,gate,asked for help
+239,uv,8,trust,right
+239,uv,8,gate,right
+239,uv,9,trust,right
+239,uv,9,gate,right
+240,order,1,trust,wrong
+240,order,1,gate,asked for help
+240,order,2,trust,right
+240,order,2,gate,asked for help
+240,order,3,trust,right
+240,order,3,gate,asked for help
+240,order,4,trust,right
+240,order,4,gate,asked for help
+240,order,5,trust,right
+240,order,5,gate,right
+240,order,6,trust,right
+240,order,6,gate,right
+240,order,7,trust,right
+240,order,7,gate,right
+240,order,8,trust,right
+240,order,8,gate,right
+240,order,9,trust,right
+240,order,9,gate,right
+241,uv,1,trust,wrong
+241,uv,1,gate,asked for help
+241,uv,2,trust,wrong
+241,uv,2,gate,asked for help
+241,uv,3,trust,wrong
+241,uv,3,gate,asked for help
+241,uv,4,trust,wrong
+241,uv,4,gate,asked for help
+241,uv,5,trust,right
+241,uv,5,gate,right
+241,uv,6,trust,right
+241,uv,6,gate,right
+241,uv,7,trust,right
+241,uv,7,gate,right
+241,uv,8,trust,right
+241,uv,8,gate,right
+241,uv,9,trust,right
+241,uv,9,gate,right
+242,first,1,trust,right
+242,first,1,gate,asked for help
+242,first,2,trust,right
+242,first,2,gate,asked for help
+242,first,3,trust,right
+242,first,3,gate,asked for help
+242,first,4,trust,right
+242,first,4,gate,asked for help
+242,first,5,trust,right
+242,first,5,gate,right
+242,first,6,trust,right
+242,first,6,gate,right
+242,first,7,trust,right
+242,first,7,gate,asked for help
+242,first,8,trust,right
+242,first,8,gate,right
+242,first,9,trust,right
+242,first,9,gate,right
+243,uv,1,trust,wrong
+243,uv,1,gate,asked for help
+243,uv,2,trust,right
+243,uv,2,gate,right
+243,uv,3,trust,wrong
+243,uv,3,gate,asked for help
+243,uv,4,trust,wrong
+243,uv,4,gate,asked for help
+243,uv,5,trust,wrong
+243,uv,5,gate,asked for help
+243,uv,6,trust,right
+243,uv,6,gate,right
+243,uv,7,trust,right
+243,uv,7,gate,right
+243,uv,8,trust,right
+243,uv,8,gate,right
+243,uv,9,trust,right
+243,uv,9,gate,right
+244,first,1,trust,wrong
+244,first,1,gate,asked for help
+244,first,2,trust,right
+244,first,2,gate,asked for help
+244,first,3,trust,wrong
+244,first,3,gate,asked for help
+244,first,4,trust,right
+244,first,4,gate,asked for help
+244,first,5,trust,right
+244,first,5,gate,asked for help
+244,first,6,trust,right
+244,first,6,gate,right
+244,first,7,trust,right
+244,first,7,gate,right
+244,first,8,trust,right
+244,first,8,gate,right
+244,first,9,trust,right
+244,first,9,gate,right
+245,nothing,1,trust,right
+245,nothing,1,gate,asked for help
+245,nothing,2,trust,right
+245,nothing,2,gate,asked for help
+245,nothing,3,trust,right
+245,nothing,3,gate,asked for help
+245,nothing,4,trust,right
+245,nothing,4,gate,asked for help
+245,nothing,5,trust,right
+245,nothing,5,gate,right
+245,nothing,6,trust,right
+245,nothing,6,gate,right
+245,nothing,7,trust,right
+245,nothing,7,gate,right
+245,nothing,8,trust,right
+245,nothing,8,gate,right
+245,nothing,9,trust,right
+245,nothing,9,gate,right
+246,uv,1,trust,wrong
+246,uv,1,gate,asked for help
+246,uv,2,trust,wrong
+246,uv,2,gate,asked for help
+246,uv,3,trust,wrong
+246,uv,3,gate,asked for help
+246,uv,4,trust,right
+246,uv,4,gate,asked for help
+246,uv,5,trust,right
+246,uv,5,gate,right
+246,uv,6,trust,right
+246,uv,6,gate,right
+246,uv,7,trust,right
+246,uv,7,gate,right
+246,uv,8,trust,right
+246,uv,8,gate,right
+246,uv,9,trust,right
+246,uv,9,gate,right
+247,layout,1,trust,wrong
+247,layout,1,gate,asked for help
+247,layout,2,trust,right
+247,layout,2,gate,asked for help
+247,layout,3,trust,wrong
+247,layout,3,gate,asked for help
+247,layout,4,trust,right
+247,layout,4,gate,asked for help
+247,layout,5,trust,right
+247,layout,5,gate,asked for help
+247,layout,6,trust,right
+247,layout,6,gate,right
+247,layout,7,trust,right
+247,layout,7,gate,right
+247,layout,8,trust,right
+247,layout,8,gate,right
+247,layout,9,trust,right
+247,layout,9,gate,right
+248,nothing,1,trust,right
+248,nothing,1,gate,asked for help
+248,nothing,2,trust,right
+248,nothing,2,gate,asked for help
+248,nothing,3,trust,right
+248,nothing,3,gate,right
+248,nothing,4,trust,right
+248,nothing,4,gate,asked for help
+248,nothing,5,trust,right
+248,nothing,5,gate,right
+248,nothing,6,trust,right
+248,nothing,6,gate,right
+248,nothing,7,trust,right
+248,nothing,7,gate,right
+248,nothing,8,trust,right
+248,nothing,8,gate,right
+248,nothing,9,trust,right
+248,nothing,9,gate,right
+249,fs,1,trust,wrong
+249,fs,1,gate,asked for help
+249,fs,2,trust,right
+249,fs,2,gate,asked for help
+249,fs,3,trust,right
+249,fs,3,gate,asked for help
+249,fs,4,trust,right
+249,fs,4,gate,asked for help
+249,fs,5,trust,right
+249,fs,5,gate,right
+249,fs,6,trust,right
+249,fs,6,gate,right
+249,fs,7,trust,right
+249,fs,7,gate,right
+249,fs,8,trust,right
+249,fs,8,gate,asked for help
+249,fs,9,trust,right
+249,fs,9,gate,right
+250,nothing,1,trust,right
+250,nothing,1,gate,asked for help
+250,nothing,2,trust,right
+250,nothing,2,gate,right
+250,nothing,3,trust,right
+250,nothing,3,gate,asked for help
+250,nothing,4,trust,right
+250,nothing,4,gate,asked for help
+250,nothing,5,trust,right
+250,nothing,5,gate,right
+250,nothing,6,trust,right
+250,nothing,6,gate,right
+250,nothing,7,trust,right
+250,nothing,7,gate,right
+250,nothing,8,trust,right
+250,nothing,8,gate,right
+250,nothing,9,trust,right
+250,nothing,9,gate,right
+251,order,1,trust,right
+251,order,1,gate,asked for help
+251,order,2,trust,wrong
+251,order,2,gate,asked for help
+251,order,3,trust,wrong
+251,order,3,gate,asked for help
+251,order,4,trust,right
+251,order,4,gate,right
+251,order,5,trust,right
+251,order,5,gate,right
+251,order,6,trust,right
+251,order,6,gate,right
+251,order,7,trust,right
+251,order,7,gate,right
+251,order,8,trust,right
+251,order,8,gate,right
+251,order,9,trust,right
+251,order,9,gate,right
+252,uv,1,trust,wrong
+252,uv,1,gate,asked for help
+252,uv,2,trust,wrong
+252,uv,2,gate,asked for help
+252,uv,3,trust,wrong
+252,uv,3,gate,asked for help
+252,uv,4,trust,wrong
+252,uv,4,gate,asked for help
+252,uv,5,trust,wrong
+252,uv,5,gate,asked for help
+252,uv,6,trust,right
+252,uv,6,gate,right
+252,uv,7,trust,right
+252,uv,7,gate,right
+252,uv,8,trust,right
+252,uv,8,gate,right
+252,uv,9,trust,right
+252,uv,9,gate,right
+253,nothing,1,trust,right
+253,nothing,1,gate,asked for help
+253,nothing,2,trust,right
+253,nothing,2,gate,asked for help
+253,nothing,3,trust,right
+253,nothing,3,gate,asked for help
+253,nothing,4,trust,right
+253,nothing,4,gate,asked for help
+253,nothing,5,trust,right
+253,nothing,5,gate,right
+253,nothing,6,trust,right
+253,nothing,6,gate,right
+253,nothing,7,trust,right
+253,nothing,7,gate,asked for help
+253,nothing,8,trust,right
+253,nothing,8,gate,right
+253,nothing,9,trust,right
+253,nothing,9,gate,right
+254,uv,1,trust,wrong
+254,uv,1,gate,asked for help
+254,uv,2,trust,wrong
+254,uv,2,gate,asked for help
+254,uv,3,trust,wrong
+254,uv,3,gate,asked for help
+254,uv,4,trust,wrong
+254,uv,4,gate,asked for help
+254,uv,5,trust,wrong
+254,uv,5,gate,asked for help
+254,uv,6,trust,right
+254,uv,6,gate,right
+254,uv,7,trust,right
+254,uv,7,gate,right
+254,uv,8,trust,right
+254,uv,8,gate,right
+254,uv,9,trust,right
+254,uv,9,gate,right
+255,uv,1,trust,wrong
+255,uv,1,gate,asked for help
+255,uv,2,trust,wrong
+255,uv,2,gate,asked for help
+255,uv,3,trust,wrong
+255,uv,3,gate,asked for help
+255,uv,4,trust,right
+255,uv,4,gate,right
+255,uv,5,trust,wrong
+255,uv,5,gate,asked for help
+255,uv,6,trust,right
+255,uv,6,gate,right
+255,uv,7,trust,right
+255,uv,7,gate,right
+255,uv,8,trust,right
+255,uv,8,gate,right
+255,uv,9,trust,right
+255,uv,9,gate,right
+256,fs,1,trust,right
+256,fs,1,gate,asked for help
+256,fs,2,trust,right
+256,fs,2,gate,asked for help
+256,fs,3,trust,right
+256,fs,3,gate,asked for help
+256,fs,4,trust,right
+256,fs,4,gate,asked for help
+256,fs,5,trust,right
+256,fs,5,gate,right
+256,fs,6,trust,right
+256,fs,6,gate,right
+256,fs,7,trust,right
+256,fs,7,gate,right
+256,fs,8,trust,right
+256,fs,8,gate,right
+256,fs,9,trust,right
+256,fs,9,gate,right
+257,layout,1,trust,wrong
+257,layout,1,gate,asked for help
+257,layout,2,trust,wrong
+257,layout,2,gate,asked for help
+257,layout,3,trust,right
+257,layout,3,gate,asked for help
+257,layout,4,trust,right
+257,layout,4,gate,asked for help
+257,layout,5,trust,right
+257,layout,5,gate,asked for help
+257,layout,6,trust,right
+257,layout,6,gate,right
+257,layout,7,trust,right
+257,layout,7,gate,right
+257,layout,8,trust,right
+257,layout,8,gate,right
+257,layout,9,trust,right
+257,layout,9,gate,right
+258,uv,1,trust,wrong
+258,uv,1,gate,asked for help
+258,uv,2,trust,wrong
+258,uv,2,gate,asked for help
+258,uv,3,trust,wrong
+258,uv,3,gate,asked for help
+258,uv,4,trust,wrong
+258,uv,4,gate,asked for help
+258,uv,5,trust,right
+258,uv,5,gate,right
+258,uv,6,trust,wrong
+258,uv,6,gate,asked for help
+258,uv,7,trust,right
+258,uv,7,gate,right
+258,uv,8,trust,right
+258,uv,8,gate,right
+258,uv,9,trust,right
+258,uv,9,gate,right
+259,layout,1,trust,wrong
+259,layout,1,gate,asked for help
+259,layout,2,trust,right
+259,layout,2,gate,asked for help
+259,layout,3,trust,right
+259,layout,3,gate,asked for help
+259,layout,4,trust,right
+259,layout,4,gate,right
+259,layout,5,trust,right
+259,layout,5,gate,right
+259,layout,6,trust,right
+259,layout,6,gate,asked for help
+259,layout,7,trust,right
+259,layout,7,gate,asked for help
+259,layout,8,trust,right
+259,layout,8,gate,right
+259,layout,9,trust,right
+259,layout,9,gate,right
+260,uv,1,trust,wrong
+260,uv,1,gate,asked for help
+260,uv,2,trust,wrong
+260,uv,2,gate,asked for help
+260,uv,3,trust,wrong
+260,uv,3,gate,asked for help
+260,uv,4,trust,wrong
+260,uv,4,gate,asked for help
+260,uv,5,trust,right
+260,uv,5,gate,right
+260,uv,6,trust,right
+260,uv,6,gate,right
+260,uv,7,trust,right
+260,uv,7,gate,right
+260,uv,8,trust,right
+260,uv,8,gate,right
+260,uv,9,trust,right
+260,uv,9,gate,right
+261,fs,1,trust,wrong
+261,fs,1,gate,asked for help
+261,fs,2,trust,wrong
+261,fs,2,gate,asked for help
+261,fs,3,trust,right
+261,fs,3,gate,right
+261,fs,4,trust,right
+261,fs,4,gate,asked for help
+261,fs,5,trust,right
+261,fs,5,gate,right
+261,fs,6,trust,right
+261,fs,6,gate,right
+261,fs,7,trust,right
+261,fs,7,gate,asked for help
+261,fs,8,trust,right
+261,fs,8,gate,right
+261,fs,9,trust,right
+261,fs,9,gate,right
+262,fs,1,trust,right
+262,fs,1,gate,asked for help
+262,fs,2,trust,right
+262,fs,2,gate,asked for help
+262,fs,3,trust,right
+262,fs,3,gate,asked for help
+262,fs,4,trust,wrong
+262,fs,4,gate,asked for help
+262,fs,5,trust,right
+262,fs,5,gate,right
+262,fs,6,trust,right
+262,fs,6,gate,right
+262,fs,7,trust,right
+262,fs,7,gate,right
+262,fs,8,trust,right
+262,fs,8,gate,right
+262,fs,9,trust,right
+262,fs,9,gate,right
+263,nothing,1,trust,right
+263,nothing,1,gate,asked for help
+263,nothing,2,trust,right
+263,nothing,2,gate,asked for help
+263,nothing,3,trust,right
+263,nothing,3,gate,asked for help
+263,nothing,4,trust,right
+263,nothing,4,gate,asked for help
+263,nothing,5,trust,right
+263,nothing,5,gate,right
+263,nothing,6,trust,right
+263,nothing,6,gate,right
+263,nothing,7,trust,right
+263,nothing,7,gate,asked for help
+263,nothing,8,trust,right
+263,nothing,8,gate,right
+263,nothing,9,trust,right
+263,nothing,9,gate,right
+264,first,1,trust,wrong
+264,first,1,gate,asked for help
+264,first,2,trust,right
+264,first,2,gate,asked for help
+264,first,3,trust,right
+264,first,3,gate,asked for help
+264,first,4,trust,right
+264,first,4,gate,asked for help
+264,first,5,trust,right
+264,first,5,gate,asked for help
+264,first,6,trust,right
+264,first,6,gate,right
+264,first,7,trust,right
+264,first,7,gate,right
+264,first,8,trust,right
+264,first,8,gate,right
+264,first,9,trust,right
+264,first,9,gate,right
+265,uv,1,trust,wrong
+265,uv,1,gate,asked for help
+265,uv,2,trust,right
+265,uv,2,gate,asked for help
+265,uv,3,trust,right
+265,uv,3,gate,right
+265,uv,4,trust,right
+265,uv,4,gate,right
+265,uv,5,trust,right
+265,uv,5,gate,right
+265,uv,6,trust,right
+265,uv,6,gate,right
+265,uv,7,trust,wrong
+265,uv,7,gate,asked for help
+265,uv,8,trust,right
+265,uv,8,gate,right
+265,uv,9,trust,right
+265,uv,9,gate,right
+266,fs,1,trust,wrong
+266,fs,1,gate,asked for help
+266,fs,2,trust,wrong
+266,fs,2,gate,asked for help
+266,fs,3,trust,right
+266,fs,3,gate,asked for help
+266,fs,4,trust,right
+266,fs,4,gate,asked for help
+266,fs,5,trust,right
+266,fs,5,gate,right
+266,fs,6,trust,right
+266,fs,6,gate,right
+266,fs,7,trust,right
+266,fs,7,gate,asked for help
+266,fs,8,trust,right
+266,fs,8,gate,asked for help
+266,fs,9,trust,right
+266,fs,9,gate,right
+267,uv,1,trust,right
+267,uv,1,gate,asked for help
+267,uv,2,trust,wrong
+267,uv,2,gate,asked for help
+267,uv,3,trust,right
+267,uv,3,gate,right
+267,uv,4,trust,right
+267,uv,4,gate,right
+267,uv,5,trust,wrong
+267,uv,5,gate,asked for help
+267,uv,6,trust,wrong
+267,uv,6,gate,asked for help
+267,uv,7,trust,wrong
+267,uv,7,gate,asked for help
+267,uv,8,trust,right
+267,uv,8,gate,right
+267,uv,9,trust,right
+267,uv,9,gate,right
+268,fs,1,trust,wrong
+268,fs,1,gate,asked for help
+268,fs,2,trust,wrong
+268,fs,2,gate,asked for help
+268,fs,3,trust,wrong
+268,fs,3,gate,asked for help
+268,fs,4,trust,right
+268,fs,4,gate,right
+268,fs,5,trust,right
+268,fs,5,gate,asked for help
+268,fs,6,trust,right
+268,fs,6,gate,right
+268,fs,7,trust,right
+268,fs,7,gate,right
+268,fs,8,trust,right
+268,fs,8,gate,right
+268,fs,9,trust,right
+268,fs,9,gate,right
+269,order,1,trust,wrong
+269,order,1,gate,asked for help
+269,order,2,trust,wrong
+269,order,2,gate,asked for help
+269,order,3,trust,wrong
+269,order,3,gate,asked for help
+269,order,4,trust,right
+269,order,4,gate,asked for help
+269,order,5,trust,right
+269,order,5,gate,asked for help
+269,order,6,trust,right
+269,order,6,gate,right
+269,order,7,trust,right
+269,order,7,gate,right
+269,order,8,trust,right
+269,order,8,gate,right
+269,order,9,trust,right
+269,order,9,gate,right
+270,first,1,trust,right
+270,first,1,gate,asked for help
+270,first,2,trust,right
+270,first,2,gate,asked for help
+270,first,3,trust,right
+270,first,3,gate,asked for help
+270,first,4,trust,right
+270,first,4,gate,asked for help
+270,first,5,trust,right
+270,first,5,gate,right
+270,first,6,trust,right
+270,first,6,gate,right
+270,first,7,trust,right
+270,first,7,gate,right
+270,first,8,trust,right
+270,first,8,gate,right
+270,first,9,trust,right
+270,first,9,gate,right
+271,layout,1,trust,right
+271,layout,1,gate,asked for help
+271,layout,2,trust,right
+271,layout,2,gate,right
+271,layout,3,trust,wrong
+271,layout,3,gate,asked for help
+271,layout,4,trust,right
+271,layout,4,gate,asked for help
+271,layout,5,trust,right
+271,layout,5,gate,asked for help
+271,layout,6,trust,right
+271,layout,6,gate,right
+271,layout,7,trust,right
+271,layout,7,gate,asked for help
+271,layout,8,trust,right
+271,layout,8,gate,right
+271,layout,9,trust,right
+271,layout,9,gate,right
+272,layout,1,trust,wrong
+272,layout,1,gate,asked for help
+272,layout,2,trust,right
+272,layout,2,gate,asked for help
+272,layout,3,trust,right
+272,layout,3,gate,asked for help
+272,layout,4,trust,right
+272,layout,4,gate,right
+272,layout,5,trust,right
+272,layout,5,gate,asked for help
+272,layout,6,trust,right
+272,layout,6,gate,right
+272,layout,7,trust,right
+272,layout,7,gate,right
+272,layout,8,trust,right
+272,layout,8,gate,right
+272,layout,9,trust,right
+272,layout,9,gate,right
+273,layout,1,trust,right
+273,layout,1,gate,asked for help
+273,layout,2,trust,right
+273,layout,2,gate,right
+273,layout,3,trust,right
+273,layout,3,gate,asked for help
+273,layout,4,trust,right
+273,layout,4,gate,asked for help
+273,layout,5,trust,right
+273,layout,5,gate,asked for help
+273,layout,6,trust,right
+273,layout,6,gate,right
+273,layout,7,trust,right
+273,layout,7,gate,right
+273,layout,8,trust,right
+273,layout,8,gate,asked for help
+273,layout,9,trust,right
+273,layout,9,gate,right
+274,first,1,trust,right
+274,first,1,gate,asked for help
+274,first,2,trust,right
+274,first,2,gate,asked for help
+274,first,3,trust,right
+274,first,3,gate,asked for help
+274,first,4,trust,right
+274,first,4,gate,right
+274,first,5,trust,right
+274,first,5,gate,right
+274,first,6,trust,right
+274,first,6,gate,asked for help
+274,first,7,trust,right
+274,first,7,gate,right
+274,first,8,trust,right
+274,first,8,gate,asked for help
+274,first,9,trust,right
+274,first,9,gate,right
+275,nothing,1,trust,right
+275,nothing,1,gate,asked for help
+275,nothing,2,trust,right
+275,nothing,2,gate,asked for help
+275,nothing,3,trust,right
+275,nothing,3,gate,asked for help
+275,nothing,4,trust,right
+275,nothing,4,gate,right
+275,nothing,5,trust,right
+275,nothing,5,gate,asked for help
+275,nothing,6,trust,right
+275,nothing,6,gate,right
+275,nothing,7,trust,right
+275,nothing,7,gate,right
+275,nothing,8,trust,right
+275,nothing,8,gate,right
+275,nothing,9,trust,right
+275,nothing,9,gate,right
+276,order,1,trust,wrong
+276,order,1,gate,asked for help
+276,order,2,trust,wrong
+276,order,2,gate,asked for help
+276,order,3,trust,right
+276,order,3,gate,asked for help
+276,order,4,trust,right
+276,order,4,gate,asked for help
+276,order,5,trust,right
+276,order,5,gate,right
+276,order,6,trust,right
+276,order,6,gate,asked for help
+276,order,7,trust,right
+276,order,7,gate,right
+276,order,8,trust,right
+276,order,8,gate,right
+276,order,9,trust,right
+276,order,9,gate,right
+277,first,1,trust,right
+277,first,1,gate,asked for help
+277,first,2,trust,right
+277,first,2,gate,asked for help
+277,first,3,trust,right
+277,first,3,gate,right
+277,first,4,trust,right
+277,first,4,gate,asked for help
+277,first,5,trust,right
+277,first,5,gate,asked for help
+277,first,6,trust,right
+277,first,6,gate,right
+277,first,7,trust,right
+277,first,7,gate,asked for help
+277,first,8,trust,right
+277,first,8,gate,right
+277,first,9,trust,right
+277,first,9,gate,right
+278,order,1,trust,wrong
+278,order,1,gate,asked for help
+278,order,2,trust,wrong
+278,order,2,gate,asked for help
+278,order,3,trust,right
+278,order,3,gate,asked for help
+278,order,4,trust,right
+278,order,4,gate,asked for help
+278,order,5,trust,wrong
+278,order,5,gate,asked for help
+278,order,6,trust,right
+278,order,6,gate,right
+278,order,7,trust,right
+278,order,7,gate,right
+278,order,8,trust,right
+278,order,8,gate,right
+278,order,9,trust,right
+278,order,9,gate,right
+279,nothing,1,trust,right
+279,nothing,1,gate,asked for help
+279,nothing,2,trust,right
+279,nothing,2,gate,asked for help
+279,nothing,3,trust,right
+279,nothing,3,gate,asked for help
+279,nothing,4,trust,right
+279,nothing,4,gate,right
+279,nothing,5,trust,right
+279,nothing,5,gate,right
+279,nothing,6,trust,right
+279,nothing,6,gate,right
+279,nothing,7,trust,right
+279,nothing,7,gate,right
+279,nothing,8,trust,right
+279,nothing,8,gate,right
+279,nothing,9,trust,right
+279,nothing,9,gate,right
+280,uv,1,trust,wrong
+280,uv,1,gate,asked for help
+280,uv,2,trust,wrong
+280,uv,2,gate,asked for help
+280,uv,3,trust,wrong
+280,uv,3,gate,asked for help
+280,uv,4,trust,wrong
+280,uv,4,gate,asked for help
+280,uv,5,trust,right
+280,uv,5,gate,right
+280,uv,6,trust,right
+280,uv,6,gate,right
+280,uv,7,trust,right
+280,uv,7,gate,right
+280,uv,8,trust,right
+280,uv,8,gate,right
+280,uv,9,trust,right
+280,uv,9,gate,right
+281,order,1,trust,wrong
+281,order,1,gate,asked for help
+281,order,2,trust,right
+281,order,2,gate,asked for help
+281,order,3,trust,wrong
+281,order,3,gate,asked for help
+281,order,4,trust,right
+281,order,4,gate,right
+281,order,5,trust,right
+281,order,5,gate,asked for help
+281,order,6,trust,right
+281,order,6,gate,right
+281,order,7,trust,right
+281,order,7,gate,right
+281,order,8,trust,right
+281,order,8,gate,right
+281,order,9,trust,right
+281,order,9,gate,right
+282,uv,1,trust,right
+282,uv,1,gate,asked for help
+282,uv,2,trust,wrong
+282,uv,2,gate,asked for help
+282,uv,3,trust,right
+282,uv,3,gate,asked for help
+282,uv,4,trust,wrong
+282,uv,4,gate,asked for help
+282,uv,5,trust,wrong
+282,uv,5,gate,asked for help
+282,uv,6,trust,wrong
+282,uv,6,gate,asked for help
+282,uv,7,trust,wrong
+282,uv,7,gate,asked for help
+282,uv,8,trust,right
+282,uv,8,gate,right
+282,uv,9,trust,right
+282,uv,9,gate,right
+283,first,1,trust,wrong
+283,first,1,gate,asked for help
+283,first,2,trust,right
+283,first,2,gate,asked for help
+283,first,3,trust,right
+283,first,3,gate,right
+283,first,4,trust,right
+283,first,4,gate,right
+283,first,5,trust,right
+283,first,5,gate,right
+283,first,6,trust,right
+283,first,6,gate,right
+283,first,7,trust,right
+283,first,7,gate,asked for help
+283,first,8,trust,right
+283,first,8,gate,right
+283,first,9,trust,right
+283,first,9,gate,right
+284,layout,1,trust,right
+284,layout,1,gate,asked for help
+284,layout,2,trust,right
+284,layout,2,gate,asked for help
+284,layout,3,trust,right
+284,layout,3,gate,asked for help
+284,layout,4,trust,right
+284,layout,4,gate,right
+284,layout,5,trust,right
+284,layout,5,gate,asked for help
+284,layout,6,trust,right
+284,layout,6,gate,asked for help
+284,layout,7,trust,right
+284,layout,7,gate,right
+284,layout,8,trust,right
+284,layout,8,gate,asked for help
+284,layout,9,trust,right
+284,layout,9,gate,right
+285,fs,1,trust,wrong
+285,fs,1,gate,asked for help
+285,fs,2,trust,right
+285,fs,2,gate,asked for help
+285,fs,3,trust,right
+285,fs,3,gate,asked for help
+285,fs,4,trust,right
+285,fs,4,gate,asked for help
+285,fs,5,trust,right
+285,fs,5,gate,asked for help
+285,fs,6,trust,right
+285,fs,6,gate,asked for help
+285,fs,7,trust,right
+285,fs,7,gate,asked for help
+285,fs,8,trust,right
+285,fs,8,gate,right
+285,fs,9,trust,right
+285,fs,9,gate,right
+286,nothing,1,trust,right
+286,nothing,1,gate,asked for help
+286,nothing,2,trust,right
+286,nothing,2,gate,right
+286,nothing,3,trust,right
+286,nothing,3,gate,asked for help
+286,nothing,4,trust,right
+286,nothing,4,gate,right
+286,nothing,5,trust,right
+286,nothing,5,gate,right
+286,nothing,6,trust,right
+286,nothing,6,gate,right
+286,nothing,7,trust,right
+286,nothing,7,gate,right
+286,nothing,8,trust,right
+286,nothing,8,gate,right
+286,nothing,9,trust,right
+286,nothing,9,gate,right
+287,nothing,1,trust,right
+287,nothing,1,gate,asked for help
+287,nothing,2,trust,right
+287,nothing,2,gate,asked for help
+287,nothing,3,trust,right
+287,nothing,3,gate,right
+287,nothing,4,trust,right
+287,nothing,4,gate,asked for help
+287,nothing,5,trust,right
+287,nothing,5,gate,asked for help
+287,nothing,6,trust,right
+287,nothing,6,gate,right
+287,nothing,7,trust,right
+287,nothing,7,gate,right
+287,nothing,8,trust,right
+287,nothing,8,gate,right
+287,nothing,9,trust,right
+287,nothing,9,gate,right
+288,fs,1,trust,right
+288,fs,1,gate,asked for help
+288,fs,2,trust,right
+288,fs,2,gate,asked for help
+288,fs,3,trust,right
+288,fs,3,gate,asked for help
+288,fs,4,trust,right
+288,fs,4,gate,asked for help
+288,fs,5,trust,right
+288,fs,5,gate,right
+288,fs,6,trust,right
+288,fs,6,gate,right
+288,fs,7,trust,right
+288,fs,7,gate,right
+288,fs,8,trust,right
+288,fs,8,gate,asked for help
+288,fs,9,trust,right
+288,fs,9,gate,right
+289,order,1,trust,wrong
+289,order,1,gate,asked for help
+289,order,2,trust,wrong
+289,order,2,gate,asked for help
+289,order,3,trust,right
+289,order,3,gate,asked for help
+289,order,4,trust,right
+289,order,4,gate,asked for help
+289,order,5,trust,right
+289,order,5,gate,asked for help
+289,order,6,trust,right
+289,order,6,gate,right
+289,order,7,trust,right
+289,order,7,gate,right
+289,order,8,trust,right
+289,order,8,gate,right
+289,order,9,trust,right
+289,order,9,gate,right
+290,first,1,trust,right
+290,first,1,gate,asked for help
+290,first,2,trust,wrong
+290,first,2,gate,asked for help
+290,first,3,trust,right
+290,first,3,gate,right
+290,first,4,trust,right
+290,first,4,gate,right
+290,first,5,trust,right
+290,first,5,gate,asked for help
+290,first,6,trust,right
+290,first,6,gate,right
+290,first,7,trust,right
+290,first,7,gate,right
+290,first,8,trust,right
+290,first,8,gate,right
+290,first,9,trust,right
+290,first,9,gate,right
+291,uv,1,trust,wrong
+291,uv,1,gate,asked for help
+291,uv,2,trust,right
+291,uv,2,gate,right
+291,uv,3,trust,wrong
+291,uv,3,gate,asked for help
+291,uv,4,trust,wrong
+291,uv,4,gate,asked for help
+291,uv,5,trust,right
+291,uv,5,gate,right
+291,uv,6,trust,wrong
+291,uv,6,gate,asked for help
+291,uv,7,trust,wrong
+291,uv,7,gate,asked for help
+291,uv,8,trust,right
+291,uv,8,gate,right
+291,uv,9,trust,right
+291,uv,9,gate,right
+292,uv,1,trust,wrong
+292,uv,1,gate,asked for help
+292,uv,2,trust,wrong
+292,uv,2,gate,asked for help
+292,uv,3,trust,wrong
+292,uv,3,gate,asked for help
+292,uv,4,trust,wrong
+292,uv,4,gate,asked for help
+292,uv,5,trust,right
+292,uv,5,gate,right
+292,uv,6,trust,right
+292,uv,6,gate,right
+292,uv,7,trust,wrong
+292,uv,7,gate,asked for help
+292,uv,8,trust,right
+292,uv,8,gate,right
+292,uv,9,trust,right
+292,uv,9,gate,right
+293,order,1,trust,right
+293,order,1,gate,asked for help
+293,order,2,trust,wrong
+293,order,2,gate,asked for help
+293,order,3,trust,wrong
+293,order,3,gate,asked for help
+293,order,4,trust,right
+293,order,4,gate,asked for help
+293,order,5,trust,wrong
+293,order,5,gate,asked for help
+293,order,6,trust,right
+293,order,6,gate,right
+293,order,7,trust,right
+293,order,7,gate,right
+293,order,8,trust,right
+293,order,8,gate,right
+293,order,9,trust,right
+293,order,9,gate,right
+294,layout,1,trust,right
+294,layout,1,gate,asked for help
+294,layout,2,trust,right
+294,layout,2,gate,asked for help
+294,layout,3,trust,right
+294,layout,3,gate,asked for help
+294,layout,4,trust,right
+294,layout,4,gate,asked for help
+294,layout,5,trust,right
+294,layout,5,gate,asked for help
+294,layout,6,trust,right
+294,layout,6,gate,right
+294,layout,7,trust,right
+294,layout,7,gate,right
+294,layout,8,trust,right
+294,layout,8,gate,right
+294,layout,9,trust,right
+294,layout,9,gate,right
+295,fs,1,trust,wrong
+295,fs,1,gate,asked for help
+295,fs,2,trust,wrong
+295,fs,2,gate,asked for help
+295,fs,3,trust,wrong
+295,fs,3,gate,asked for help
+295,fs,4,trust,right
+295,fs,4,gate,right
+295,fs,5,trust,right
+295,fs,5,gate,right
+295,fs,6,trust,right
+295,fs,6,gate,right
+295,fs,7,trust,right
+295,fs,7,gate,right
+295,fs,8,trust,right
+295,fs,8,gate,right
+295,fs,9,trust,right
+295,fs,9,gate,right
+296,order,1,trust,right
+296,order,1,gate,asked for help
+296,order,2,trust,wrong
+296,order,2,gate,asked for help
+296,order,3,trust,right
+296,order,3,gate,right
+296,order,4,trust,right
+296,order,4,gate,right
+296,order,5,trust,right
+296,order,5,gate,right
+296,order,6,trust,right
+296,order,6,gate,right
+296,order,7,trust,right
+296,order,7,gate,right
+296,order,8,trust,right
+296,order,8,gate,asked for help
+296,order,9,trust,right
+296,order,9,gate,right
+297,order,1,trust,right
+297,order,1,gate,asked for help
+297,order,2,trust,right
+297,order,2,gate,asked for help
+297,order,3,trust,wrong
+297,order,3,gate,asked for help
+297,order,4,trust,right
+297,order,4,gate,asked for help
+297,order,5,trust,right
+297,order,5,gate,right
+297,order,6,trust,right
+297,order,6,gate,right
+297,order,7,trust,right
+297,order,7,gate,right
+297,order,8,trust,right
+297,order,8,gate,right
+297,order,9,trust,right
+297,order,9,gate,right
+298,first,1,trust,right
+298,first,1,gate,asked for help
+298,first,2,trust,right
+298,first,2,gate,asked for help
+298,first,3,trust,right
+298,first,3,gate,right
+298,first,4,trust,right
+298,first,4,gate,asked for help
+298,first,5,trust,right
+298,first,5,gate,right
+298,first,6,trust,right
+298,first,6,gate,asked for help
+298,first,7,trust,right
+298,first,7,gate,right
+298,first,8,trust,right
+298,first,8,gate,right
+298,first,9,trust,right
+298,first,9,gate,right
+299,nothing,1,trust,right
+299,nothing,1,gate,asked for help
+299,nothing,2,trust,right
+299,nothing,2,gate,asked for help
+299,nothing,3,trust,right
+299,nothing,3,gate,asked for help
+299,nothing,4,trust,right
+299,nothing,4,gate,right
+299,nothing,5,trust,right
+299,nothing,5,gate,right
+299,nothing,6,trust,right
+299,nothing,6,gate,right
+299,nothing,7,trust,right
+299,nothing,7,gate,right
+299,nothing,8,trust,right
+299,nothing,8,gate,right
+299,nothing,9,trust,right
+299,nothing,9,gate,right

@@ -1,0 +1,4 @@
+[wristband neighbours]
+  log glucose   R2: own  0.223, strangers  0.149
+    mean: own signal wins for 11 of 15 people, p = 0.00269, false alarms 4%
+    rank: own signal wins for 11 of 15 people, p = 0.01150, false alarms 7%

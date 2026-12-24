@@ -1,0 +1,4 @@
+[wristband ridge]
+  log glucose   R2: own  0.091, strangers  0.047
+    mean: own signal wins for 13 of 15 people, p = 0.00131, false alarms 2%
+    rank: own signal wins for 13 of 15 people, p = 0.00181, false alarms 6%

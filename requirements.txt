@@ -1,0 +1,6 @@
+google-adk
+numpy
+scipy
+pandas
+matplotlib
+pytest

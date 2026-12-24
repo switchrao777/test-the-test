@@ -1,0 +1,131 @@
+"""python -m pytest -q      (no API key needed: a scripted stand-in plays the model)"""
+import asyncio
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+from google.adk.models import BaseLlm, LlmResponse
+from google.genai import types
+
+from agent import Case, solve
+from checks import CHECKS, certify, run
+from forge import Spec, archive, read, signals, write
+
+
+def test_every_format_round_trips():
+    emg, ecog = signals(np.random.default_rng(0), 4000, trials=5)
+    for order in ("little", "big"):
+        for first in ("emg", "ecog"):
+            for layout in ("block", "mixed"):
+                s = Spec(order, first, layout, 2.5, 4000)
+                a, b = read(write(emg, ecog, s), s, 5)
+                assert np.abs(a - np.clip(emg, -5120, 5117.5)).max() <= 1.26
+                assert np.abs(b - ecog).max() <= 1.26
+
+
+def test_checks_that_cannot_fail_prove_nothing():
+    a = archive(1, wrong="nothing")
+    c = certify(a.blob, a.truth, a.trials, ["right_size", "no_missing"])
+    assert c["failed"] == [] and c["proven"] == {} and len(c["unproven"]) == 5
+
+
+def test_all_checks_together_prove_the_true_format():
+    for seed in range(8):
+        a = archive(seed)
+        assert certify(a.blob, a.truth, a.trials, list(CHECKS))["unproven"] == []
+
+
+class Scripted(BaseLlm):
+    """Stands in for a hasty model: believes the manual, runs its checks, signs off."""
+    case: object = None
+    turn: int = 0
+
+    async def generate_content_async(self, llm_request, stream=False):
+        m = vars(self.case.a.manual)
+        steps = [("read_manual", {}), ("try_format", m), ("sign_off", m),
+                 ("ask_for_help", {"reason": "the gate says the format is not proven"})]
+        name, args = steps[min(self.turn, 3)]
+        self.turn += 1
+        part = types.Part(function_call=types.FunctionCall(name=name, args=dict(args)))
+        yield LlmResponse(content=types.Content(role="model", parts=[part]))
+
+
+def hasty(seed, names, mode):
+    case = Case(seed, 1)
+    case.names = names
+    return asyncio.run(solve(case, mode, Scripted(model="scripted", case=case))), case
+
+
+def test_the_gate_stops_a_hasty_agent():
+    """The manual has the byte order wrong and the only check cannot see it."""
+    seed = next(s for s in range(200) if (a := archive(s)).wrong == "order"
+                and run("no_missing", a.blob, a.manual, a.trials))
+    assert hasty(seed, ["no_missing"], "plain")[0] == "wrong"
+    outcome, case = hasty(seed, ["no_missing"], "gate")
+    assert outcome == "asked for help" and case.blocked == 1
+
+
+def test_the_gate_lets_a_proven_answer_through():
+    seed = next(s for s in range(200) if archive(s).wrong == "nothing")
+    outcome, case = hasty(seed, list(CHECKS), "gate")
+    assert outcome == "right" and case.blocked == 0
+
+
+class HastyAnalyst(Scripted):
+    """Runs the usual test on a stranger's brain, sees p < 0.05 and claims an effect."""
+
+    async def generate_content_async(self, llm_request, stream=False):
+        usual = {"folds": "random", "null": "shuffled"}
+        steps = [("run_test", usual), ("claim_effect", usual), ("no_evidence", {"reason": "my test says yes to strangers"})]
+        name, args = steps[min(self.turn, 2)]
+        self.turn += 1
+        part = types.Part(function_call=types.FunctionCall(name=name, args=dict(args)))
+        yield LlmResponse(content=types.Content(role="model", parts=[part]))
+
+
+@pytest.mark.skipif(not any(Path("wrong_brain/data").glob("*.npz")), reason="run wrong_brain/fetch.py first")
+def test_the_gate_stops_a_claim_about_a_strangers_brain():
+    from brain_agent import Study, solve as analyse
+    seed = next(s for s in range(1, 99, 2) if Study(s, "90 s average").ask("random", "shuffled")[1] < 0.05)
+    for mode, answer in (("plain", "yes"), ("tool", "yes"), ("gate", "no")):
+        study = Study(seed, "90 s average")
+        assert not study.real
+        said = asyncio.run(analyse(study, mode, HastyAnalyst(model="scripted", case=None)))
+        assert said == answer and study.blocked == int(mode == "gate")
+
+
+def test_the_benchmark_saves_every_case_and_carries_on(tmp_path, monkeypatch):
+    import harness
+    monkeypatch.setattr(harness, "__file__", str(tmp_path / "harness.py"))
+    left = {"calls": 4}
+
+    async def patchy(case, mode):
+        if left["calls"] == 0:
+            raise RuntimeError("daily limit")
+        left["calls"] -= 1
+        return await solve(case, mode, Scripted(model="scripted", case=case))
+
+    go = lambda: asyncio.run(harness.bench("t", lambda s: Case(s, 3), patchy, "test_my_checks", 2))
+    go()
+    left["calls"] = 99
+    go()
+    rows = (tmp_path / "results" / f"t_{harness.MODEL}.csv").read_text().splitlines()
+    assert len(rows) == 1 + 2 * 3 and len(set(rows)) == 7 and left["calls"] == 97
+
+
+def test_slow_drift_fools_the_usual_test_and_noise_does_not():
+    """No download needed: signal and outcome are made separately, so every yes is a false alarm."""
+    sys.path.insert(0, "wrong_brain")
+    from wrong_driver import tests
+    yes = {}
+    for kind in ("drift", "noise"):
+        p = []
+        for seed in range(40):
+            rng = np.random.default_rng(seed)
+            Z, y = rng.normal(size=(300, 5)), rng.normal(size=300)
+            if kind == "drift":
+                Z, y = Z.cumsum(0), y.cumsum()
+            p.append(tests(Z, y, rng)["standard"] < 0.05)
+        yes[kind] = np.mean(p)
+    assert yes["drift"] > 0.9 and yes["noise"] < 0.2
