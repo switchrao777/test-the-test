@@ -1,0 +1,7 @@
+[mouse ridge]
+  response      R2: own -0.036, strangers -0.164
+    mean: own signal wins for 9 of 10 people, p = 0.00195, false alarms 11%
+    rank: own signal wins for 10 of 10 people, p = 0.00098, false alarms 3%
+  pupil         R2: own  0.156, strangers -0.155
+    mean: own signal wins for 10 of 10 people, p = 0.00098, false alarms 8%
+    rank: own signal wins for 9 of 10 people, p = 0.00195, false alarms 4%

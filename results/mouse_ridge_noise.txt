@@ -1,0 +1,5 @@
+[mouse_ridge_noise] 39 sessions, 10 mice
+  response   WRONG mouse 1346 pairs  standard    4% (2-7)   blocked    3% (1-4)   circular    5% (3-7)   median R2 -0.144
+  response   right mouse   39        standard    0%   blocked    0%   circular    0%   median R2 -0.132
+  pupil      WRONG mouse 1346 pairs  standard    5% (3-7)   blocked    2% (1-5)   circular    6% (4-8)   median R2 -0.145
+  pupil      right mouse   39        standard    3%   blocked    5%   circular    3%   median R2 -0.127

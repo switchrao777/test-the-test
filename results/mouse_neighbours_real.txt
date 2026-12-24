@@ -1,0 +1,5 @@
+[mouse_neighbours_real] 39 sessions, 10 mice
+  response   WRONG mouse 1346 pairs  standard   34% (30-39)   blocked    9% (6-11)   circular   12% (10-15)   median R2 -0.035
+  response   right mouse   39        standard   95%   blocked   54%   circular   82%   median R2 0.061
+  pupil      WRONG mouse 1346 pairs  standard   50% (36-65)   blocked   11% (7-17)   circular   17% (10-25)   median R2 -0.008
+  pupil      right mouse   39        standard   85%   blocked   72%   circular   82%   median R2 0.165

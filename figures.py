@@ -69,52 +69,52 @@ def main_figure():
             ("Tested on separate blocks of time", "ridge_real", "blocked"),
             ("The fix, simple features", None, None),
             ("Better than strangers? (rank)", "fix", None)]
-    fig, axes = plt.subplots(1, 3, figsize=(8.6, 4.9), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(10.4, 4.9), sharey=True)
     ys, y = [], 0.0
     for name, src, _ in rows:
         y -= 1.0 if src else 1.15
         ys.append(y)
-    panels = (("log reaction", "Brain waves to\neach reaction time"), ("90 s average", "Brain waves to\n90 s average reaction"),
-              ("log glucose", "Wristband to\nblood sugar"))
-    for ax, (target, title) in zip(axes, panels):
+    panels = (("log reaction", "Brain waves to\neach reaction", None), ("90 s average", "Brain waves to\n90 s average", None),
+              ("log glucose", "Wristband to\nblood sugar", "wristband"), ("response", "Mouse neurons to\nresponse time", "mouse"),
+              ("pupil", "Mouse neurons to\npupil size", "mouse"))
+    for ax, (target, title, other) in zip(axes, panels):
         ax.axvline(5, color=SOFT, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
-        glucose = target == "log glucose"
         for (name, src, test), y in zip(rows, ys):
             if not src:
                 continue
-            sets = (("data", ORANGE, "o", 0),) if glucose else (("data", ORANGE, "o", 0.17), ("confirm", "white", "D", -0.17))
+            sets = (("data", ORANGE, "o", 0),) if other else (("data", ORANGE, "o", 0.17), ("confirm", "white", "D", -0.17))
             for folder, fill, mark, dy in sets:
                 if src == "fix":
-                    v = fix_alarms("wristband_ridge" if glucose else f"drivers_{folder}", target)
+                    v = fix_alarms(f"{other}_ridge" if other else f"drivers_{folder}", target)
                     s = (v, v, v) if v is not None else None
-                elif glucose:
-                    s = shares(f"wristband_{src}", target, test)
+                elif other:
+                    s = shares(f"{other}_{src}", target, test)
                 else:
                     s = shares({"cbramod": f"stress_{folder}_cbramod_ridge_real", "network": f"network_{folder}"}.get(
                         src, f"stress_{folder}_{src}"), target, test)
                 if s:
                     ax.plot(s[1:], [y + dy] * 2, color=ORANGE, lw=2, solid_capstyle="round", zorder=2)
-                    ax.plot(s[0], y + dy, mark, color=fill, ms=7 if mark == "o" else 5.5, mec=ORANGE, mew=1.5, zorder=3)
-            if glucose and src in ("cbramod", "network"):
-                ax.text(50, y, "not applicable", color=SOFT, fontsize=7.5, ha="center", va="center")
+                    ax.plot(s[0], y + dy, mark, color=fill, ms=7 if mark == "o" else 5.5, mec=ORANGE, mew=1.5, zorder=3, clip_on=False)
+            if other and src in ("cbramod", "network"):
+                ax.text(50, y, "not run", color=SOFT, fontsize=7.5, ha="center", va="center")
         ax.set(xlim=(-4, 104), ylim=(ys[-1] - 0.7, -0.5), xticks=(0, 50, 100))
         ax.set_xticklabels(["0%", "50%", "100%"])
         ax.grid(axis="x", color=GRID, lw=0.8)
         ax.set_title(title, loc="left", fontsize=9.5, fontweight="bold")
         clean(ax)
-    axes[1].set_xlabel("False alarms: how often the test says yes when the signal comes from the wrong person")
+    axes[2].set_xlabel("False alarms: how often the test says yes when the signal comes from the wrong individual")
     axes[0].set_yticks(ys)
     axes[0].set_yticklabels([r[0] for r in rows])
     for lab, r in zip(axes[0].get_yticklabels(), rows):
         lab.set_fontweight("normal" if r[1] else "bold")
     axes[0].text(8, ys[0], "5%: a sound test", color=SOFT, fontsize=8, va="center")
-    for c, m, s in ((ORANGE, "o", "27 drivers, first session (left, middle); 16 people (right)"),
+    for c, m, s in ((ORANGE, "o", "First session of 27 drivers, 16 wristband wearers, 10 mice"),
                     ("white", "D", "35 other driving sessions, untouched until the rules were set")):
         axes[1].plot([], [], m, color=c, ms=6, mec=ORANGE, mew=1.5, label=s)
     fig.legend(*axes[1].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.008, 0.945), ncol=2,
                frameon=False, handletextpad=0.2, columnspacing=1.4, fontsize=8.5)
-    fig.text(0.015, 0.955, "A stranger's signals “predict” your behaviour and your blood sugar", fontsize=12.5, fontweight="bold")
-    fig.subplots_adjust(left=0.285, right=0.985, top=0.80, bottom=0.10, wspace=0.13)
+    fig.text(0.015, 0.955, "Signals from one individual “predict” another's behaviour, blood sugar and pupils", fontsize=12.5, fontweight="bold")
+    fig.subplots_adjust(left=0.232, right=0.985, top=0.80, bottom=0.10, wspace=0.17)
     save(fig, "fig1_impossible_pairs")
 
 

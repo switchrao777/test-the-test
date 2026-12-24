@@ -1,0 +1,5 @@
+[mouse_ridge_real] 39 sessions, 10 mice
+  response   WRONG mouse 1346 pairs  standard   31% (26-37)   blocked   15% (12-19)   circular   14% (11-18)   median R2 -0.120
+  response   right mouse   39        standard   90%   blocked   41%   circular   82%   median R2 0.074
+  pupil      WRONG mouse 1346 pairs  standard   34% (21-46)   blocked   13% (8-19)   circular   12% (6-20)   median R2 -0.121
+  pupil      right mouse   39        standard   77%   blocked   59%   circular   69%   median R2 0.243
