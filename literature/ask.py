@@ -188,7 +188,7 @@ async def answer():
             f.write(json.dumps(rows[k]) + "\n")
         print(k, "right:", right[k], "agent:", rows[k]["same individuals"], flush=True)
     ok = [k for k in right if rows[k]["same individuals"] == right[k]]
-    line = (f"{harness.MODEL}: agrees with {len(ok)} of {len(right)} papers read by hand; {sum(r['blocked'] for r in rows.values())} reports blocked for a wrong quote; "
+    line = (f"{harness.MODEL}: agrees with {len(ok)} of {len(right)} readings in table.csv; {sum(r['blocked'] for r in rows.values())} reports blocked for a wrong quote; "
             f"median {np.median([r['seconds'] for r in rows.values()]):.0f} s a paper. Differs on: {', '.join(k for k in right if k not in ok) or 'none'}")
     (HERE.parent / "results" / f"literature_answer_{harness.MODEL}.txt").write_text(line + "\n")
     print(line)
