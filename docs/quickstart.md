@@ -34,7 +34,7 @@ python3.12 -m venv .venv && ./.venv/bin/pip install numpy pandas scipy
 
 Ways 1 and 2 send your table to our server on Google Cloud. The server reads it in memory and does not keep it.
 Way 3 keeps your table on your computer.
-An Antigravity agent can also run the check on your computer. But its model sees whatever the agent reads, so for data that must not leave, use way 3 yourself.
+An Antigravity agent can also run the check on your computer. But its model sees every row that the agent opens. The plugin tells it not to open private tables, and in our tests it still did once. For data that must not leave, use way 3 yourself.
 
 ## Read the answer
 

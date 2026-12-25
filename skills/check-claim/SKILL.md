@@ -9,6 +9,10 @@ description: >-
 
 # Check a claim before you report it
 
+**Is the data private?** Then do not open the table, not even its first lines, with any tool. Everything you read goes to the model that
+you run on. Get the header with `head -n 1`, then go straight to "On this computer" in step 3. The check reads the rest, and its error
+messages say what is wrong with a table.
+
 Two things that both drift over time seem to predict each other, even when they come from two different people. The usual tests miss
 this. The check pairs each individual's signal with other individuals' outcomes, where a yes must be false, and then asks whether
 the individual's own signal does better.
@@ -40,9 +44,6 @@ where it may go:
 
 Recommend this computer if the table is about health, customers or employees, or has names in it. If nobody can answer, use this
 computer. If sending is refused, do not look for another way to send it.
-
-If the data is private, do not print any rows, because everything you read goes to the model that you run on. Look only at the header
-with `head -n 1`, count rows with `wc -l`, and let the check read the rest. Its error messages say what is wrong with a table.
 
 ## 2. Prepare the table
 
