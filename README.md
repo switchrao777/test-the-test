@@ -10,7 +10,9 @@
 ![Gemini API](https://img.shields.io/badge/Gemini-API-8E75B2?logo=googlegemini&logoColor=white)
 ![BigQuery](https://img.shields.io/badge/Google%20Cloud-BigQuery-669DF6?logo=googlebigquery&logoColor=white)
 ![Cloud Run](https://img.shields.io/badge/Cloud%20Run-live-4285F4?logo=googlecloud&logoColor=white)
+![A2A](https://img.shields.io/badge/A2A-agent-1c1c1a)
 ![MCP](https://img.shields.io/badge/MCP-server-1c1c1a)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-tested%20on%20every%20push-326CE5?logo=kubernetes&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-3%20foundation%20models-EE4C2C?logo=pytorch&logoColor=white)
 
 AI agents now analyse data on their own. On anything that drifts over time (brain waves, blood sugar, traffic, power use) the standard test says yes even when the signal belongs to **the wrong person**. A published check for data agents does not catch it. This repo measures how often that happens, provides a check that does catch it, and puts that check around Gemini agents as a guardrail.
@@ -50,12 +52,14 @@ flowchart LR
 | **Guardrail callback** | ADK `before_tool_callback` blocks the final claim until the agent's own test has been shown able to say no | [`brain_agent.py`](brain_agent.py), [`agent.py`](agent.py) |
 | **Sandboxed code execution** | Code an agent hands in runs with no network, no access to your files and a time limit (macOS) | [`outside.py`](outside.py) |
 | **MCP server** | The check as a tool any agent can call, on your computer or over HTTP | [`mcp_server.py`](mcp_server.py), [`cloud_run/`](cloud_run/app.py) |
+| **A2A agent** | The check as an agent of its own over the Agent2Agent protocol. An analyst agent hands over its table and gets a verdict. No model behind it, so nobody can talk it into a yes | [`cloud_run/a2a_agent.py`](cloud_run/a2a_agent.py) |
 | **RAG with a citation gate** | Embeddings and BM25 merged by reciprocal rank fusion over 2,541 passages. An ADK agent answers from them, and an answer is blocked if its quote is not in the paper word for word | [`literature/ask.py`](literature/ask.py) |
 | **BigQuery** | The false alarm rate as one SQL query, checked against DuckDB | [`bigquery/`](bigquery/README.md) |
 | **Cloud Run service** | Web page, JSON API and MCP endpoint in one container, built and tested on every push. [Live here](https://test-the-test-933706116864.us-east1.run.app) | [`Dockerfile`](Dockerfile) |
+| **Kubernetes** | Two copies behind a service, health checks, autoscaling, no root and a read-only disk. On every push GitHub Actions starts a fresh cluster, checks the answers, and kills a copy to see it replaced | [`k8s/app.yaml`](k8s/app.yaml) |
 | **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
 | **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
-| **Tests** | 20 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
+| **Tests** | 21 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
 
 The rules of each experiment were committed before its first run (see the commit history), so results could not move the goal.
 
@@ -83,6 +87,13 @@ Any Google ADK agent can use the live check as a tool:
 ```python
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 tools = [McpToolset(connection_params=StreamableHTTPConnectionParams(url="https://test-the-test-933706116864.us-east1.run.app/mcp"))]
+```
+
+Or let another agent hand its claim to this one, over A2A:
+
+```python
+from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+auditor = RemoteA2aAgent(name="auditor", agent_card="https://test-the-test-933706116864.us-east1.run.app/.well-known/agent-card.json")
 ```
 
 ## The problem

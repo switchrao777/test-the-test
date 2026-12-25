@@ -4,6 +4,7 @@
   tool    it can also test its own test, if it thinks of it
   gate    the same, and its final answer is blocked until the test has been shown able to fail
 """
+import asyncio
 import csv
 import logging
 import os
@@ -30,19 +31,21 @@ def gemini():
         attempts=6, initial_delay=4, max_delay=60, http_status_codes=[429, 500, 502, 503, 504]))
 
 
-async def talk(agent, message, each, tokens, limit=20):
-    """Runs one agent on one message. Stops when each(event) returns something true, or at the step limit."""
+async def talk(agent, message, each, tokens, limit=20, patience=900):
+    """Runs one agent on one message. Stops when each(event) returns something true, or at the step limit.
+    A request can hang without an error, so after so many seconds of patience it raises TimeoutError, and the case is run again."""
     runner = InMemoryRunner(agent=agent, app_name="test_the_test")
     session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
     ask = types.Content(role="user", parts=[types.Part(text=message)])
     try:
-        async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
-                                            run_config=RunConfig(max_llm_calls=limit)):
-            if use := event.usage_metadata:
-                tokens[0] += use.prompt_token_count or 0
-                tokens[1] += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
-            if each(event):
-                break
+        async with asyncio.timeout(patience):
+            async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
+                                                run_config=RunConfig(max_llm_calls=limit)):
+                if use := event.usage_metadata:
+                    tokens[0] += use.prompt_token_count or 0
+                    tokens[1] += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
+                if each(event):
+                    break
     except LlmCallsLimitExceededError:
         pass                                     # running out of steps is an answer too
 
