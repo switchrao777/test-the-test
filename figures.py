@@ -193,14 +193,17 @@ def checks_figure():
     rows = [("Brain waves to each reaction", "drivers_data", "log reaction"), ("  35 sessions kept aside", "drivers_confirm", "log reaction"),
             ("Brain waves to 90 s average", "drivers_data", "90 s average"), ("  35 sessions kept aside", "drivers_confirm", "90 s average"),
             ("Wristband to blood sugar", "wristband_ridge", "log glucose"), ("Mouse neurons to response time", "mouse_ridge", "response"),
-            ("Mouse neurons to pupil size", "mouse_ridge", "pupil")]
-    fig, ax = plt.subplots(figsize=(5.5, 2.75))
+            ("Mouse neurons to pupil size", "mouse_ridge", "pupil"),
+            ("Weather to bike rentals", "weeks_bikes", "cnt"), ("House sensors to power use", "weeks_home", "Appliances"),
+            ("Weather to air pollution", "weeks_air", "pm2.5"), ("Weather to highway traffic", "weeks_traffic", "traffic_volume"),
+            ("Weather to city power use", "weeks_power", "Zone 1 Power Consumption")]
+    fig, ax = plt.subplots(figsize=(5.5, 3.7))
     looks = (("shuffled", ORANGE, ORANGE, "o", 6.5), ("1 time shift", "#00b894", "#00b894", "^", 7), ("1 stranger", BLUE, BLUE, "o", 6.5), ("3 strangers", "white", BLUE, "D", 5), ("5 strangers", "white", BLUE, "s", 5))
     for y, (_, name, target) in enumerate(rows):
-        part = (R / f"checks_{name}.txt").read_text().split("  " + target)[1].split("false claims ")[1]
+        part = (R / f"checks_{name}.txt").read_text().split("  " + target)[1].split("    false claims ")[1]
         v = [float(x) for x in re.findall(r"(\d+)%", part.split("(of")[0])]
         v.insert(1, float(re.search(r"1 shift\s+(\d+)%", part)[1]))
-        ax.plot([v[2], v[4]], [y, y], color=BLUE, lw=1.6, zorder=2)
+        ax.plot([v[2], v[-1]], [y, y], color=BLUE, lw=1.6, zorder=2)
         for x, (_, fill, edge, mark, ms) in zip(v, looks):
             ax.plot(x, y, mark, color=fill, mec=edge, mew=1.3, ms=ms, zorder=3, clip_on=False)
     for name, fill, edge, mark, ms in looks:
@@ -210,11 +213,12 @@ def checks_figure():
     ax.set_yticklabels([r[0] for r in rows])
     ax.set_xticklabels([f"{k}%" for k in range(0, 101, 25)])
     ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.axhline(6.5, color="#c4c4c4", lw=0.8, zorder=1)                          # people and animals above, everyday tables below
     clean(ax)
-    fig.text(0.012, 0.915, "Checked on:", fontsize=8.5, color=SOFT)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.135, 0.985), ncol=5, frameon=False, handletextpad=0.1,
+    fig.text(0.012, 0.937, "Checked on:", fontsize=8.5, color=SOFT)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.135, 0.99), ncol=5, frameon=False, handletextpad=0.1,
                columnspacing=0.8, fontsize=8.5)
-    fig.subplots_adjust(left=0.355, right=0.965, top=0.87, bottom=0.16)
+    fig.subplots_adjust(left=0.355, right=0.965, top=0.905, bottom=0.12)
     save(fig, "fig4_checks")
 
 

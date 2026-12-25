@@ -22,15 +22,27 @@ Bigger models do not fix it. Three pretrained EEG models (CBraMod, LaBraM, BIOT)
 
 The cause is slow drift: both individuals change over the session, and shuffling destroys that. The time alone, with no signal at all, gets a yes more often than the real signal does.
 
+## It is not only brains
+
+`wrong_weeks/` repeats this on five everyday tables from the UCI repository, picked by a fixed rule. The signal is the weather, or the sensors in a house. The "stranger" is the same place in other weeks.
+
+| | Usual test says yes, right weeks | Usual test says yes, wrong weeks | Do the right weeks beat other weeks? |
+|---|---|---|---|
+| Weather to bike rentals | 30 of 30 | 96% | Yes, p < 0.0001 |
+| House sensors to power use | 6 of 6 | 100% | Yes, p = 0.016 |
+| Weather to air pollution | 30 of 30 | 97% | Yes, p < 0.0001 |
+| Weather to highway traffic | 27 of 30 | 83% | **No**, p = 0.55 |
+| Weather to city power use | 16 of 17 | 94% | **No**, p = 0.61 |
+
 ## A shuffled check does not catch it
 
-A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 3,216 false claims, because shuffling also removes the drift that caused them. The same signal rolled in time lets through 9 to 73%, so even a single recording allows a far better check. One stranger's signal lets through 5 to 59%, and five strangers 0 to 17% (`what_gets_past.py`).
+A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 5,853 false claims, in all 12 settings, because shuffling also removes the drift and the daily rhythm that caused them. The same signal rolled in time lets through 0 to 73%, so even a single recording allows a far better check. One stranger's signal lets through 0 to 59%, less than a shift in 10 of the 12, and five strangers 0 to 17% (`what_gets_past.py`).
 
 ![What gets past each check](figures/fig4_checks.png)
 
 ## The fix
 
-Ask "better than strangers?" instead of "better than shuffled?". Each person's own signal is ranked against strangers' signals on the same outcomes, then tested across people. This gives 3 to 7% false alarms in 20 settings, and still finds the real effect in all 20 (`own_vs_stranger.py`).
+Ask "better than strangers?" instead of "better than shuffled?". Each person's own signal is ranked against strangers' signals on the same outcomes, then tested across people. This gives 3 to 7% false alarms in 20 settings with people and mice, and still finds the real effect in all 20 (`own_vs_stranger.py`). In the everyday tables it gives 2 to 6%, and confirms three of the five links.
 
 ## Use it on your own data
 
@@ -66,19 +78,22 @@ python3.12 -m venv .venv
 ./.venv/bin/python wrong_brain/fetch.py
 ./.venv/bin/python wrong_wristband/fetch.py
 ./.venv/bin/python wrong_mouse/fetch.py
+./.venv/bin/python wrong_weeks/fetch.py
 ./.venv/bin/python -m pytest -q
 ./.venv/bin/python wrong_brain/stress.py
 ./.venv/bin/python wrong_wristband/wrong_wristband.py
 ./.venv/bin/python wrong_mouse/wrong_mouse.py
 ./.venv/bin/python what_gets_past.py drivers data
+./.venv/bin/python what_gets_past.py weeks traffic
 ./.venv/bin/python own_vs_stranger.py mouse ridge
+./.venv/bin/python own_vs_stranger.py weeks traffic
 ```
 
 `run_gemini.sh` runs the agents on Gemini and asks for your key. `foundation.py`, `more_models.py` and `network.py` also need PyTorch. `bigquery/` holds the same idea as one SQL query.
 
 ## What this does not show yet
 
-- Three datasets. The driving study's later sessions come from 19 of the same 27 drivers.
+- Three kinds of recording and five tables. The driving study's later sessions come from 19 of the same 27 drivers.
 - The rank version of the fix was chosen after seeing false alarm rates on the driving and wristband data. The mouse data, LaBraM and BIOT came after it was fixed.
 - The check needs recordings from several individuals over a comparable stretch of time. It finds only what is specific to an individual.
 - The gate knows which faults to look for. On faults it was not told about, a worker holding all nine checks still signed off 13% of broken files (`surprise.py`).
@@ -88,4 +103,4 @@ python3.12 -m venv .venv
 
 Pairing brain data with the wrong session is not new. Harris (2020, *Nonsense correlations in neuroscience*) describes it as session permutation. Elber-Dorozko and Loewenstein (2018, eLife) found "action value" neurons in unrelated recordings, and Meijer (2021) found mouse neurons that track cryptocurrency prices. Rewolinski et al. (2026, *Sanity Checks for Agentic Data Science*) propose the shuffled check for agents and leave controls that keep the structure of real data to future work. What is added here is the measurement on current EEG models and health data, the comparison of the two checks, and a calibrated test.
 
-Data: Cao et al. (2019, Scientific Data) for driving; Cho et al. (2023), the BIG IDEAs Lab glucose and wearable dataset on PhysioNet, ODC-By license; Steinmetz et al. (2019, Nature) for the mice, as prepared by Neuromatch Academy. Models: CBraMod (Wang et al., ICLR 2025), LaBraM (Jiang et al., ICLR 2024), BIOT (Yang et al., NeurIPS 2023).
+Data: Cao et al. (2019, Scientific Data) for driving; Cho et al. (2023), the BIG IDEAs Lab glucose and wearable dataset on PhysioNet, ODC-By license; Steinmetz et al. (2019, Nature) for the mice, as prepared by Neuromatch Academy. Everyday tables: UCI Machine Learning Repository, numbers 275, 374, 381, 492 and 849. Models: CBraMod (Wang et al., ICLR 2025), LaBraM (Jiang et al., ICLR 2024), BIOT (Yang et al., NeurIPS 2023).
