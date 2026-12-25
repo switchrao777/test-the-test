@@ -1,0 +1,242 @@
+[
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC13861397",
+  "doi": "10.3390/s26237400",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "Cross-Species Transfer Learning Enables Automated Vigilance-State Classification and Detection of Trazodone Effects on Polysomnography in Dogs."
+ },
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC13807713",
+  "doi": "10.3390/s26227196",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "AI-Driven Non-Invasive Scalp EEG Biosensing for Real-Time Seizure Prediction Using Lightweight Gradient Boosting Ensembles."
+ },
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC13659198",
+  "doi": "10.14744/cpr.2026.17486",
+  "year": "2026",
+  "journal": "Journal of clinical practice and research",
+  "title": "Machine Learning-Based Fatigue Detection from EEG Signals: A Methodological Pilot Framework with Potential for Nursing Applications."
+ },
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC13637232",
+  "doi": "10.1186/s12993-026-00344-y",
+  "year": "2026",
+  "journal": "Behavioral and brain functions : BBF",
+  "title": "Perceptual decision-making in the sound-induced flash illusion: a trial-level hierarchical Bayesian integration of EEG and behavior."
+ },
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC13338199",
+  "doi": "10.1038/s41598-026-51635-3",
+  "year": "2026",
+  "journal": "Scientific reports",
+  "title": "Adaptive multimodal learning for driver cognitive state monitoring using transformer-based fusion with personalized meta-learning and federated optimization."
+ },
+ {
+  "topic": "EEG and alertness",
+  "pmcid": "PMC12938332",
+  "doi": "10.3390/brainsci16020199",
+  "year": "2026",
+  "journal": "Brain sciences",
+  "title": "A Cross-Subject Band-Power Complexity Metric for Detecting Mental Fatigue Through EEG."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC13701181",
+  "doi": "10.3390/bioengineering13101231",
+  "year": "2026",
+  "journal": "Bioengineering (Basel, Switzerland)",
+  "title": "Multispectral PPG Sensing Framework for Noninvasive Glucose Prediction via Multi-Feature Fusion and Micro-Environmental Compensation."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC13626402",
+  "doi": "10.2196/91724",
+  "year": "2026",
+  "journal": "JMIR mHealth and uHealth",
+  "title": "Noninvasive Interstitial Glucose Estimation Using Wearables and Machine Learning in Healthy Individuals and Individuals With Obesity: Observational Cohort Study."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC13604146",
+  "doi": "10.3390/bios16090469",
+  "year": "2026",
+  "journal": "Biosensors",
+  "title": "A Spiking Neural Network for Non-Invasive Glucose Estimation on Wearable Bioimpedance Biosensors, with a Multiplication-Free Neuromorphic Path."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC13449212",
+  "doi": "10.1021/acsomega.6c04472",
+  "year": "2026",
+  "journal": "ACS omega",
+  "title": "High-Sensitivity Non-Invasive Microwave Glucose Sensor with ZnO/CNT Composite Optimized by Deep Learning for Wearable Medical Devices."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC13320499",
+  "doi": "10.1016/j.ebiom.2026.106343",
+  "year": "2026",
+  "journal": "EBioMedicine",
+  "title": "Empowering digital health management with on-device large language models for glucose prediction: a model development and validation study."
+ },
+ {
+  "topic": "wearable and glucose",
+  "pmcid": "PMC11851596",
+  "doi": "10.1177/19322968251319800",
+  "year": "2026",
+  "journal": "Journal of diabetes science and technology",
+  "title": "Toward Detection of Nocturnal Hypoglycemia in People With Diabetes Using Consumer-Grade Smartwatches and a Machine Learning Approach."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13808357",
+  "doi": "10.3390/s26227356",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "A Pulse Ahead: Cross-Modal Knowledge Distillation from Arterial Blood Pressure to Photoplethysmography for Compensatory Reserve Prediction."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13777257",
+  "doi": "10.2196/105057",
+  "year": "2026",
+  "journal": "JMIR AI",
+  "title": "Blood Pressure Estimation for Hemodynamic Monitoring Using Reduced Photoplethysmography Features in Intensive Care Units: Prospective Machine Learning Study."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13766372",
+  "doi": "10.3390/s26216897",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "Multi-Wavelength PPG Amplitude Ratio Features for Cuffless Blood Pressure Estimation: An Exploratory Study."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13568438",
+  "doi": "10.3390/s26175563",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "A Center-of-Pressure Guided Finger-Press Sensor for Cuffless Blood Pressure Estimation."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13477474",
+  "doi": "10.1038/s41598-026-66882-7",
+  "year": "2026",
+  "journal": "Scientific reports",
+  "title": "The role of dataset integrity, calibration and signal quality in neural network-based blood pressure estimation."
+ },
+ {
+  "topic": "pulse and blood pressure",
+  "pmcid": "PMC13375927",
+  "doi": "10.1016/j.ahjo.2026.100837",
+  "year": "2026",
+  "journal": "American heart journal plus : cardiology research and practice",
+  "title": "Arterial blood pressure waveform reconstruction estimation from PPG using TCN-BiLSTM."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13781474",
+  "doi": "10.2196/105647",
+  "year": "2026",
+  "journal": "JMIR mHealth and uHealth",
+  "title": "Passive Monitoring for Detecting Hypomanic Symptoms in Bipolar Disorder Using Explainable Machine Learning: Longitudinal Observational Study."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13739026",
+  "doi": "10.7759/cureus.117549",
+  "year": "2026",
+  "journal": "Cureus",
+  "title": "AI Health Coach Prototype and Personalized Pathophysiological Hypotheses Based on an N-of-1 Big Data Study of Non-specific Musculoskeletal Chronic Pain."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13675970",
+  "doi": "10.1186/s40101-026-00451-9",
+  "year": "2026",
+  "journal": "Journal of physiological anthropology",
+  "title": "Dose-dependent cardiac autonomic dysregulation under classroom crowding: heart rate variability analysis and machine learning classification."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13748685",
+  "doi": "10.1192/bjo.2026.12055",
+  "year": "2026",
+  "journal": "BJPsych open",
+  "title": "Detecting short-term post-traumatic stress disorder symptom increases among veterans: machine-learning analysis integrating wearable sensor and daily self-report data."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13465799",
+  "doi": "10.3390/healthcare14152434",
+  "year": "2026",
+  "journal": "Healthcare (Basel, Switzerland)",
+  "title": "When Wellness Stress Detection Enters Healthcare Workflows: An Iso-Heart-Rate, Cross-Corpus Evaluation of Wrist Wearables."
+ },
+ {
+  "topic": "wearable and stress or mood",
+  "pmcid": "PMC13363754",
+  "doi": "10.3390/s26134230",
+  "year": "2026",
+  "journal": "Sensors (Basel, Switzerland)",
+  "title": "Physiological Data Analysis Framework for Pain Prediction in Physical Rehabilitation."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13808881",
+  "doi": "10.1038/s41586-026-11293-x",
+  "year": "2026",
+  "journal": "Nature",
+  "title": "Cortex-wide imaging in naturally behaving mice with 1-gram wireless mesoscopes."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13626963",
+  "doi": "10.1038/s41586-026-10900-1",
+  "year": "2026",
+  "journal": "Nature",
+  "title": "Asymmetric prefrontal representations for leader-follower dynamics."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13663320",
+  "doi": "10.3390/ani16193013",
+  "year": "2026",
+  "journal": "Animals : an open access journal from MDPI",
+  "title": "Characterization of Low-Frequency Local Field Potential Activity and Functional Network Organization in the Pigeon Nidopallium Caudolaterale Across Entrance-Related Behavioral States."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13540613",
+  "doi": "10.1523/jneurosci.0358-26.2026",
+  "year": "2026",
+  "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+  "title": "Heterogeneous Medial Prefrontal Cortex Ensembles Exhibit Reproducible Internal Temporal Dynamics during Choice Behavior."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13221071",
+  "doi": "10.1371/journal.pbio.3003824",
+  "year": "2026",
+  "journal": "PLoS biology",
+  "title": "Flexible goal learning involves coordinated population activity in dCA1 and medial orbitofrontal cortex."
+ },
+ {
+  "topic": "neurons and behaviour",
+  "pmcid": "PMC13056271",
+  "doi": "10.1111/nyas.70259",
+  "year": "2026",
+  "journal": "Annals of the New York Academy of Sciences",
+  "title": "Manifolds in the Medial Premotor Cortex During Switching From Attending to Tapping to a Metronome."
+ }
+]

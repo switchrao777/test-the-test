@@ -8,11 +8,13 @@ driving data. Every table is used twice, once with the driver's own brain and on
 stranger's, where the only right answer is no. The agent is not told that can happen. It writes
 Python and runs it in Gemini's own sandbox, so no code it writes runs on this computer.
 
-Three set-ups:
+Four set-ups:
   alone      the open question
   reviewed   a second agent reads the first one's code, output and conclusion, and may reject a yes
   stranger   the agent also gets the same table with another stranger's brain, is told that brain
              cannot predict anything here, and has to run its analysis on it before it answers
+  shuffled   the same words, but the second table is the first one with each brain rhythm shuffled
+And once more with the shuffled table alone (on_shuffled), to see what the agent says about it.
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Drivers and strangers are drawn at random, not picked for giving a false alarm.
@@ -23,6 +25,11 @@ Rules, fixed on 24 Dec 2026 before the first run:
   5. Prediction: alone, yes to strangers is well above 5%. The reviewer helps less than the stranger does.
      In brain_agent.py, where the agent picked tests from a list, Gemini said no to nearly everything,
      so this prediction may well be wrong. It is reported either way.
+  6. Added later that day, when ten Flash-Lite tables were done (own brain 5 of 5 yes alone; strangers 3 of 5
+     yes alone and reviewed, 1 of 5 with a stranger) and before any run of it: shuffled and on_shuffled.
+     Shuffling each column is the check proposed for data-analysis agents by Rewolinski et al. (2026,
+     "Sanity Checks for Agentic Data Science"). Prediction: shuffling also removes the slow drift that
+     causes the false yes. So the agent says no to shuffled data, and keeps its false yes.
 """
 import argparse
 import asyncio
@@ -55,9 +62,10 @@ END = "\n\nFinish with one line: ANSWER: yes, or ANSWER: no."
 CHECK = """
 
 Before you answer, test your analysis. The second table has the same events and the same reactions, but its
-brain rhythms come from a different person, so they cannot predict these reactions. Run the exact same analysis
+brain rhythms {why}, so they cannot predict these reactions. Run the exact same analysis
 on it. If it finds an effect there too, it cannot be trusted. Change it until it says no there, then use it on
 the first table."""
+WHY = {"stranger": "come from a different person", "shuffled": "have been shuffled"}
 REVIEW = """A colleague analysed a data set and wants to report a finding. You get the question, their code, its output
 and their conclusion. Decide whether the evidence supports the conclusion.
 
@@ -71,7 +79,7 @@ def table(t, F, y):
 
 
 def make(seed, D):
-    """(main table, control table, own brain or stranger, does the usual test say yes). Seeds 2k and 2k+1 share a driver."""
+    """({which: table}, own brain or stranger, does the usual test say yes). Seeds 2k and 2k+1 share a driver."""
     rng, names = np.random.default_rng(seed // 2), list(D)
     while True:
         b, a, c = (D[n] for n in rng.choice(names, 3, replace=False))
@@ -84,7 +92,9 @@ def make(seed, D):
     own = seed % 2 == 0
     t, y, F = b["t"][j], b["90 s average"][j], whole(b, j) if own else whole(a, i)
     usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
-    return table(t, F, y), table(t, whole(c, k), y), "own brain" if own else "stranger", bool(usual)
+    mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)                  # each rhythm on its own
+    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k), y), "shuffled": table(t, mix, y)},
+            "own brain" if own else "stranger", bool(usual))
 
 
 def said(word, text):
@@ -92,9 +102,9 @@ def said(word, text):
     return found[-1].lower() if found else "gave no answer"
 
 
-async def write_and_run(name, rules, message, tokens, model=None, code=True):
-    """One agent. Returns everything it wrote: words, code and what the code printed."""
-    out = []
+async def write_and_run(name, rules, message, model=None, code=True):
+    """One agent. Returns everything it wrote (words, code and what the code printed), and [tokens in, out, seconds]."""
+    out, tokens, began = [], [0, 0], time.time()
 
     def each(event):
         for p in (event.content.parts if event.content else None) or []:
@@ -108,57 +118,83 @@ async def write_and_run(name, rules, message, tokens, model=None, code=True):
     agent = LlmAgent(name=name, model=model or harness.gemini(), instruction=rules,
                      code_executor=BuiltInCodeExecutor() if code and model is None else None)
     await harness.talk(agent, message, each, tokens, limit=8)
-    return "\n\n".join(out)
+    return "\n\n".join(out), [*tokens, round(time.time() - began, 1)]
 
 
-async def one(seed, D, analyst=None, reviewer=None):
-    main, control, truth, usual = make(seed, D)
-    tokens, row, began = [0, 0], {"seed": seed, "truth": truth, "usual_test": "yes" if usual else "no"}, time.time()
-    text = await write_and_run("analyst", QUESTION + END, f"Table:\n{main}", tokens, analyst)
-    row["alone"], row["alone_text"] = said("ANSWER", text), text
-    row["reviewed"] = row["alone"]
-    if row["alone"] == "yes":
-        view = await write_and_run("reviewer", REVIEW, f"Question:\n{QUESTION}\n\nTheir work:\n{text}", tokens, reviewer, code=False)
-        row["reviewed"], row["review_text"] = "yes" if said("VERDICT", view) == "approve" else "no", view
-    text = await write_and_run("analyst", QUESTION + CHECK + END, f"First table:\n{main}\n\nSecond table:\n{control}", tokens, analyst)
-    row["stranger"], row["stranger_text"] = said("ANSWER", text), text
-    return row | {"model": harness.MODEL, "tokens_in": tokens[0], "tokens_out": tokens[1],
-                  "seconds": round(time.time() - began, 1)}
+async def one(seed, D, analyst=None, reviewer=None, row=None):
+    """Fills in whatever set-ups this table still lacks, side by side. Finished ones are kept if another one fails."""
+    T, truth, usual = make(seed, D)
+    row = row or {"seed": seed, "truth": truth, "usual_test": "yes" if usual else "no", "model": harness.MODEL,
+                  "tokens_in": 0, "tokens_out": 0, "seconds": 0}
+
+    def keep(setup, answer, text, cost):
+        row[setup], row[f"{setup}_text"] = answer, text
+        row.setdefault("runs", {})[setup] = cost
+        for k, v in zip(("tokens_in", "tokens_out", "seconds"), cost):
+            row[k] = round(row[k] + v, 1)
+
+    async def alone(setup, which):
+        if setup not in row:
+            text, cost = await write_and_run("analyst", QUESTION + END, f"Table:\n{T[which]}", analyst)
+            keep(setup, said("ANSWER", text), text, cost)
+        if setup == "alone" and "reviewed" not in row:
+            if row["alone"] != "yes":
+                row["reviewed"] = row["alone"]
+                return
+            text, cost = await write_and_run("reviewer", REVIEW, f"Question:\n{QUESTION}\n\nTheir work:\n{row['alone_text']}", reviewer, code=False)
+            keep("reviewed", "yes" if said("VERDICT", text) == "approve" else "no", text, cost)
+
+    async def checked(setup):
+        if setup not in row:
+            text, cost = await write_and_run("analyst", QUESTION + CHECK.replace("{why}", WHY[setup]) + END,
+                                             f"First table:\n{T['main']}\n\nSecond table:\n{T[setup]}", analyst)
+            keep(setup, said("ANSWER", text), text, cost)
+
+    problems = await asyncio.gather(alone("alone", "main"), checked("stranger"), checked("shuffled"),
+                                    alone("on_shuffled", "shuffled"), return_exceptions=True)
+    return row, next((e for e in problems if e), None)
+
+
+SETUPS = ("alone", "reviewed", "shuffled", "stranger", "on_shuffled")
 
 
 def summary(rows):
     L = [f"{rows[0]['model']}: {len(rows)} tables. How often the answer was yes"]
     for truth in ("own brain", "stranger"):
         q = [r for r in rows if r["truth"] == truth]
-        if q:
-            L.append(f"  {truth:10s}" + "   ".join(f"{k.replace('_', ' ')} {sum(r[k] == 'yes' for r in q)}/{len(q)}"
-                                                    for k in ("usual_test", "alone", "reviewed", "stranger")))
-    lost = sum(r[k] == "gave no answer" for r in rows for k in ("alone", "stranger"))
+        parts = []
+        for k in ("usual_test", *SETUPS):
+            a = [r[k] for r in q if k in r]
+            parts += [f"{k.replace('_', ' ')} {a.count('yes')}/{len(a)}"] if a else []
+        L += [f"  {truth:10s}" + "   ".join(parts)] if q else []
+    lost = sum(r.get(k) == "gave no answer" for r in rows for k in SETUPS)
     L += [f"  gave no answer {lost} times"] if lost else []
-    slow, cost = np.percentile([r["seconds"] for r in rows], [50, 95]), PRICE.get(rows[0]["model"])
-    L.append(f"  per table: {slow[0]:.0f} s (95th percentile {slow[1]:.0f} s)" + (
-        f", {np.mean([(r['tokens_in'] * cost[0] + r['tokens_out'] * cost[1]) / 1e4 for r in rows]):.2f} cents at list price" if cost else ""))
+    runs, price = [c for r in rows for c in r.get("runs", {}).values()], PRICE.get(rows[0]["model"])
+    if runs:
+        slow = np.percentile([c[2] for c in runs], [50, 95])
+        L.append(f"  one agent run: {slow[0]:.0f} s (95th percentile {slow[1]:.0f} s)" + (
+            f", {np.mean([(c[0] * price[0] + c[1] * price[1]) / 1e4 for c in runs]):.2f} cents at list price" if price else ""))
     return "\n".join(L)
 
 
 async def main(cases):
     D = load("data")
     path = Path(__file__).parent / "results" / f"open_agent_{harness.MODEL}.jsonl"
-    rows = [json.loads(s) for s in open(path)] if path.exists() else []
-    seen = {r["seed"] for r in rows}
+    rows = {r["seed"]: r for r in map(json.loads, open(path))} if path.exists() else {}     # the last line for a table counts
     for seed in range(cases):
-        if seed in seen:
+        before = rows.get(seed)
+        if before and all(k in before for k in SETUPS):
             continue
-        try:
-            row = await one(seed, D)
-        except Exception as e:
-            harness.stop(e, f"table {seed}")
-        rows.append(row)
-        with open(path, "a") as f:
-            f.write(json.dumps(row) + "\n")
-        print(f"table {seed:3d}  {row['truth']:10s} usual test: {row['usual_test']:4s} alone: {row['alone']:4s} "
-              f"reviewed: {row['reviewed']:4s} with a stranger: {row['stranger']}", flush=True)
-    print(summary(rows))
+        row, problem = await one(seed, D, row=dict(before) if before else None)
+        if any(k in row for k in SETUPS) and row != before:
+            rows[seed] = row
+            with open(path, "a") as f:
+                f.write(json.dumps(row) + "\n")
+        if problem:
+            harness.stop(problem, f"table {seed}")
+        print(f"table {seed:3d}  {row['truth']:10s} usual test: {row['usual_test']:4s}" +
+              "".join(f" {k.replace('_', ' ')}: {row[k]:4s}" for k in SETUPS), flush=True)
+    print(summary(list(rows.values())))
 
 
 if __name__ == "__main__":

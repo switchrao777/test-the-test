@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 R = HERE / "results"
+MODELS = ("cbramod", "labram", "biot")
 BLUE, ORANGE, INK, SOFT, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 9, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": "#c4c4c4",
@@ -60,7 +61,9 @@ def main_figure():
     rows = [("The usual test: better than shuffled?", None, None),
             ("Simple features", "ridge_real", "standard"),
             ("Same, nearest neighbours", "neighbours_real", "standard"),
-            ("Pretrained EEG model (CBraMod)", "cbramod", "standard"),
+            ("Pretrained EEG model, CBraMod", "cbramod", "standard"),
+            ("Pretrained EEG model, LaBraM", "labram", "standard"),
+            ("Pretrained EEG model, BIOT", "biot", "standard"),
             ("Small network, trained here", "network", "standard"),
             ("No signal, just the time", "ridge_clock", "standard"),
             ("No signal, random numbers", "ridge_noise", "standard"),
@@ -69,7 +72,7 @@ def main_figure():
             ("Tested on separate blocks of time", "ridge_real", "blocked"),
             ("The fix, simple features", None, None),
             ("Better than strangers? (rank)", "fix", None)]
-    fig, axes = plt.subplots(1, 5, figsize=(10.4, 4.9), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(10.4, 5.4), sharey=True)
     ys, y = [], 0.0
     for name, src, _ in rows:
         y -= 1.0 if src else 1.15
@@ -90,12 +93,12 @@ def main_figure():
                 elif other:
                     s = shares(f"{other}_{src}", target, test)
                 else:
-                    s = shares({"cbramod": f"stress_{folder}_cbramod_ridge_real", "network": f"network_{folder}"}.get(
-                        src, f"stress_{folder}_{src}"), target, test)
+                    s = shares(f"network_{folder}" if src == "network" else f"stress_{folder}_{src}_ridge_real" if src in MODELS
+                               else f"stress_{folder}_{src}", target, test)
                 if s:
                     ax.plot(s[1:], [y + dy] * 2, color=ORANGE, lw=2, solid_capstyle="round", zorder=2)
                     ax.plot(s[0], y + dy, mark, color=fill, ms=7 if mark == "o" else 5.5, mec=ORANGE, mew=1.5, zorder=3, clip_on=False)
-            if other and src in ("cbramod", "network"):
+            if other and src in (*MODELS, "network"):
                 ax.text(50, y, "not run", color=SOFT, fontsize=7.5, ha="center", va="center")
         ax.set(xlim=(-4, 104), ylim=(ys[-1] - 0.7, -0.5), xticks=(0, 50, 100))
         ax.set_xticklabels(["0%", "50%", "100%"])
