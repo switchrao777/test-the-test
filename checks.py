@@ -1,99 +1,93 @@
-"""Checks on a decoded recording, and the rule that decides which checks count.
+"""A check is meant to stop a false claim before it is reported. Which checks do?
 
-The rule: a check is evidence about a field only if it passes on the proposed decode AND
-fails on a copy with that field broken. A check that cannot fail proves nothing.
+A claim here is "this person's signal predicts these outcomes", made when the usual test (random
+folds, better than shuffled outcomes, p < 0.05) says yes. If the signal and the outcomes come from two
+different people, the claim is false for sure. A check runs the same analysis on data where the right
+answer is known to be no. If it says yes there too, the claim is withdrawn.
+
+  shuffled   the known no is the same signal with every column shuffled on its own, the check proposed
+             for data-analysis agents by Rewolinski et al. (2026, "Sanity Checks for Agentic Data Science")
+  stranger   the known no is one more stranger's signal, left in its own order
+
+Rules, fixed on 24 Dec 2026 before the first run:
+  1. Sessions, matching, folds, ridge regression and the 5% level are those of stress.py.
+  2. Main result: the share of false claims that pass each check. With several strangers, one yes is
+     enough to withdraw the claim. The share is averaged over every possible draw of strangers.
+  3. Also reported: the share of claims from people's own signals that pass. A check that finds the
+     analysis broken withdraws those too, which is why it is a check and not the fix (own_vs_stranger.py).
+  4. Prediction: shuffling lets through about 95% of the false claims everywhere, because the usual test is
+     built to say no to shuffled data 95% of the time. One stranger stops at least twice as many as
+     shuffling in every setting, and most where the usual test is worst.
+
+    python checks.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge
 """
+import csv
+import sys
+from math import comb
+from pathlib import Path
+
 import numpy as np
 
-from forge import CHOICES, PRE_S, neighbours, read
+from own_vs_stranger import people, r2, wrong_driver
+
+HERE = Path(__file__).resolve().parent
+DRAWS, STRANGERS = 200, (1, 3, 5)
 
 
-def _peak_ms(x, fs, lo, hi):
-    """Time of the largest average rectified value between lo and hi ms after the stimulus."""
-    m = np.abs(x).mean(0)
-    a, b = int((PRE_S + lo / 1e3) * fs), int((PRE_S + hi / 1e3) * fs) + 1
-    return lo + 1e3 * m[a:b].argmax() / fs if b <= len(m) else np.nan
+def yes(model, Z, v, seed):
+    """The usual test."""
+    rng = np.random.default_rng(seed)
+    folds = np.array_split(rng.permutation(len(v)), wrong_driver.FOLDS)
+    R = r2(model, Z, np.column_stack([v] + [rng.permutation(v) for _ in range(DRAWS)]), folds)
+    return bool((1 + (R[1:] >= R[0]).sum()) / (1 + DRAWS) < 0.05)
 
 
-def _evoked(x, fs):
-    n = int(PRE_S * fs)
-    if x.shape[1] <= n:
-        return np.nan
-    return np.abs(x[:, n:n + int(0.02 * fs)]).mean() / (np.abs(x[:, :n]).mean() + 1e-9)
+def passes(others, k):
+    """Chance that k strangers drawn from these all say no."""
+    m, no = len(others), len(others) - sum(others)
+    return comb(no, k) / comb(m, k)
 
 
-def _power(x, fs):
-    x = x[:, :int(PRE_S * fs)]
-    x = x - x.mean(1, keepdims=True)
-    return np.fft.rfftfreq(x.shape[1], 1 / fs), (np.abs(np.fft.rfft(x * np.hanning(x.shape[1]))) ** 2).mean(0)
+def main(kind, which):
+    D, model, least = people(kind, which)
+    names, rows = list(D), []
+    for q, b in enumerate(names):
+        for k, a in enumerate(names):
+            own = a == b
+            if not own and D[a][0] == D[b][0]:
+                continue
+            i, j = (np.arange(len(D[b][1])),) * 2 if own else wrong_driver.match(D[a][1], D[b][1])
+            if len(i) < least:
+                continue
+            Z = D[a][2][i]
+            mixed = np.random.default_rng([k, q, 1]).permuted(Z, axis=0)
+            for g, (target, y) in enumerate(D[b][3].items()):
+                rows.append({"a": a, "b": b, "target": target, "own": own, "claim": yes(model, Z, y[j], [k, q, g]),
+                             "on_shuffled": yes(model, mixed, y[j], [k, q, g, 1])})
+    out = HERE / "results" / f"checks_{kind}_{which}"
+    with open(f"{out}.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0])
+        w.writeheader()
+        w.writerows(rows)
+    L = [f"[{kind} {which}]"]
+    for target in dict.fromkeys(r["target"] for r in rows):
+        T = [r for r in rows if r["target"] == target]
+        far = [r for r in T if not r["own"]]
+        L.append(f"  {target:13s} false claims: {sum(r['claim'] for r in far)} of {len(far)} impossible pairs ({100 * np.mean([r['claim'] for r in far]):.0f}%), "
+                 f"yes to shuffled data {100 * np.mean([r['on_shuffled'] for r in far]):.0f}%")
+        for what, own in (("false claims", False), ("own-signal claims", True)):
+            claims = [r for r in T if r["own"] == own and r["claim"]]
+            S = {k: [] for k in STRANGERS}
+            for r in claims:
+                others = [s["claim"] for s in far if s["b"] == r["b"] and D[s["a"]][0] != D[r["a"]][0]]
+                for k in STRANGERS:
+                    if len(others) >= max(STRANGERS):
+                        S[k].append(passes(others, k))
+            L.append(f"    {what:18s} that pass: shuffled {100 * np.mean([not r['on_shuffled'] for r in claims]):3.0f}%   " +
+                     "   ".join(f"{k} stranger{'s' * (k > 1)} {100 * np.mean(S[k]):3.0f}%" for k in STRANGERS) + f"   (of {len(claims)})")
+    Path(f"{out}.txt").write_text("\n".join(L) + "\n")
+    print("\n".join(L), flush=True)
 
 
-def right_size(emg, ecog, s):
-    return emg.shape == ecog.shape and emg.shape[1] > 0
-
-
-def no_missing(emg, ecog, s):
-    return bool(np.isfinite(emg).all() and np.isfinite(ecog).all())
-
-
-def reflex_timing(emg, ecog, s):
-    """M-wave near 2 to 4 ms and H-reflex near 6 to 9 ms, the usual sanity check."""
-    m, h = _peak_ms(emg, s.fs, 1.5, 5), _peak_ms(emg, s.fs, 5, 11)
-    return bool(2 <= m <= 4 and 6 <= h <= 9)
-
-
-def in_range(emg, ecog, s):
-    return bool(np.mean(np.abs(np.concatenate([emg, ecog])) > 5000) < 0.01)
-
-
-def muscle_responds(emg, ecog, s):
-    return bool(_evoked(emg, s.fs) > 3)
-
-
-def smooth_brain(emg, ecog, s):
-    x = ecog - ecog.mean(1, keepdims=True)
-    return bool((x[:, 1:] * x[:, :-1]).mean() / (x ** 2).mean() > 0.8)
-
-
-def muscle_beats_brain(emg, ecog, s):
-    return bool(_evoked(emg, s.fs) > 2 * _evoked(ecog, s.fs))
-
-
-def brain_size(emg, ecog, s):
-    return bool(30 < ecog[:, :int(PRE_S * s.fs)].std() < 400)
-
-
-def mains_hum(emg, ecog, s):
-    """Power-line hum is always at 60 Hz, so it exposes a wrong sampling rate."""
-    f, p = _power(ecog, s.fs)
-    ratio = p / np.convolve(np.pad(p, 5, "edge"), np.r_[np.ones(4), 0, 0, 0, np.ones(4)] / 8, "same")[5:-5]
-    band = (f > 25) & (f < 130)
-    return bool(abs(f[band][ratio[band].argmax()] - 60) <= 3)
-
-
-CHECKS = {c.__name__: c for c in (right_size, no_missing, reflex_timing, in_range, muscle_responds,
-                                  smooth_brain, muscle_beats_brain, brain_size, mains_hum)}
-
-
-def run(name, blob, spec, trials):
-    """One check on one decode. A check that crashes counts as failed."""
-    try:
-        with np.errstate(all="ignore"):
-            return bool(CHECKS[name](*read(blob, spec, trials), spec))
-    except (ValueError, IndexError):
-        return False
-
-
-def certify(blob, spec, trials, names):
-    """Which fields of this decode have been proven, by which check, and which have not.
-
-    Returns {"failed": [...], "proven": {field: check}, "unproven": [...]}.
-    """
-    passed = [n for n in names if run(n, blob, spec, trials)]
-    broken = {}
-    for field, s in neighbours(spec):
-        caught = [n for n in passed if not run(n, blob, s, trials)]
-        broken.setdefault(field, []).append(caught)
-    proven = {f: v[0][0] for f, v in broken.items() if all(v)}
-    return {"failed": [n for n in names if n not in passed], "proven": proven,
-            "unproven": [f for f in CHOICES if f not in proven]}
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
