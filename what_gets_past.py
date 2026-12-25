@@ -34,6 +34,8 @@ Rules, fixed on 24 Dec 2026 before the first run:
      permuting rows makes the same mistake on withheld rows as on the others. So a random half lets through at least
      90% of the false claims in every setting. The later half lets through less, but at least 25% in at least
      eight of the twelve.
+     Result: both numbers were too high. A random half lets through 54 to 100%, 90% or more in seven settings, and the
+     later half 15 to 94%, over 25% in six. A sound audit at this level lets through 5%.
 
     python what_gets_past.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge, weeks bikes
 """

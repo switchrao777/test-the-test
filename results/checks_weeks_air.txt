@@ -1,6 +1,8 @@
 [weeks air]
   pm2.5         false claims: 828 of 856 impossible pairs (97%), yes to shuffled data 5%
     false claims       that pass: shuffled  95%   1 stranger   3%   3 strangers   0%   5 strangers   0%   (of 828)
+                                  audit on withheld rows: random half  95%   later half  38%
                                                 1 shift      4%   3 shifts      0%   5 shifts      0%
     own-signal claims  that pass: shuffled  93%   1 stranger   3%   3 strangers   0%   5 strangers   0%   (of 30)
+                                  audit on withheld rows: random half 100%   later half  97%
                                                 1 shift      2%   3 shifts      0%   5 shifts      0%

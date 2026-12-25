@@ -1,11 +1,15 @@
 [mouse ridge]
   response      false claims: 417 of 1346 impossible pairs (31%), yes to shuffled data 6%
     false claims       that pass: shuffled  94%   1 stranger  59%   3 strangers  26%   5 strangers  14%   (of 417)
+                                  audit on withheld rows: random half  54%   later half  20%
                                                 1 shift     73%   3 shifts     47%   5 shifts     32%
     own-signal claims  that pass: shuffled  85%   1 stranger  69%   3 strangers  38%   5 strangers  23%   (of 34)
+                                  audit on withheld rows: random half  97%   later half  38%
                                                 1 shift     75%   3 shifts     49%   5 shifts     35%
   pupil         false claims: 447 of 1346 impossible pairs (33%), yes to shuffled data 5%
     false claims       that pass: shuffled  95%   1 stranger  45%   3 strangers  19%   5 strangers  11%   (of 447)
+                                  audit on withheld rows: random half  73%   later half  19%
                                                 1 shift     54%   3 shifts     31%   5 shifts     22%
     own-signal claims  that pass: shuffled 100%   1 stranger  60%   3 strangers  33%   5 strangers  22%   (of 29)
+                                  audit on withheld rows: random half 100%   later half  90%
                                                 1 shift     58%   3 shifts     38%   5 shifts     28%

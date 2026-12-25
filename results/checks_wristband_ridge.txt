@@ -1,6 +1,8 @@
 [wristband ridge]
   log glucose   false claims: 199 of 210 impossible pairs (95%), yes to shuffled data 4%
     false claims       that pass: shuffled  96%   1 stranger   5%   3 strangers   0%   5 strangers   0%   (of 199)
+                                  audit on withheld rows: random half  94%   later half  59%
                                                 1 shift      9%   3 shifts      0%   5 shifts      0%
     own-signal claims  that pass: shuffled  87%   1 stranger   5%   3 strangers   0%   5 strangers   0%   (of 15)
+                                  audit on withheld rows: random half 100%   later half  87%
                                                 1 shift     12%   3 shifts      0%   5 shifts      0%

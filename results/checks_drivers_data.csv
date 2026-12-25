@@ -1,1459 +1,1459 @@
-a,b,target,own,claim,on_shuffled,yes_to_shifts
-s01_051017m,s01_051017m,log reaction,True,True,False,0
-s01_051017m,s01_051017m,90 s average,True,True,False,3
-s02_050921m,s01_051017m,log reaction,False,False,False,
-s02_050921m,s01_051017m,90 s average,False,True,False,1
-s04_051130m,s01_051017m,log reaction,False,False,False,
-s04_051130m,s01_051017m,90 s average,False,False,False,
-s05_051120m,s01_051017m,log reaction,False,False,False,
-s05_051120m,s01_051017m,90 s average,False,False,False,
-s06_051119m,s01_051017m,log reaction,False,False,False,
-s06_051119m,s01_051017m,90 s average,False,True,False,1
-s09_060313n,s01_051017m,log reaction,False,False,False,
-s09_060313n,s01_051017m,90 s average,False,True,False,0
-s11_060920_1n,s01_051017m,log reaction,False,False,False,
-s11_060920_1n,s01_051017m,90 s average,False,False,False,
-s12_060710_1m,s01_051017m,log reaction,False,False,True,
-s12_060710_1m,s01_051017m,90 s average,False,True,False,0
-s13_060213m,s01_051017m,log reaction,False,False,True,
-s13_060213m,s01_051017m,90 s average,False,True,False,2
-s14_060319m,s01_051017m,log reaction,False,False,False,
-s14_060319m,s01_051017m,90 s average,False,True,False,2
-s22_080513m,s01_051017m,log reaction,False,False,False,
-s22_080513m,s01_051017m,90 s average,False,True,False,2
-s23_060711_1m,s01_051017m,log reaction,False,False,False,
-s23_060711_1m,s01_051017m,90 s average,False,True,False,0
-s31_061020m,s01_051017m,log reaction,False,True,False,0
-s31_061020m,s01_051017m,90 s average,False,False,False,
-s35_070115m,s01_051017m,log reaction,False,False,False,
-s35_070115m,s01_051017m,90 s average,False,False,False,
-s40_070124n,s01_051017m,log reaction,False,False,False,
-s40_070124n,s01_051017m,90 s average,False,False,False,
-s41_061225n,s01_051017m,log reaction,False,False,False,
-s41_061225n,s01_051017m,90 s average,False,False,False,
-s42_061229n,s01_051017m,log reaction,False,False,True,
-s42_061229n,s01_051017m,90 s average,False,True,False,2
-s43_070202m,s01_051017m,log reaction,False,False,False,
-s43_070202m,s01_051017m,90 s average,False,False,False,
-s44_070126m,s01_051017m,log reaction,False,False,False,
-s44_070126m,s01_051017m,90 s average,False,True,False,3
-s45_070307n,s01_051017m,log reaction,False,False,False,
-s45_070307n,s01_051017m,90 s average,False,False,False,
-s48_080501n,s01_051017m,log reaction,False,False,False,
-s48_080501n,s01_051017m,90 s average,False,False,False,
-s49_080522n,s01_051017m,log reaction,False,False,False,
-s49_080522n,s01_051017m,90 s average,False,False,False,
-s50_080725n,s01_051017m,log reaction,False,False,False,
-s50_080725n,s01_051017m,90 s average,False,False,False,
-s52_081017n,s01_051017m,log reaction,False,False,False,
-s52_081017n,s01_051017m,90 s average,False,True,False,1
-s53_081018n,s01_051017m,log reaction,False,False,False,
-s53_081018n,s01_051017m,90 s average,False,True,False,0
-s54_081226m,s01_051017m,log reaction,False,False,False,
-s54_081226m,s01_051017m,90 s average,False,True,False,2
-s55_090930n,s01_051017m,log reaction,False,False,False,
-s55_090930n,s01_051017m,90 s average,False,False,False,
-s01_051017m,s02_050921m,log reaction,False,False,False,
-s01_051017m,s02_050921m,90 s average,False,True,False,3
-s02_050921m,s02_050921m,log reaction,True,True,False,0
-s02_050921m,s02_050921m,90 s average,True,False,False,
-s04_051130m,s02_050921m,log reaction,False,False,False,
-s04_051130m,s02_050921m,90 s average,False,True,False,0
-s05_051120m,s02_050921m,log reaction,False,False,False,
-s05_051120m,s02_050921m,90 s average,False,False,False,
-s06_051119m,s02_050921m,log reaction,False,False,False,
-s06_051119m,s02_050921m,90 s average,False,True,False,3
-s09_060313n,s02_050921m,log reaction,False,False,False,
-s09_060313n,s02_050921m,90 s average,False,False,False,
-s11_060920_1n,s02_050921m,log reaction,False,True,False,0
-s11_060920_1n,s02_050921m,90 s average,False,True,False,1
-s12_060710_1m,s02_050921m,log reaction,False,False,False,
-s12_060710_1m,s02_050921m,90 s average,False,True,False,4
-s13_060213m,s02_050921m,log reaction,False,False,False,
-s13_060213m,s02_050921m,90 s average,False,False,False,
-s14_060319m,s02_050921m,log reaction,False,False,False,
-s14_060319m,s02_050921m,90 s average,False,True,False,4
-s22_080513m,s02_050921m,log reaction,False,False,False,
-s22_080513m,s02_050921m,90 s average,False,True,False,2
-s23_060711_1m,s02_050921m,log reaction,False,False,False,
-s23_060711_1m,s02_050921m,90 s average,False,False,False,
-s31_061020m,s02_050921m,log reaction,False,False,False,
-s31_061020m,s02_050921m,90 s average,False,False,False,
-s35_070115m,s02_050921m,log reaction,False,False,False,
-s35_070115m,s02_050921m,90 s average,False,True,False,4
-s40_070124n,s02_050921m,log reaction,False,False,False,
-s40_070124n,s02_050921m,90 s average,False,True,False,4
-s41_061225n,s02_050921m,log reaction,False,False,False,
-s41_061225n,s02_050921m,90 s average,False,False,False,
-s42_061229n,s02_050921m,log reaction,False,False,False,
-s42_061229n,s02_050921m,90 s average,False,False,False,
-s43_070202m,s02_050921m,log reaction,False,False,False,
-s43_070202m,s02_050921m,90 s average,False,True,False,4
-s44_070126m,s02_050921m,log reaction,False,False,False,
-s44_070126m,s02_050921m,90 s average,False,True,False,2
-s45_070307n,s02_050921m,log reaction,False,False,False,
-s45_070307n,s02_050921m,90 s average,False,True,False,1
-s48_080501n,s02_050921m,log reaction,False,False,False,
-s48_080501n,s02_050921m,90 s average,False,True,False,3
-s49_080522n,s02_050921m,log reaction,False,False,False,
-s49_080522n,s02_050921m,90 s average,False,True,False,4
-s50_080725n,s02_050921m,log reaction,False,False,False,
-s50_080725n,s02_050921m,90 s average,False,True,False,2
-s52_081017n,s02_050921m,log reaction,False,False,False,
-s52_081017n,s02_050921m,90 s average,False,True,False,1
-s53_081018n,s02_050921m,log reaction,False,False,False,
-s53_081018n,s02_050921m,90 s average,False,True,False,0
-s54_081226m,s02_050921m,log reaction,False,False,False,
-s54_081226m,s02_050921m,90 s average,False,False,False,
-s55_090930n,s02_050921m,log reaction,False,False,True,
-s55_090930n,s02_050921m,90 s average,False,False,False,
-s01_051017m,s04_051130m,log reaction,False,False,False,
-s01_051017m,s04_051130m,90 s average,False,True,False,5
-s02_050921m,s04_051130m,log reaction,False,False,False,
-s02_050921m,s04_051130m,90 s average,False,True,False,5
-s04_051130m,s04_051130m,log reaction,True,False,False,
-s04_051130m,s04_051130m,90 s average,True,True,False,3
-s05_051120m,s04_051130m,log reaction,False,False,False,
-s05_051120m,s04_051130m,90 s average,False,True,False,2
-s06_051119m,s04_051130m,log reaction,False,False,False,
-s06_051119m,s04_051130m,90 s average,False,True,False,3
-s09_060313n,s04_051130m,log reaction,False,False,False,
-s09_060313n,s04_051130m,90 s average,False,True,False,5
-s11_060920_1n,s04_051130m,log reaction,False,False,False,
-s11_060920_1n,s04_051130m,90 s average,False,True,False,3
-s12_060710_1m,s04_051130m,log reaction,False,False,False,
-s12_060710_1m,s04_051130m,90 s average,False,True,False,5
-s13_060213m,s04_051130m,log reaction,False,False,False,
-s13_060213m,s04_051130m,90 s average,False,True,False,4
-s14_060319m,s04_051130m,log reaction,False,False,True,
-s14_060319m,s04_051130m,90 s average,False,True,False,5
-s22_080513m,s04_051130m,log reaction,False,False,False,
-s22_080513m,s04_051130m,90 s average,False,True,False,5
-s23_060711_1m,s04_051130m,log reaction,False,False,False,
-s23_060711_1m,s04_051130m,90 s average,False,True,False,3
-s31_061020m,s04_051130m,log reaction,False,False,False,
-s31_061020m,s04_051130m,90 s average,False,True,False,1
-s35_070115m,s04_051130m,log reaction,False,False,False,
-s35_070115m,s04_051130m,90 s average,False,True,False,5
-s40_070124n,s04_051130m,log reaction,False,False,False,
-s40_070124n,s04_051130m,90 s average,False,True,False,4
-s41_061225n,s04_051130m,log reaction,False,False,False,
-s41_061225n,s04_051130m,90 s average,False,True,False,5
-s42_061229n,s04_051130m,log reaction,False,False,False,
-s42_061229n,s04_051130m,90 s average,False,True,False,4
-s43_070202m,s04_051130m,log reaction,False,False,False,
-s43_070202m,s04_051130m,90 s average,False,True,False,4
-s44_070126m,s04_051130m,log reaction,False,False,False,
-s44_070126m,s04_051130m,90 s average,False,True,False,5
-s45_070307n,s04_051130m,log reaction,False,False,False,
-s45_070307n,s04_051130m,90 s average,False,True,False,4
-s48_080501n,s04_051130m,log reaction,False,False,False,
-s48_080501n,s04_051130m,90 s average,False,True,False,4
-s49_080522n,s04_051130m,log reaction,False,False,False,
-s49_080522n,s04_051130m,90 s average,False,True,False,4
-s50_080725n,s04_051130m,log reaction,False,True,False,1
-s50_080725n,s04_051130m,90 s average,False,True,False,4
-s52_081017n,s04_051130m,log reaction,False,False,False,
-s52_081017n,s04_051130m,90 s average,False,True,False,4
-s53_081018n,s04_051130m,log reaction,False,False,False,
-s53_081018n,s04_051130m,90 s average,False,True,False,3
-s54_081226m,s04_051130m,log reaction,False,False,False,
-s54_081226m,s04_051130m,90 s average,False,True,False,3
-s55_090930n,s04_051130m,log reaction,False,False,False,
-s55_090930n,s04_051130m,90 s average,False,True,False,5
-s01_051017m,s05_051120m,log reaction,False,False,False,
-s01_051017m,s05_051120m,90 s average,False,True,False,4
-s02_050921m,s05_051120m,log reaction,False,False,False,
-s02_050921m,s05_051120m,90 s average,False,True,False,5
-s04_051130m,s05_051120m,log reaction,False,False,False,
-s04_051130m,s05_051120m,90 s average,False,True,False,3
-s05_051120m,s05_051120m,log reaction,True,False,False,
-s05_051120m,s05_051120m,90 s average,True,True,False,4
-s06_051119m,s05_051120m,log reaction,False,False,False,
-s06_051119m,s05_051120m,90 s average,False,True,False,4
-s09_060313n,s05_051120m,log reaction,False,False,False,
-s09_060313n,s05_051120m,90 s average,False,True,False,5
-s11_060920_1n,s05_051120m,log reaction,False,False,False,
-s11_060920_1n,s05_051120m,90 s average,False,True,False,4
-s12_060710_1m,s05_051120m,log reaction,False,False,False,
-s12_060710_1m,s05_051120m,90 s average,False,True,False,4
-s13_060213m,s05_051120m,log reaction,False,False,False,
-s13_060213m,s05_051120m,90 s average,False,True,False,5
-s14_060319m,s05_051120m,log reaction,False,False,True,
-s14_060319m,s05_051120m,90 s average,False,True,False,4
-s22_080513m,s05_051120m,log reaction,False,False,False,
-s22_080513m,s05_051120m,90 s average,False,True,False,4
-s23_060711_1m,s05_051120m,log reaction,False,True,False,0
-s23_060711_1m,s05_051120m,90 s average,False,True,False,3
-s31_061020m,s05_051120m,log reaction,False,False,False,
-s31_061020m,s05_051120m,90 s average,False,True,False,3
-s35_070115m,s05_051120m,log reaction,False,False,True,
-s35_070115m,s05_051120m,90 s average,False,True,False,5
-s40_070124n,s05_051120m,log reaction,False,False,False,
-s40_070124n,s05_051120m,90 s average,False,True,False,5
-s41_061225n,s05_051120m,log reaction,False,False,False,
-s41_061225n,s05_051120m,90 s average,False,True,False,3
-s42_061229n,s05_051120m,log reaction,False,False,False,
-s42_061229n,s05_051120m,90 s average,False,True,False,4
-s43_070202m,s05_051120m,log reaction,False,False,False,
-s43_070202m,s05_051120m,90 s average,False,True,False,5
-s44_070126m,s05_051120m,log reaction,False,False,False,
-s44_070126m,s05_051120m,90 s average,False,True,False,5
-s45_070307n,s05_051120m,log reaction,False,False,False,
-s45_070307n,s05_051120m,90 s average,False,True,False,3
-s48_080501n,s05_051120m,log reaction,False,False,False,
-s48_080501n,s05_051120m,90 s average,False,True,False,4
-s49_080522n,s05_051120m,log reaction,False,False,False,
-s49_080522n,s05_051120m,90 s average,False,True,False,4
-s50_080725n,s05_051120m,log reaction,False,False,False,
-s50_080725n,s05_051120m,90 s average,False,True,False,5
-s52_081017n,s05_051120m,log reaction,False,False,False,
-s52_081017n,s05_051120m,90 s average,False,True,False,5
-s53_081018n,s05_051120m,log reaction,False,False,False,
-s53_081018n,s05_051120m,90 s average,False,True,False,3
-s54_081226m,s05_051120m,log reaction,False,False,False,
-s54_081226m,s05_051120m,90 s average,False,True,False,4
-s55_090930n,s05_051120m,log reaction,False,True,False,0
-s55_090930n,s05_051120m,90 s average,False,True,False,5
-s01_051017m,s06_051119m,log reaction,False,False,False,
-s01_051017m,s06_051119m,90 s average,False,True,False,2
-s02_050921m,s06_051119m,log reaction,False,False,False,
-s02_050921m,s06_051119m,90 s average,False,True,False,5
-s04_051130m,s06_051119m,log reaction,False,False,False,
-s04_051130m,s06_051119m,90 s average,False,True,True,2
-s05_051120m,s06_051119m,log reaction,False,False,False,
-s05_051120m,s06_051119m,90 s average,False,True,False,3
-s06_051119m,s06_051119m,log reaction,True,True,False,0
-s06_051119m,s06_051119m,90 s average,True,True,False,1
-s09_060313n,s06_051119m,log reaction,False,False,False,
-s09_060313n,s06_051119m,90 s average,False,True,False,2
-s11_060920_1n,s06_051119m,log reaction,False,False,False,
-s11_060920_1n,s06_051119m,90 s average,False,False,False,
-s12_060710_1m,s06_051119m,log reaction,False,False,False,
-s12_060710_1m,s06_051119m,90 s average,False,True,False,4
-s13_060213m,s06_051119m,log reaction,False,True,False,1
-s13_060213m,s06_051119m,90 s average,False,True,False,4
-s14_060319m,s06_051119m,log reaction,False,False,False,
-s14_060319m,s06_051119m,90 s average,False,True,False,2
-s22_080513m,s06_051119m,log reaction,False,False,False,
-s22_080513m,s06_051119m,90 s average,False,True,False,2
-s23_060711_1m,s06_051119m,log reaction,False,True,False,1
-s23_060711_1m,s06_051119m,90 s average,False,False,False,
-s31_061020m,s06_051119m,log reaction,False,False,False,
-s31_061020m,s06_051119m,90 s average,False,False,False,
-s35_070115m,s06_051119m,log reaction,False,False,False,
-s35_070115m,s06_051119m,90 s average,False,True,False,3
-s40_070124n,s06_051119m,log reaction,False,False,False,
-s40_070124n,s06_051119m,90 s average,False,False,False,
-s41_061225n,s06_051119m,log reaction,False,False,False,
-s41_061225n,s06_051119m,90 s average,False,False,False,
-s42_061229n,s06_051119m,log reaction,False,False,False,
-s42_061229n,s06_051119m,90 s average,False,True,False,4
-s43_070202m,s06_051119m,log reaction,False,False,False,
-s43_070202m,s06_051119m,90 s average,False,True,False,1
-s44_070126m,s06_051119m,log reaction,False,False,False,
-s44_070126m,s06_051119m,90 s average,False,True,True,2
-s45_070307n,s06_051119m,log reaction,False,False,False,
-s45_070307n,s06_051119m,90 s average,False,False,False,
-s48_080501n,s06_051119m,log reaction,False,False,False,
-s48_080501n,s06_051119m,90 s average,False,True,False,5
-s49_080522n,s06_051119m,log reaction,False,False,False,
-s49_080522n,s06_051119m,90 s average,False,True,False,2
-s50_080725n,s06_051119m,log reaction,False,False,False,
-s50_080725n,s06_051119m,90 s average,False,False,False,
-s52_081017n,s06_051119m,log reaction,False,False,False,
-s52_081017n,s06_051119m,90 s average,False,True,False,3
-s53_081018n,s06_051119m,log reaction,False,False,False,
-s53_081018n,s06_051119m,90 s average,False,True,False,3
-s54_081226m,s06_051119m,log reaction,False,False,False,
-s54_081226m,s06_051119m,90 s average,False,True,False,3
-s55_090930n,s06_051119m,log reaction,False,False,False,
-s55_090930n,s06_051119m,90 s average,False,False,False,
-s01_051017m,s09_060313n,log reaction,False,False,False,
-s01_051017m,s09_060313n,90 s average,False,False,False,
-s02_050921m,s09_060313n,log reaction,False,False,False,
-s02_050921m,s09_060313n,90 s average,False,False,False,
-s04_051130m,s09_060313n,log reaction,False,False,False,
-s04_051130m,s09_060313n,90 s average,False,False,False,
-s05_051120m,s09_060313n,log reaction,False,False,False,
-s05_051120m,s09_060313n,90 s average,False,False,False,
-s06_051119m,s09_060313n,log reaction,False,False,False,
-s06_051119m,s09_060313n,90 s average,False,False,False,
-s09_060313n,s09_060313n,log reaction,True,True,False,1
-s09_060313n,s09_060313n,90 s average,True,True,False,3
-s11_060920_1n,s09_060313n,log reaction,False,True,False,1
-s11_060920_1n,s09_060313n,90 s average,False,False,False,
-s12_060710_1m,s09_060313n,log reaction,False,False,False,
-s12_060710_1m,s09_060313n,90 s average,False,True,False,1
-s13_060213m,s09_060313n,log reaction,False,True,False,1
-s13_060213m,s09_060313n,90 s average,False,True,False,3
-s14_060319m,s09_060313n,log reaction,False,False,False,
-s14_060319m,s09_060313n,90 s average,False,True,False,3
-s22_080513m,s09_060313n,log reaction,False,False,False,
-s22_080513m,s09_060313n,90 s average,False,False,False,
-s23_060711_1m,s09_060313n,log reaction,False,False,False,
-s23_060711_1m,s09_060313n,90 s average,False,False,False,
-s31_061020m,s09_060313n,log reaction,False,False,False,
-s31_061020m,s09_060313n,90 s average,False,False,True,
-s35_070115m,s09_060313n,log reaction,False,False,False,
-s35_070115m,s09_060313n,90 s average,False,False,False,
-s40_070124n,s09_060313n,log reaction,False,False,False,
-s40_070124n,s09_060313n,90 s average,False,True,False,3
-s41_061225n,s09_060313n,log reaction,False,False,False,
-s41_061225n,s09_060313n,90 s average,False,False,False,
-s42_061229n,s09_060313n,log reaction,False,True,False,1
-s42_061229n,s09_060313n,90 s average,False,False,False,
-s43_070202m,s09_060313n,log reaction,False,False,False,
-s43_070202m,s09_060313n,90 s average,False,False,False,
-s44_070126m,s09_060313n,log reaction,False,False,False,
-s44_070126m,s09_060313n,90 s average,False,False,False,
-s45_070307n,s09_060313n,log reaction,False,True,False,0
-s45_070307n,s09_060313n,90 s average,False,True,False,1
-s48_080501n,s09_060313n,log reaction,False,False,False,
-s48_080501n,s09_060313n,90 s average,False,False,False,
-s49_080522n,s09_060313n,log reaction,False,False,False,
-s49_080522n,s09_060313n,90 s average,False,False,False,
-s50_080725n,s09_060313n,log reaction,False,True,False,1
-s50_080725n,s09_060313n,90 s average,False,True,False,5
-s52_081017n,s09_060313n,log reaction,False,False,True,
-s52_081017n,s09_060313n,90 s average,False,True,False,2
-s53_081018n,s09_060313n,log reaction,False,False,False,
-s53_081018n,s09_060313n,90 s average,False,True,False,2
-s54_081226m,s09_060313n,log reaction,False,False,False,
-s54_081226m,s09_060313n,90 s average,False,False,False,
-s55_090930n,s09_060313n,log reaction,False,False,False,
-s55_090930n,s09_060313n,90 s average,False,False,False,
-s01_051017m,s11_060920_1n,log reaction,False,False,False,
-s01_051017m,s11_060920_1n,90 s average,False,True,False,5
-s02_050921m,s11_060920_1n,log reaction,False,True,False,1
-s02_050921m,s11_060920_1n,90 s average,False,True,False,5
-s04_051130m,s11_060920_1n,log reaction,False,False,False,
-s04_051130m,s11_060920_1n,90 s average,False,True,False,2
-s05_051120m,s11_060920_1n,log reaction,False,False,False,
-s05_051120m,s11_060920_1n,90 s average,False,True,False,2
-s06_051119m,s11_060920_1n,log reaction,False,False,False,
-s06_051119m,s11_060920_1n,90 s average,False,False,False,
-s09_060313n,s11_060920_1n,log reaction,False,True,True,0
-s09_060313n,s11_060920_1n,90 s average,False,True,False,1
-s11_060920_1n,s11_060920_1n,log reaction,True,True,False,0
-s11_060920_1n,s11_060920_1n,90 s average,True,True,False,3
-s12_060710_1m,s11_060920_1n,log reaction,False,False,False,
-s12_060710_1m,s11_060920_1n,90 s average,False,True,False,3
-s13_060213m,s11_060920_1n,log reaction,False,True,False,1
-s13_060213m,s11_060920_1n,90 s average,False,True,False,5
-s14_060319m,s11_060920_1n,log reaction,False,False,False,
-s14_060319m,s11_060920_1n,90 s average,False,True,False,4
-s22_080513m,s11_060920_1n,log reaction,False,False,False,
-s22_080513m,s11_060920_1n,90 s average,False,True,False,2
-s23_060711_1m,s11_060920_1n,log reaction,False,False,False,
-s23_060711_1m,s11_060920_1n,90 s average,False,False,False,
-s31_061020m,s11_060920_1n,log reaction,False,False,False,
-s31_061020m,s11_060920_1n,90 s average,False,False,True,
-s35_070115m,s11_060920_1n,log reaction,False,False,False,
-s35_070115m,s11_060920_1n,90 s average,False,False,False,
-s40_070124n,s11_060920_1n,log reaction,False,True,False,0
-s40_070124n,s11_060920_1n,90 s average,False,True,False,3
-s41_061225n,s11_060920_1n,log reaction,False,False,False,
-s41_061225n,s11_060920_1n,90 s average,False,True,False,2
-s42_061229n,s11_060920_1n,log reaction,False,False,False,
-s42_061229n,s11_060920_1n,90 s average,False,True,False,5
-s43_070202m,s11_060920_1n,log reaction,False,False,False,
-s43_070202m,s11_060920_1n,90 s average,False,False,False,
-s44_070126m,s11_060920_1n,log reaction,False,False,False,
-s44_070126m,s11_060920_1n,90 s average,False,True,False,2
-s45_070307n,s11_060920_1n,log reaction,False,False,False,
-s45_070307n,s11_060920_1n,90 s average,False,True,False,4
-s48_080501n,s11_060920_1n,log reaction,False,False,False,
-s48_080501n,s11_060920_1n,90 s average,False,True,False,5
-s49_080522n,s11_060920_1n,log reaction,False,False,False,
-s49_080522n,s11_060920_1n,90 s average,False,True,True,3
-s50_080725n,s11_060920_1n,log reaction,False,False,False,
-s50_080725n,s11_060920_1n,90 s average,False,False,False,
-s52_081017n,s11_060920_1n,log reaction,False,False,False,
-s52_081017n,s11_060920_1n,90 s average,False,True,False,5
-s53_081018n,s11_060920_1n,log reaction,False,False,False,
-s53_081018n,s11_060920_1n,90 s average,False,True,False,4
-s54_081226m,s11_060920_1n,log reaction,False,False,False,
-s54_081226m,s11_060920_1n,90 s average,False,True,False,4
-s55_090930n,s11_060920_1n,log reaction,False,False,False,
-s55_090930n,s11_060920_1n,90 s average,False,True,False,4
-s01_051017m,s12_060710_1m,log reaction,False,False,False,
-s01_051017m,s12_060710_1m,90 s average,False,True,False,5
-s02_050921m,s12_060710_1m,log reaction,False,False,False,
-s02_050921m,s12_060710_1m,90 s average,False,True,False,5
-s04_051130m,s12_060710_1m,log reaction,False,False,False,
-s04_051130m,s12_060710_1m,90 s average,False,True,False,4
-s05_051120m,s12_060710_1m,log reaction,False,False,False,
-s05_051120m,s12_060710_1m,90 s average,False,True,False,2
-s06_051119m,s12_060710_1m,log reaction,False,False,False,
-s06_051119m,s12_060710_1m,90 s average,False,True,False,3
-s09_060313n,s12_060710_1m,log reaction,False,False,False,
-s09_060313n,s12_060710_1m,90 s average,False,True,False,5
-s11_060920_1n,s12_060710_1m,log reaction,False,False,False,
-s11_060920_1n,s12_060710_1m,90 s average,False,True,False,4
-s12_060710_1m,s12_060710_1m,log reaction,True,True,False,0
-s12_060710_1m,s12_060710_1m,90 s average,True,True,False,5
-s13_060213m,s12_060710_1m,log reaction,False,False,False,
-s13_060213m,s12_060710_1m,90 s average,False,True,False,4
-s14_060319m,s12_060710_1m,log reaction,False,False,False,
-s14_060319m,s12_060710_1m,90 s average,False,True,False,2
-s22_080513m,s12_060710_1m,log reaction,False,False,False,
-s22_080513m,s12_060710_1m,90 s average,False,True,False,5
-s23_060711_1m,s12_060710_1m,log reaction,False,False,True,
-s23_060711_1m,s12_060710_1m,90 s average,False,True,True,3
-s31_061020m,s12_060710_1m,log reaction,False,False,False,
-s31_061020m,s12_060710_1m,90 s average,False,True,False,4
-s35_070115m,s12_060710_1m,log reaction,False,False,False,
-s35_070115m,s12_060710_1m,90 s average,False,True,False,5
-s40_070124n,s12_060710_1m,log reaction,False,False,False,
-s40_070124n,s12_060710_1m,90 s average,False,True,False,5
-s41_061225n,s12_060710_1m,log reaction,False,False,False,
-s41_061225n,s12_060710_1m,90 s average,False,True,False,5
-s42_061229n,s12_060710_1m,log reaction,False,False,False,
-s42_061229n,s12_060710_1m,90 s average,False,True,False,3
-s43_070202m,s12_060710_1m,log reaction,False,False,False,
-s43_070202m,s12_060710_1m,90 s average,False,True,False,5
-s44_070126m,s12_060710_1m,log reaction,False,True,False,1
-s44_070126m,s12_060710_1m,90 s average,False,True,False,5
-s45_070307n,s12_060710_1m,log reaction,False,False,False,
-s45_070307n,s12_060710_1m,90 s average,False,True,False,3
-s48_080501n,s12_060710_1m,log reaction,False,False,False,
-s48_080501n,s12_060710_1m,90 s average,False,True,False,4
-s49_080522n,s12_060710_1m,log reaction,False,False,False,
-s49_080522n,s12_060710_1m,90 s average,False,True,False,4
-s50_080725n,s12_060710_1m,log reaction,False,False,False,
-s50_080725n,s12_060710_1m,90 s average,False,True,False,5
-s52_081017n,s12_060710_1m,log reaction,False,False,False,
-s52_081017n,s12_060710_1m,90 s average,False,True,False,5
-s53_081018n,s12_060710_1m,log reaction,False,True,False,0
-s53_081018n,s12_060710_1m,90 s average,False,False,False,
-s54_081226m,s12_060710_1m,log reaction,False,False,False,
-s54_081226m,s12_060710_1m,90 s average,False,True,False,1
-s55_090930n,s12_060710_1m,log reaction,False,False,False,
-s55_090930n,s12_060710_1m,90 s average,False,True,False,5
-s01_051017m,s13_060213m,log reaction,False,False,False,
-s01_051017m,s13_060213m,90 s average,False,True,False,0
-s02_050921m,s13_060213m,log reaction,False,False,False,
-s02_050921m,s13_060213m,90 s average,False,False,False,
-s04_051130m,s13_060213m,log reaction,False,False,False,
-s04_051130m,s13_060213m,90 s average,False,False,False,
-s05_051120m,s13_060213m,log reaction,False,False,False,
-s05_051120m,s13_060213m,90 s average,False,False,False,
-s06_051119m,s13_060213m,log reaction,False,False,False,
-s06_051119m,s13_060213m,90 s average,False,False,False,
-s09_060313n,s13_060213m,log reaction,False,False,True,
-s09_060313n,s13_060213m,90 s average,False,True,True,3
-s11_060920_1n,s13_060213m,log reaction,False,False,False,
-s11_060920_1n,s13_060213m,90 s average,False,True,False,3
-s12_060710_1m,s13_060213m,log reaction,False,False,False,
-s12_060710_1m,s13_060213m,90 s average,False,False,False,
-s13_060213m,s13_060213m,log reaction,True,False,False,
-s13_060213m,s13_060213m,90 s average,True,True,False,4
-s14_060319m,s13_060213m,log reaction,False,False,False,
-s14_060319m,s13_060213m,90 s average,False,True,False,2
-s22_080513m,s13_060213m,log reaction,False,True,False,0
-s22_080513m,s13_060213m,90 s average,False,False,False,
-s23_060711_1m,s13_060213m,log reaction,False,False,False,
-s23_060711_1m,s13_060213m,90 s average,False,False,False,
-s31_061020m,s13_060213m,log reaction,False,False,False,
-s31_061020m,s13_060213m,90 s average,False,False,False,
-s35_070115m,s13_060213m,log reaction,False,False,False,
-s35_070115m,s13_060213m,90 s average,False,False,False,
-s40_070124n,s13_060213m,log reaction,False,False,False,
-s40_070124n,s13_060213m,90 s average,False,False,False,
-s41_061225n,s13_060213m,log reaction,False,False,False,
-s41_061225n,s13_060213m,90 s average,False,False,False,
-s42_061229n,s13_060213m,log reaction,False,False,False,
-s42_061229n,s13_060213m,90 s average,False,False,False,
-s43_070202m,s13_060213m,log reaction,False,False,True,
-s43_070202m,s13_060213m,90 s average,False,False,True,
-s44_070126m,s13_060213m,log reaction,False,False,False,
-s44_070126m,s13_060213m,90 s average,False,True,False,4
-s45_070307n,s13_060213m,log reaction,False,False,False,
-s45_070307n,s13_060213m,90 s average,False,True,False,4
-s48_080501n,s13_060213m,log reaction,False,False,False,
-s48_080501n,s13_060213m,90 s average,False,True,False,4
-s49_080522n,s13_060213m,log reaction,False,False,False,
-s49_080522n,s13_060213m,90 s average,False,False,False,
-s50_080725n,s13_060213m,log reaction,False,False,False,
-s50_080725n,s13_060213m,90 s average,False,True,False,4
-s52_081017n,s13_060213m,log reaction,False,False,False,
-s52_081017n,s13_060213m,90 s average,False,True,False,2
-s53_081018n,s13_060213m,log reaction,False,False,False,
-s53_081018n,s13_060213m,90 s average,False,False,False,
-s54_081226m,s13_060213m,log reaction,False,False,False,
-s54_081226m,s13_060213m,90 s average,False,False,True,
-s55_090930n,s13_060213m,log reaction,False,True,False,1
-s55_090930n,s13_060213m,90 s average,False,False,False,
-s01_051017m,s14_060319m,log reaction,False,False,False,
-s01_051017m,s14_060319m,90 s average,False,True,False,2
-s02_050921m,s14_060319m,log reaction,False,False,False,
-s02_050921m,s14_060319m,90 s average,False,False,False,
-s04_051130m,s14_060319m,log reaction,False,False,False,
-s04_051130m,s14_060319m,90 s average,False,True,False,2
-s05_051120m,s14_060319m,log reaction,False,False,False,
-s05_051120m,s14_060319m,90 s average,False,False,False,
-s06_051119m,s14_060319m,log reaction,False,False,False,
-s06_051119m,s14_060319m,90 s average,False,True,False,4
-s09_060313n,s14_060319m,log reaction,False,False,False,
-s09_060313n,s14_060319m,90 s average,False,True,False,4
-s11_060920_1n,s14_060319m,log reaction,False,False,False,
-s11_060920_1n,s14_060319m,90 s average,False,False,False,
-s12_060710_1m,s14_060319m,log reaction,False,False,False,
-s12_060710_1m,s14_060319m,90 s average,False,False,False,
-s13_060213m,s14_060319m,log reaction,False,False,False,
-s13_060213m,s14_060319m,90 s average,False,True,False,2
-s14_060319m,s14_060319m,log reaction,True,False,False,
-s14_060319m,s14_060319m,90 s average,True,True,False,3
-s22_080513m,s14_060319m,log reaction,False,False,False,
-s22_080513m,s14_060319m,90 s average,False,True,False,2
-s23_060711_1m,s14_060319m,log reaction,False,False,False,
-s23_060711_1m,s14_060319m,90 s average,False,False,False,
-s31_061020m,s14_060319m,log reaction,False,False,False,
-s31_061020m,s14_060319m,90 s average,False,False,False,
-s35_070115m,s14_060319m,log reaction,False,False,False,
-s35_070115m,s14_060319m,90 s average,False,True,False,2
-s40_070124n,s14_060319m,log reaction,False,False,False,
-s40_070124n,s14_060319m,90 s average,False,False,False,
-s41_061225n,s14_060319m,log reaction,False,False,False,
-s41_061225n,s14_060319m,90 s average,False,True,False,1
-s42_061229n,s14_060319m,log reaction,False,False,False,
-s42_061229n,s14_060319m,90 s average,False,False,False,
-s43_070202m,s14_060319m,log reaction,False,False,False,
-s43_070202m,s14_060319m,90 s average,False,False,True,
-s44_070126m,s14_060319m,log reaction,False,False,False,
-s44_070126m,s14_060319m,90 s average,False,True,False,4
-s45_070307n,s14_060319m,log reaction,False,False,False,
-s45_070307n,s14_060319m,90 s average,False,False,True,
-s48_080501n,s14_060319m,log reaction,False,False,False,
-s48_080501n,s14_060319m,90 s average,False,True,False,4
-s49_080522n,s14_060319m,log reaction,False,False,False,
-s49_080522n,s14_060319m,90 s average,False,True,False,1
-s50_080725n,s14_060319m,log reaction,False,False,False,
-s50_080725n,s14_060319m,90 s average,False,True,False,2
-s52_081017n,s14_060319m,log reaction,False,False,False,
-s52_081017n,s14_060319m,90 s average,False,True,False,2
-s53_081018n,s14_060319m,log reaction,False,False,False,
-s53_081018n,s14_060319m,90 s average,False,False,False,
-s54_081226m,s14_060319m,log reaction,False,False,False,
-s54_081226m,s14_060319m,90 s average,False,False,False,
-s55_090930n,s14_060319m,log reaction,False,False,False,
-s55_090930n,s14_060319m,90 s average,False,True,False,0
-s01_051017m,s22_080513m,log reaction,False,False,False,
-s01_051017m,s22_080513m,90 s average,False,True,False,5
-s02_050921m,s22_080513m,log reaction,False,True,False,1
-s02_050921m,s22_080513m,90 s average,False,True,False,3
-s04_051130m,s22_080513m,log reaction,False,False,False,
-s04_051130m,s22_080513m,90 s average,False,True,False,1
-s05_051120m,s22_080513m,log reaction,False,False,False,
-s05_051120m,s22_080513m,90 s average,False,True,False,4
-s06_051119m,s22_080513m,log reaction,False,True,False,1
-s06_051119m,s22_080513m,90 s average,False,False,False,
-s09_060313n,s22_080513m,log reaction,False,True,False,1
-s09_060313n,s22_080513m,90 s average,False,True,False,4
-s11_060920_1n,s22_080513m,log reaction,False,False,False,
-s11_060920_1n,s22_080513m,90 s average,False,True,False,3
-s12_060710_1m,s22_080513m,log reaction,False,False,True,
-s12_060710_1m,s22_080513m,90 s average,False,True,False,3
-s13_060213m,s22_080513m,log reaction,False,False,False,
-s13_060213m,s22_080513m,90 s average,False,True,True,4
-s14_060319m,s22_080513m,log reaction,False,False,False,
-s14_060319m,s22_080513m,90 s average,False,True,False,2
-s22_080513m,s22_080513m,log reaction,True,True,False,0
-s22_080513m,s22_080513m,90 s average,True,True,False,1
-s23_060711_1m,s22_080513m,log reaction,False,False,False,
-s23_060711_1m,s22_080513m,90 s average,False,False,False,
-s31_061020m,s22_080513m,log reaction,False,False,False,
-s31_061020m,s22_080513m,90 s average,False,True,False,1
-s35_070115m,s22_080513m,log reaction,False,True,False,0
-s35_070115m,s22_080513m,90 s average,False,False,False,
-s40_070124n,s22_080513m,log reaction,False,False,False,
-s40_070124n,s22_080513m,90 s average,False,True,False,3
-s41_061225n,s22_080513m,log reaction,False,True,False,0
-s41_061225n,s22_080513m,90 s average,False,True,False,4
-s42_061229n,s22_080513m,log reaction,False,False,False,
-s42_061229n,s22_080513m,90 s average,False,True,False,5
-s43_070202m,s22_080513m,log reaction,False,True,False,1
-s43_070202m,s22_080513m,90 s average,False,True,False,1
-s44_070126m,s22_080513m,log reaction,False,True,False,2
-s44_070126m,s22_080513m,90 s average,False,True,False,0
-s45_070307n,s22_080513m,log reaction,False,False,False,
-s45_070307n,s22_080513m,90 s average,False,True,False,4
-s48_080501n,s22_080513m,log reaction,False,False,False,
-s48_080501n,s22_080513m,90 s average,False,True,False,4
-s49_080522n,s22_080513m,log reaction,False,False,False,
-s49_080522n,s22_080513m,90 s average,False,True,False,3
-s50_080725n,s22_080513m,log reaction,False,True,False,0
-s50_080725n,s22_080513m,90 s average,False,True,False,5
-s52_081017n,s22_080513m,log reaction,False,False,False,
-s52_081017n,s22_080513m,90 s average,False,True,False,2
-s53_081018n,s22_080513m,log reaction,False,True,False,0
-s53_081018n,s22_080513m,90 s average,False,True,False,3
-s54_081226m,s22_080513m,log reaction,False,False,False,
-s54_081226m,s22_080513m,90 s average,False,True,False,2
-s55_090930n,s22_080513m,log reaction,False,False,False,
-s55_090930n,s22_080513m,90 s average,False,True,False,5
-s01_051017m,s23_060711_1m,log reaction,False,False,False,
-s01_051017m,s23_060711_1m,90 s average,False,True,False,5
-s02_050921m,s23_060711_1m,log reaction,False,True,True,0
-s02_050921m,s23_060711_1m,90 s average,False,True,False,3
-s04_051130m,s23_060711_1m,log reaction,False,False,False,
-s04_051130m,s23_060711_1m,90 s average,False,True,False,2
-s05_051120m,s23_060711_1m,log reaction,False,False,False,
-s05_051120m,s23_060711_1m,90 s average,False,True,False,4
-s06_051119m,s23_060711_1m,log reaction,False,False,False,
-s06_051119m,s23_060711_1m,90 s average,False,True,False,3
-s09_060313n,s23_060711_1m,log reaction,False,False,False,
-s09_060313n,s23_060711_1m,90 s average,False,True,False,5
-s11_060920_1n,s23_060711_1m,log reaction,False,True,False,0
-s11_060920_1n,s23_060711_1m,90 s average,False,True,False,2
-s12_060710_1m,s23_060711_1m,log reaction,False,False,False,
-s12_060710_1m,s23_060711_1m,90 s average,False,True,False,4
-s13_060213m,s23_060711_1m,log reaction,False,False,False,
-s13_060213m,s23_060711_1m,90 s average,False,True,False,5
-s14_060319m,s23_060711_1m,log reaction,False,False,False,
-s14_060319m,s23_060711_1m,90 s average,False,True,False,4
-s22_080513m,s23_060711_1m,log reaction,False,True,True,1
-s22_080513m,s23_060711_1m,90 s average,False,True,False,2
-s23_060711_1m,s23_060711_1m,log reaction,True,True,True,0
-s23_060711_1m,s23_060711_1m,90 s average,True,True,False,0
-s31_061020m,s23_060711_1m,log reaction,False,False,False,
-s31_061020m,s23_060711_1m,90 s average,False,False,False,
-s35_070115m,s23_060711_1m,log reaction,False,True,False,0
-s35_070115m,s23_060711_1m,90 s average,False,True,False,4
-s40_070124n,s23_060711_1m,log reaction,False,False,False,
-s40_070124n,s23_060711_1m,90 s average,False,True,False,3
-s41_061225n,s23_060711_1m,log reaction,False,False,False,
-s41_061225n,s23_060711_1m,90 s average,False,False,False,
-s42_061229n,s23_060711_1m,log reaction,False,True,False,1
-s42_061229n,s23_060711_1m,90 s average,False,True,False,2
-s43_070202m,s23_060711_1m,log reaction,False,False,False,
-s43_070202m,s23_060711_1m,90 s average,False,True,False,4
-s44_070126m,s23_060711_1m,log reaction,False,False,False,
-s44_070126m,s23_060711_1m,90 s average,False,False,False,
-s45_070307n,s23_060711_1m,log reaction,False,False,False,
-s45_070307n,s23_060711_1m,90 s average,False,False,False,
-s48_080501n,s23_060711_1m,log reaction,False,False,False,
-s48_080501n,s23_060711_1m,90 s average,False,True,False,5
-s49_080522n,s23_060711_1m,log reaction,False,False,False,
-s49_080522n,s23_060711_1m,90 s average,False,True,False,4
-s50_080725n,s23_060711_1m,log reaction,False,False,False,
-s50_080725n,s23_060711_1m,90 s average,False,True,False,4
-s52_081017n,s23_060711_1m,log reaction,False,False,False,
-s52_081017n,s23_060711_1m,90 s average,False,True,False,2
-s53_081018n,s23_060711_1m,log reaction,False,False,False,
-s53_081018n,s23_060711_1m,90 s average,False,True,False,5
-s54_081226m,s23_060711_1m,log reaction,False,False,False,
-s54_081226m,s23_060711_1m,90 s average,False,True,False,3
-s55_090930n,s23_060711_1m,log reaction,False,False,False,
-s55_090930n,s23_060711_1m,90 s average,False,True,False,2
-s01_051017m,s31_061020m,log reaction,False,False,False,
-s01_051017m,s31_061020m,90 s average,False,True,True,5
-s02_050921m,s31_061020m,log reaction,False,False,False,
-s02_050921m,s31_061020m,90 s average,False,True,True,5
-s04_051130m,s31_061020m,log reaction,False,False,True,
-s04_051130m,s31_061020m,90 s average,False,True,False,4
-s05_051120m,s31_061020m,log reaction,False,False,False,
-s05_051120m,s31_061020m,90 s average,False,True,False,4
-s06_051119m,s31_061020m,log reaction,False,False,False,
-s06_051119m,s31_061020m,90 s average,False,True,False,4
-s09_060313n,s31_061020m,log reaction,False,False,False,
-s09_060313n,s31_061020m,90 s average,False,False,False,
-s11_060920_1n,s31_061020m,log reaction,False,False,False,
-s11_060920_1n,s31_061020m,90 s average,False,True,False,5
-s12_060710_1m,s31_061020m,log reaction,False,False,False,
-s12_060710_1m,s31_061020m,90 s average,False,True,False,5
-s13_060213m,s31_061020m,log reaction,False,True,False,1
-s13_060213m,s31_061020m,90 s average,False,True,False,5
-s14_060319m,s31_061020m,log reaction,False,False,False,
-s14_060319m,s31_061020m,90 s average,False,False,False,
-s22_080513m,s31_061020m,log reaction,False,False,False,
-s22_080513m,s31_061020m,90 s average,False,True,False,5
-s23_060711_1m,s31_061020m,log reaction,False,False,False,
-s23_060711_1m,s31_061020m,90 s average,False,True,False,2
-s31_061020m,s31_061020m,log reaction,True,True,False,0
-s31_061020m,s31_061020m,90 s average,True,True,False,3
-s35_070115m,s31_061020m,log reaction,False,False,False,
-s35_070115m,s31_061020m,90 s average,False,True,False,2
-s40_070124n,s31_061020m,log reaction,False,False,False,
-s40_070124n,s31_061020m,90 s average,False,True,False,1
-s41_061225n,s31_061020m,log reaction,False,False,True,
-s41_061225n,s31_061020m,90 s average,False,True,False,5
-s42_061229n,s31_061020m,log reaction,False,False,False,
-s42_061229n,s31_061020m,90 s average,False,True,False,5
-s43_070202m,s31_061020m,log reaction,False,True,False,0
-s43_070202m,s31_061020m,90 s average,False,True,False,4
-s44_070126m,s31_061020m,log reaction,False,False,False,
-s44_070126m,s31_061020m,90 s average,False,True,False,5
-s45_070307n,s31_061020m,log reaction,False,False,False,
-s45_070307n,s31_061020m,90 s average,False,True,False,2
-s48_080501n,s31_061020m,log reaction,False,False,False,
-s48_080501n,s31_061020m,90 s average,False,True,False,5
-s49_080522n,s31_061020m,log reaction,False,True,False,2
-s49_080522n,s31_061020m,90 s average,False,True,False,5
-s50_080725n,s31_061020m,log reaction,False,True,False,1
-s50_080725n,s31_061020m,90 s average,False,True,False,5
-s52_081017n,s31_061020m,log reaction,False,True,True,1
-s52_081017n,s31_061020m,90 s average,False,True,False,5
-s53_081018n,s31_061020m,log reaction,False,False,False,
-s53_081018n,s31_061020m,90 s average,False,True,False,4
-s54_081226m,s31_061020m,log reaction,False,True,False,1
-s54_081226m,s31_061020m,90 s average,False,True,False,4
-s55_090930n,s31_061020m,log reaction,False,False,False,
-s55_090930n,s31_061020m,90 s average,False,True,False,3
-s01_051017m,s35_070115m,log reaction,False,False,False,
-s01_051017m,s35_070115m,90 s average,False,True,False,4
-s02_050921m,s35_070115m,log reaction,False,False,False,
-s02_050921m,s35_070115m,90 s average,False,True,False,1
-s04_051130m,s35_070115m,log reaction,False,False,False,
-s04_051130m,s35_070115m,90 s average,False,False,False,
-s05_051120m,s35_070115m,log reaction,False,False,False,
-s05_051120m,s35_070115m,90 s average,False,False,False,
-s06_051119m,s35_070115m,log reaction,False,False,False,
-s06_051119m,s35_070115m,90 s average,False,False,False,
-s09_060313n,s35_070115m,log reaction,False,False,False,
-s09_060313n,s35_070115m,90 s average,False,True,False,2
-s11_060920_1n,s35_070115m,log reaction,False,False,False,
-s11_060920_1n,s35_070115m,90 s average,False,True,False,3
-s12_060710_1m,s35_070115m,log reaction,False,False,False,
-s12_060710_1m,s35_070115m,90 s average,False,True,False,3
-s13_060213m,s35_070115m,log reaction,False,False,False,
-s13_060213m,s35_070115m,90 s average,False,True,False,5
-s14_060319m,s35_070115m,log reaction,False,False,False,
-s14_060319m,s35_070115m,90 s average,False,False,False,
-s22_080513m,s35_070115m,log reaction,False,False,False,
-s22_080513m,s35_070115m,90 s average,False,False,False,
-s23_060711_1m,s35_070115m,log reaction,False,False,False,
-s23_060711_1m,s35_070115m,90 s average,False,False,False,
-s31_061020m,s35_070115m,log reaction,False,False,False,
-s31_061020m,s35_070115m,90 s average,False,True,False,3
-s35_070115m,s35_070115m,log reaction,True,True,False,1
-s35_070115m,s35_070115m,90 s average,True,True,False,5
-s40_070124n,s35_070115m,log reaction,False,True,False,1
-s40_070124n,s35_070115m,90 s average,False,True,False,3
-s41_061225n,s35_070115m,log reaction,False,True,False,3
-s41_061225n,s35_070115m,90 s average,False,True,True,5
-s42_061229n,s35_070115m,log reaction,False,False,False,
-s42_061229n,s35_070115m,90 s average,False,False,False,
-s43_070202m,s35_070115m,log reaction,False,False,False,
-s43_070202m,s35_070115m,90 s average,False,True,False,5
-s44_070126m,s35_070115m,log reaction,False,True,False,3
-s44_070126m,s35_070115m,90 s average,False,True,True,5
-s45_070307n,s35_070115m,log reaction,False,False,False,
-s45_070307n,s35_070115m,90 s average,False,True,False,5
-s48_080501n,s35_070115m,log reaction,False,False,False,
-s48_080501n,s35_070115m,90 s average,False,False,False,
-s49_080522n,s35_070115m,log reaction,False,False,True,
-s49_080522n,s35_070115m,90 s average,False,False,False,
-s50_080725n,s35_070115m,log reaction,False,False,True,
-s50_080725n,s35_070115m,90 s average,False,True,False,4
-s52_081017n,s35_070115m,log reaction,False,True,False,0
-s52_081017n,s35_070115m,90 s average,False,False,False,
-s53_081018n,s35_070115m,log reaction,False,False,False,
-s53_081018n,s35_070115m,90 s average,False,True,False,1
-s54_081226m,s35_070115m,log reaction,False,False,False,
-s54_081226m,s35_070115m,90 s average,False,False,False,
-s55_090930n,s35_070115m,log reaction,False,True,False,1
-s55_090930n,s35_070115m,90 s average,False,True,False,3
-s01_051017m,s40_070124n,log reaction,False,False,False,
-s01_051017m,s40_070124n,90 s average,False,True,False,3
-s02_050921m,s40_070124n,log reaction,False,True,False,0
-s02_050921m,s40_070124n,90 s average,False,True,False,5
-s04_051130m,s40_070124n,log reaction,False,False,False,
-s04_051130m,s40_070124n,90 s average,False,True,False,2
-s05_051120m,s40_070124n,log reaction,False,False,False,
-s05_051120m,s40_070124n,90 s average,False,True,False,2
-s06_051119m,s40_070124n,log reaction,False,False,False,
-s06_051119m,s40_070124n,90 s average,False,True,False,2
-s09_060313n,s40_070124n,log reaction,False,False,False,
-s09_060313n,s40_070124n,90 s average,False,True,False,5
-s11_060920_1n,s40_070124n,log reaction,False,False,False,
-s11_060920_1n,s40_070124n,90 s average,False,True,False,3
-s12_060710_1m,s40_070124n,log reaction,False,False,False,
-s12_060710_1m,s40_070124n,90 s average,False,True,False,3
-s13_060213m,s40_070124n,log reaction,False,False,False,
-s13_060213m,s40_070124n,90 s average,False,True,False,4
-s14_060319m,s40_070124n,log reaction,False,True,False,0
-s14_060319m,s40_070124n,90 s average,False,True,False,4
-s22_080513m,s40_070124n,log reaction,False,False,False,
-s22_080513m,s40_070124n,90 s average,False,True,False,4
-s23_060711_1m,s40_070124n,log reaction,False,True,False,0
-s23_060711_1m,s40_070124n,90 s average,False,True,False,0
-s31_061020m,s40_070124n,log reaction,False,False,False,
-s31_061020m,s40_070124n,90 s average,False,False,False,
-s35_070115m,s40_070124n,log reaction,False,True,False,1
-s35_070115m,s40_070124n,90 s average,False,True,False,5
-s40_070124n,s40_070124n,log reaction,True,True,False,0
-s40_070124n,s40_070124n,90 s average,True,True,False,2
-s41_061225n,s40_070124n,log reaction,False,False,False,
-s41_061225n,s40_070124n,90 s average,False,True,False,4
-s42_061229n,s40_070124n,log reaction,False,False,False,
-s42_061229n,s40_070124n,90 s average,False,True,False,2
-s43_070202m,s40_070124n,log reaction,False,False,False,
-s43_070202m,s40_070124n,90 s average,False,True,False,3
-s44_070126m,s40_070124n,log reaction,False,False,False,
-s44_070126m,s40_070124n,90 s average,False,True,True,5
-s45_070307n,s40_070124n,log reaction,False,False,False,
-s45_070307n,s40_070124n,90 s average,False,True,False,4
-s48_080501n,s40_070124n,log reaction,False,False,False,
-s48_080501n,s40_070124n,90 s average,False,True,False,4
-s49_080522n,s40_070124n,log reaction,False,False,False,
-s49_080522n,s40_070124n,90 s average,False,True,False,4
-s50_080725n,s40_070124n,log reaction,False,False,False,
-s50_080725n,s40_070124n,90 s average,False,True,False,5
-s52_081017n,s40_070124n,log reaction,False,False,False,
-s52_081017n,s40_070124n,90 s average,False,False,False,
-s53_081018n,s40_070124n,log reaction,False,True,False,1
-s53_081018n,s40_070124n,90 s average,False,True,False,3
-s54_081226m,s40_070124n,log reaction,False,False,False,
-s54_081226m,s40_070124n,90 s average,False,True,False,3
-s55_090930n,s40_070124n,log reaction,False,True,False,0
-s55_090930n,s40_070124n,90 s average,False,True,False,3
-s01_051017m,s41_061225n,log reaction,False,False,True,
-s01_051017m,s41_061225n,90 s average,False,True,False,5
-s02_050921m,s41_061225n,log reaction,False,True,False,1
-s02_050921m,s41_061225n,90 s average,False,True,False,5
-s04_051130m,s41_061225n,log reaction,False,False,False,
-s04_051130m,s41_061225n,90 s average,False,True,False,4
-s05_051120m,s41_061225n,log reaction,False,False,False,
-s05_051120m,s41_061225n,90 s average,False,False,False,
-s06_051119m,s41_061225n,log reaction,False,True,False,2
-s06_051119m,s41_061225n,90 s average,False,True,False,5
-s09_060313n,s41_061225n,log reaction,False,True,False,0
-s09_060313n,s41_061225n,90 s average,False,True,False,5
-s11_060920_1n,s41_061225n,log reaction,False,False,False,
-s11_060920_1n,s41_061225n,90 s average,False,True,False,4
-s12_060710_1m,s41_061225n,log reaction,False,False,False,
-s12_060710_1m,s41_061225n,90 s average,False,True,False,5
-s13_060213m,s41_061225n,log reaction,False,True,False,3
-s13_060213m,s41_061225n,90 s average,False,True,False,5
-s14_060319m,s41_061225n,log reaction,False,False,False,
-s14_060319m,s41_061225n,90 s average,False,True,False,5
-s22_080513m,s41_061225n,log reaction,False,True,False,0
-s22_080513m,s41_061225n,90 s average,False,True,False,5
-s23_060711_1m,s41_061225n,log reaction,False,False,False,
-s23_060711_1m,s41_061225n,90 s average,False,True,True,4
-s31_061020m,s41_061225n,log reaction,False,False,False,
-s31_061020m,s41_061225n,90 s average,False,False,False,
-s35_070115m,s41_061225n,log reaction,False,False,False,
-s35_070115m,s41_061225n,90 s average,False,True,False,5
-s40_070124n,s41_061225n,log reaction,False,True,False,1
-s40_070124n,s41_061225n,90 s average,False,True,False,4
-s41_061225n,s41_061225n,log reaction,True,True,False,2
-s41_061225n,s41_061225n,90 s average,True,True,False,5
-s42_061229n,s41_061225n,log reaction,False,True,False,1
-s42_061229n,s41_061225n,90 s average,False,True,False,4
-s43_070202m,s41_061225n,log reaction,False,False,False,
-s43_070202m,s41_061225n,90 s average,False,True,False,5
-s44_070126m,s41_061225n,log reaction,False,False,False,
-s44_070126m,s41_061225n,90 s average,False,True,False,5
-s45_070307n,s41_061225n,log reaction,False,True,False,2
-s45_070307n,s41_061225n,90 s average,False,True,True,5
-s48_080501n,s41_061225n,log reaction,False,True,False,2
-s48_080501n,s41_061225n,90 s average,False,True,False,5
-s49_080522n,s41_061225n,log reaction,False,False,False,
-s49_080522n,s41_061225n,90 s average,False,True,False,5
-s50_080725n,s41_061225n,log reaction,False,False,False,
-s50_080725n,s41_061225n,90 s average,False,True,False,5
-s52_081017n,s41_061225n,log reaction,False,False,False,
-s52_081017n,s41_061225n,90 s average,False,True,False,4
-s53_081018n,s41_061225n,log reaction,False,True,False,1
-s53_081018n,s41_061225n,90 s average,False,True,False,5
-s54_081226m,s41_061225n,log reaction,False,False,False,
-s54_081226m,s41_061225n,90 s average,False,False,False,
-s55_090930n,s41_061225n,log reaction,False,False,False,
-s55_090930n,s41_061225n,90 s average,False,True,False,4
-s01_051017m,s42_061229n,log reaction,False,True,False,1
-s01_051017m,s42_061229n,90 s average,False,True,False,4
-s02_050921m,s42_061229n,log reaction,False,False,False,
-s02_050921m,s42_061229n,90 s average,False,True,False,2
-s04_051130m,s42_061229n,log reaction,False,False,False,
-s04_051130m,s42_061229n,90 s average,False,True,False,3
-s05_051120m,s42_061229n,log reaction,False,False,False,
-s05_051120m,s42_061229n,90 s average,False,True,False,2
-s06_051119m,s42_061229n,log reaction,False,False,False,
-s06_051119m,s42_061229n,90 s average,False,True,False,4
-s09_060313n,s42_061229n,log reaction,False,False,False,
-s09_060313n,s42_061229n,90 s average,False,False,False,
-s11_060920_1n,s42_061229n,log reaction,False,False,False,
-s11_060920_1n,s42_061229n,90 s average,False,True,False,3
-s12_060710_1m,s42_061229n,log reaction,False,False,False,
-s12_060710_1m,s42_061229n,90 s average,False,True,False,3
-s13_060213m,s42_061229n,log reaction,False,False,False,
-s13_060213m,s42_061229n,90 s average,False,True,False,5
-s14_060319m,s42_061229n,log reaction,False,False,False,
-s14_060319m,s42_061229n,90 s average,False,True,False,5
-s22_080513m,s42_061229n,log reaction,False,False,False,
-s22_080513m,s42_061229n,90 s average,False,True,False,4
-s23_060711_1m,s42_061229n,log reaction,False,False,False,
-s23_060711_1m,s42_061229n,90 s average,False,False,False,
-s31_061020m,s42_061229n,log reaction,False,False,False,
-s31_061020m,s42_061229n,90 s average,False,False,False,
-s35_070115m,s42_061229n,log reaction,False,False,False,
-s35_070115m,s42_061229n,90 s average,False,False,False,
-s40_070124n,s42_061229n,log reaction,False,False,False,
-s40_070124n,s42_061229n,90 s average,False,True,False,2
-s41_061225n,s42_061229n,log reaction,False,False,False,
-s41_061225n,s42_061229n,90 s average,False,True,False,1
-s42_061229n,s42_061229n,log reaction,True,True,False,0
-s42_061229n,s42_061229n,90 s average,True,True,False,3
-s43_070202m,s42_061229n,log reaction,False,False,False,
-s43_070202m,s42_061229n,90 s average,False,True,True,4
-s44_070126m,s42_061229n,log reaction,False,False,False,
-s44_070126m,s42_061229n,90 s average,False,True,False,3
-s45_070307n,s42_061229n,log reaction,False,False,False,
-s45_070307n,s42_061229n,90 s average,False,False,False,
-s48_080501n,s42_061229n,log reaction,False,False,False,
-s48_080501n,s42_061229n,90 s average,False,True,False,5
-s49_080522n,s42_061229n,log reaction,False,False,False,
-s49_080522n,s42_061229n,90 s average,False,True,False,3
-s50_080725n,s42_061229n,log reaction,False,False,False,
-s50_080725n,s42_061229n,90 s average,False,True,False,3
-s52_081017n,s42_061229n,log reaction,False,False,False,
-s52_081017n,s42_061229n,90 s average,False,True,False,5
-s53_081018n,s42_061229n,log reaction,False,False,False,
-s53_081018n,s42_061229n,90 s average,False,False,True,
-s54_081226m,s42_061229n,log reaction,False,False,False,
-s54_081226m,s42_061229n,90 s average,False,True,False,1
-s55_090930n,s42_061229n,log reaction,False,False,False,
-s55_090930n,s42_061229n,90 s average,False,True,False,3
-s01_051017m,s43_070202m,log reaction,False,False,False,
-s01_051017m,s43_070202m,90 s average,False,False,False,
-s02_050921m,s43_070202m,log reaction,False,False,False,
-s02_050921m,s43_070202m,90 s average,False,True,False,5
-s04_051130m,s43_070202m,log reaction,False,False,False,
-s04_051130m,s43_070202m,90 s average,False,True,False,5
-s05_051120m,s43_070202m,log reaction,False,False,False,
-s05_051120m,s43_070202m,90 s average,False,True,False,5
-s06_051119m,s43_070202m,log reaction,False,True,True,2
-s06_051119m,s43_070202m,90 s average,False,True,False,5
-s09_060313n,s43_070202m,log reaction,False,True,False,3
-s09_060313n,s43_070202m,90 s average,False,True,False,5
-s11_060920_1n,s43_070202m,log reaction,False,True,False,3
-s11_060920_1n,s43_070202m,90 s average,False,True,False,4
-s12_060710_1m,s43_070202m,log reaction,False,False,False,
-s12_060710_1m,s43_070202m,90 s average,False,True,False,5
-s13_060213m,s43_070202m,log reaction,False,True,False,5
-s13_060213m,s43_070202m,90 s average,False,True,False,5
-s14_060319m,s43_070202m,log reaction,False,True,False,1
-s14_060319m,s43_070202m,90 s average,False,True,False,4
-s22_080513m,s43_070202m,log reaction,False,True,False,3
-s22_080513m,s43_070202m,90 s average,False,True,False,5
-s23_060711_1m,s43_070202m,log reaction,False,False,False,
-s23_060711_1m,s43_070202m,90 s average,False,True,True,5
-s31_061020m,s43_070202m,log reaction,False,True,False,3
-s31_061020m,s43_070202m,90 s average,False,True,False,4
-s35_070115m,s43_070202m,log reaction,False,True,False,5
-s35_070115m,s43_070202m,90 s average,False,True,False,5
-s40_070124n,s43_070202m,log reaction,False,True,True,2
-s40_070124n,s43_070202m,90 s average,False,True,False,5
-s41_061225n,s43_070202m,log reaction,False,False,True,
-s41_061225n,s43_070202m,90 s average,False,True,False,5
-s42_061229n,s43_070202m,log reaction,False,False,False,
-s42_061229n,s43_070202m,90 s average,False,False,False,
-s43_070202m,s43_070202m,log reaction,True,True,False,3
-s43_070202m,s43_070202m,90 s average,True,True,False,3
-s44_070126m,s43_070202m,log reaction,False,True,False,3
-s44_070126m,s43_070202m,90 s average,False,True,False,5
-s45_070307n,s43_070202m,log reaction,False,True,False,4
-s45_070307n,s43_070202m,90 s average,False,True,False,4
-s48_080501n,s43_070202m,log reaction,False,True,False,1
-s48_080501n,s43_070202m,90 s average,False,True,False,5
-s49_080522n,s43_070202m,log reaction,False,True,False,2
-s49_080522n,s43_070202m,90 s average,False,True,False,5
-s50_080725n,s43_070202m,log reaction,False,True,False,3
-s50_080725n,s43_070202m,90 s average,False,True,False,5
-s52_081017n,s43_070202m,log reaction,False,True,False,2
-s52_081017n,s43_070202m,90 s average,False,True,False,4
-s53_081018n,s43_070202m,log reaction,False,False,False,
-s53_081018n,s43_070202m,90 s average,False,True,False,5
-s54_081226m,s43_070202m,log reaction,False,True,False,0
-s54_081226m,s43_070202m,90 s average,False,True,False,2
-s55_090930n,s43_070202m,log reaction,False,False,False,
-s55_090930n,s43_070202m,90 s average,False,False,False,
-s01_051017m,s44_070126m,log reaction,False,False,False,
-s01_051017m,s44_070126m,90 s average,False,False,False,
-s02_050921m,s44_070126m,log reaction,False,True,False,3
-s02_050921m,s44_070126m,90 s average,False,True,False,5
-s04_051130m,s44_070126m,log reaction,False,False,False,
-s04_051130m,s44_070126m,90 s average,False,True,False,5
-s05_051120m,s44_070126m,log reaction,False,False,False,
-s05_051120m,s44_070126m,90 s average,False,True,True,2
-s06_051119m,s44_070126m,log reaction,False,False,False,
-s06_051119m,s44_070126m,90 s average,False,True,True,4
-s09_060313n,s44_070126m,log reaction,False,False,False,
-s09_060313n,s44_070126m,90 s average,False,True,False,4
-s11_060920_1n,s44_070126m,log reaction,False,False,False,
-s11_060920_1n,s44_070126m,90 s average,False,False,False,
-s12_060710_1m,s44_070126m,log reaction,False,False,False,
-s12_060710_1m,s44_070126m,90 s average,False,True,False,5
-s13_060213m,s44_070126m,log reaction,False,False,False,
-s13_060213m,s44_070126m,90 s average,False,True,False,5
-s14_060319m,s44_070126m,log reaction,False,True,False,4
-s14_060319m,s44_070126m,90 s average,False,True,False,4
-s22_080513m,s44_070126m,log reaction,False,False,False,
-s22_080513m,s44_070126m,90 s average,False,True,False,5
-s23_060711_1m,s44_070126m,log reaction,False,False,False,
-s23_060711_1m,s44_070126m,90 s average,False,True,False,5
-s31_061020m,s44_070126m,log reaction,False,False,False,
-s31_061020m,s44_070126m,90 s average,False,True,False,4
-s35_070115m,s44_070126m,log reaction,False,True,False,0
-s35_070115m,s44_070126m,90 s average,False,True,False,5
-s40_070124n,s44_070126m,log reaction,False,True,False,2
-s40_070124n,s44_070126m,90 s average,False,True,False,5
-s41_061225n,s44_070126m,log reaction,False,False,False,
-s41_061225n,s44_070126m,90 s average,False,True,False,5
-s42_061229n,s44_070126m,log reaction,False,False,False,
-s42_061229n,s44_070126m,90 s average,False,False,False,
-s43_070202m,s44_070126m,log reaction,False,False,False,
-s43_070202m,s44_070126m,90 s average,False,True,False,5
-s44_070126m,s44_070126m,log reaction,True,True,False,5
-s44_070126m,s44_070126m,90 s average,True,True,False,5
-s45_070307n,s44_070126m,log reaction,False,True,False,3
-s45_070307n,s44_070126m,90 s average,False,True,False,5
-s48_080501n,s44_070126m,log reaction,False,True,False,2
-s48_080501n,s44_070126m,90 s average,False,True,False,5
-s49_080522n,s44_070126m,log reaction,False,True,False,1
-s49_080522n,s44_070126m,90 s average,False,True,False,3
-s50_080725n,s44_070126m,log reaction,False,False,False,
-s50_080725n,s44_070126m,90 s average,False,True,False,5
-s52_081017n,s44_070126m,log reaction,False,False,False,
-s52_081017n,s44_070126m,90 s average,False,False,False,
-s53_081018n,s44_070126m,log reaction,False,True,False,2
-s53_081018n,s44_070126m,90 s average,False,True,False,4
-s54_081226m,s44_070126m,log reaction,False,False,False,
-s54_081226m,s44_070126m,90 s average,False,True,False,5
-s55_090930n,s44_070126m,log reaction,False,False,False,
-s55_090930n,s44_070126m,90 s average,False,True,False,3
-s01_051017m,s45_070307n,log reaction,False,False,False,
-s01_051017m,s45_070307n,90 s average,False,True,False,5
-s02_050921m,s45_070307n,log reaction,False,True,False,5
-s02_050921m,s45_070307n,90 s average,False,True,False,5
-s04_051130m,s45_070307n,log reaction,False,False,False,
-s04_051130m,s45_070307n,90 s average,False,True,False,4
-s05_051120m,s45_070307n,log reaction,False,False,False,
-s05_051120m,s45_070307n,90 s average,False,True,False,2
-s06_051119m,s45_070307n,log reaction,False,True,False,4
-s06_051119m,s45_070307n,90 s average,False,True,False,5
-s09_060313n,s45_070307n,log reaction,False,True,False,4
-s09_060313n,s45_070307n,90 s average,False,True,False,5
-s11_060920_1n,s45_070307n,log reaction,False,True,False,4
-s11_060920_1n,s45_070307n,90 s average,False,True,False,4
-s12_060710_1m,s45_070307n,log reaction,False,True,False,5
-s12_060710_1m,s45_070307n,90 s average,False,True,False,5
-s13_060213m,s45_070307n,log reaction,False,True,False,5
-s13_060213m,s45_070307n,90 s average,False,True,False,5
-s14_060319m,s45_070307n,log reaction,False,False,False,
-s14_060319m,s45_070307n,90 s average,False,True,False,4
-s22_080513m,s45_070307n,log reaction,False,True,False,5
-s22_080513m,s45_070307n,90 s average,False,True,False,5
-s23_060711_1m,s45_070307n,log reaction,False,True,False,0
-s23_060711_1m,s45_070307n,90 s average,False,True,False,5
-s31_061020m,s45_070307n,log reaction,False,True,False,1
-s31_061020m,s45_070307n,90 s average,False,True,False,1
-s35_070115m,s45_070307n,log reaction,False,True,False,4
-s35_070115m,s45_070307n,90 s average,False,True,False,5
-s40_070124n,s45_070307n,log reaction,False,True,False,4
-s40_070124n,s45_070307n,90 s average,False,True,False,5
-s41_061225n,s45_070307n,log reaction,False,True,True,5
-s41_061225n,s45_070307n,90 s average,False,True,False,5
-s42_061229n,s45_070307n,log reaction,False,True,False,3
-s42_061229n,s45_070307n,90 s average,False,True,False,5
-s43_070202m,s45_070307n,log reaction,False,True,True,5
-s43_070202m,s45_070307n,90 s average,False,True,True,5
-s44_070126m,s45_070307n,log reaction,False,True,False,5
-s44_070126m,s45_070307n,90 s average,False,True,False,5
-s45_070307n,s45_070307n,log reaction,True,True,False,5
-s45_070307n,s45_070307n,90 s average,True,True,False,5
-s48_080501n,s45_070307n,log reaction,False,True,False,5
-s48_080501n,s45_070307n,90 s average,False,True,False,5
-s49_080522n,s45_070307n,log reaction,False,True,False,4
-s49_080522n,s45_070307n,90 s average,False,True,False,5
-s50_080725n,s45_070307n,log reaction,False,True,False,2
-s50_080725n,s45_070307n,90 s average,False,True,False,5
-s52_081017n,s45_070307n,log reaction,False,True,False,5
-s52_081017n,s45_070307n,90 s average,False,True,False,5
-s53_081018n,s45_070307n,log reaction,False,True,False,5
-s53_081018n,s45_070307n,90 s average,False,True,False,5
-s54_081226m,s45_070307n,log reaction,False,True,False,5
-s54_081226m,s45_070307n,90 s average,False,True,False,5
-s55_090930n,s45_070307n,log reaction,False,True,False,3
-s55_090930n,s45_070307n,90 s average,False,True,False,4
-s01_051017m,s48_080501n,log reaction,False,True,False,2
-s01_051017m,s48_080501n,90 s average,False,True,False,4
-s02_050921m,s48_080501n,log reaction,False,True,False,3
-s02_050921m,s48_080501n,90 s average,False,True,False,5
-s04_051130m,s48_080501n,log reaction,False,True,False,2
-s04_051130m,s48_080501n,90 s average,False,True,False,3
-s05_051120m,s48_080501n,log reaction,False,True,False,1
-s05_051120m,s48_080501n,90 s average,False,True,False,3
-s06_051119m,s48_080501n,log reaction,False,False,False,
-s06_051119m,s48_080501n,90 s average,False,True,False,5
-s09_060313n,s48_080501n,log reaction,False,True,False,4
-s09_060313n,s48_080501n,90 s average,False,True,False,2
-s11_060920_1n,s48_080501n,log reaction,False,True,False,3
-s11_060920_1n,s48_080501n,90 s average,False,True,True,4
-s12_060710_1m,s48_080501n,log reaction,False,True,False,4
-s12_060710_1m,s48_080501n,90 s average,False,True,False,5
-s13_060213m,s48_080501n,log reaction,False,True,False,3
-s13_060213m,s48_080501n,90 s average,False,True,False,5
-s14_060319m,s48_080501n,log reaction,False,False,False,
-s14_060319m,s48_080501n,90 s average,False,True,False,4
-s22_080513m,s48_080501n,log reaction,False,True,False,2
-s22_080513m,s48_080501n,90 s average,False,True,False,5
-s23_060711_1m,s48_080501n,log reaction,False,False,False,
-s23_060711_1m,s48_080501n,90 s average,False,True,False,3
-s31_061020m,s48_080501n,log reaction,False,True,False,3
-s31_061020m,s48_080501n,90 s average,False,False,False,
-s35_070115m,s48_080501n,log reaction,False,True,False,5
-s35_070115m,s48_080501n,90 s average,False,True,False,5
-s40_070124n,s48_080501n,log reaction,False,True,False,3
-s40_070124n,s48_080501n,90 s average,False,True,False,4
-s41_061225n,s48_080501n,log reaction,False,True,False,5
-s41_061225n,s48_080501n,90 s average,False,False,False,
-s42_061229n,s48_080501n,log reaction,False,False,False,
-s42_061229n,s48_080501n,90 s average,False,False,False,
-s43_070202m,s48_080501n,log reaction,False,True,False,4
-s43_070202m,s48_080501n,90 s average,False,True,False,5
-s44_070126m,s48_080501n,log reaction,False,True,False,1
-s44_070126m,s48_080501n,90 s average,False,True,False,5
-s45_070307n,s48_080501n,log reaction,False,True,False,5
-s45_070307n,s48_080501n,90 s average,False,True,False,5
-s48_080501n,s48_080501n,log reaction,True,True,False,4
-s48_080501n,s48_080501n,90 s average,True,True,False,4
-s49_080522n,s48_080501n,log reaction,False,True,False,4
-s49_080522n,s48_080501n,90 s average,False,True,False,5
-s50_080725n,s48_080501n,log reaction,False,True,False,3
-s50_080725n,s48_080501n,90 s average,False,True,False,5
-s52_081017n,s48_080501n,log reaction,False,False,False,
-s52_081017n,s48_080501n,90 s average,False,True,False,5
-s53_081018n,s48_080501n,log reaction,False,True,False,2
-s53_081018n,s48_080501n,90 s average,False,True,False,3
-s54_081226m,s48_080501n,log reaction,False,False,False,
-s54_081226m,s48_080501n,90 s average,False,False,False,
-s55_090930n,s48_080501n,log reaction,False,False,False,
-s55_090930n,s48_080501n,90 s average,False,True,False,4
-s01_051017m,s49_080522n,log reaction,False,False,False,
-s01_051017m,s49_080522n,90 s average,False,True,False,4
-s02_050921m,s49_080522n,log reaction,False,False,False,
-s02_050921m,s49_080522n,90 s average,False,True,False,5
-s04_051130m,s49_080522n,log reaction,False,False,False,
-s04_051130m,s49_080522n,90 s average,False,True,False,4
-s05_051120m,s49_080522n,log reaction,False,True,False,1
-s05_051120m,s49_080522n,90 s average,False,True,False,5
-s06_051119m,s49_080522n,log reaction,False,False,False,
-s06_051119m,s49_080522n,90 s average,False,False,False,
-s09_060313n,s49_080522n,log reaction,False,True,False,0
-s09_060313n,s49_080522n,90 s average,False,True,False,4
-s11_060920_1n,s49_080522n,log reaction,False,False,False,
-s11_060920_1n,s49_080522n,90 s average,False,True,False,3
-s12_060710_1m,s49_080522n,log reaction,False,False,True,
-s12_060710_1m,s49_080522n,90 s average,False,True,False,5
-s13_060213m,s49_080522n,log reaction,False,False,False,
-s13_060213m,s49_080522n,90 s average,False,True,False,5
-s14_060319m,s49_080522n,log reaction,False,False,False,
-s14_060319m,s49_080522n,90 s average,False,True,False,5
-s22_080513m,s49_080522n,log reaction,False,True,False,0
-s22_080513m,s49_080522n,90 s average,False,True,False,5
-s23_060711_1m,s49_080522n,log reaction,False,False,False,
-s23_060711_1m,s49_080522n,90 s average,False,False,False,
-s31_061020m,s49_080522n,log reaction,False,False,False,
-s31_061020m,s49_080522n,90 s average,False,True,False,5
-s35_070115m,s49_080522n,log reaction,False,True,False,1
-s35_070115m,s49_080522n,90 s average,False,True,False,5
-s40_070124n,s49_080522n,log reaction,False,True,False,0
-s40_070124n,s49_080522n,90 s average,False,True,True,5
-s41_061225n,s49_080522n,log reaction,False,False,False,
-s41_061225n,s49_080522n,90 s average,False,True,False,4
-s42_061229n,s49_080522n,log reaction,False,True,True,0
-s42_061229n,s49_080522n,90 s average,False,True,True,4
-s43_070202m,s49_080522n,log reaction,False,False,False,
-s43_070202m,s49_080522n,90 s average,False,True,False,5
-s44_070126m,s49_080522n,log reaction,False,False,False,
-s44_070126m,s49_080522n,90 s average,False,True,True,5
-s45_070307n,s49_080522n,log reaction,False,False,False,
-s45_070307n,s49_080522n,90 s average,False,True,False,3
-s48_080501n,s49_080522n,log reaction,False,False,False,
-s48_080501n,s49_080522n,90 s average,False,False,True,
-s49_080522n,s49_080522n,log reaction,True,False,False,
-s49_080522n,s49_080522n,90 s average,True,True,False,5
-s50_080725n,s49_080522n,log reaction,False,False,True,
-s50_080725n,s49_080522n,90 s average,False,True,False,5
-s52_081017n,s49_080522n,log reaction,False,False,False,
-s52_081017n,s49_080522n,90 s average,False,True,True,4
-s53_081018n,s49_080522n,log reaction,False,False,False,
-s53_081018n,s49_080522n,90 s average,False,True,False,4
-s54_081226m,s49_080522n,log reaction,False,False,False,
-s54_081226m,s49_080522n,90 s average,False,False,False,
-s55_090930n,s49_080522n,log reaction,False,False,False,
-s55_090930n,s49_080522n,90 s average,False,True,False,0
-s01_051017m,s50_080725n,log reaction,False,False,False,
-s01_051017m,s50_080725n,90 s average,False,True,False,3
-s02_050921m,s50_080725n,log reaction,False,False,False,
-s02_050921m,s50_080725n,90 s average,False,True,False,5
-s04_051130m,s50_080725n,log reaction,False,True,False,1
-s04_051130m,s50_080725n,90 s average,False,True,False,3
-s05_051120m,s50_080725n,log reaction,False,True,False,1
-s05_051120m,s50_080725n,90 s average,False,True,False,3
-s06_051119m,s50_080725n,log reaction,False,True,False,3
-s06_051119m,s50_080725n,90 s average,False,True,False,4
-s09_060313n,s50_080725n,log reaction,False,True,True,2
-s09_060313n,s50_080725n,90 s average,False,True,False,3
-s11_060920_1n,s50_080725n,log reaction,False,False,False,
-s11_060920_1n,s50_080725n,90 s average,False,True,False,5
-s12_060710_1m,s50_080725n,log reaction,False,False,False,
-s12_060710_1m,s50_080725n,90 s average,False,True,True,5
-s13_060213m,s50_080725n,log reaction,False,True,False,5
-s13_060213m,s50_080725n,90 s average,False,True,True,5
-s14_060319m,s50_080725n,log reaction,False,False,False,
-s14_060319m,s50_080725n,90 s average,False,False,False,
-s22_080513m,s50_080725n,log reaction,False,True,False,3
-s22_080513m,s50_080725n,90 s average,False,True,False,2
-s23_060711_1m,s50_080725n,log reaction,False,False,False,
-s23_060711_1m,s50_080725n,90 s average,False,False,False,
-s31_061020m,s50_080725n,log reaction,False,False,False,
-s31_061020m,s50_080725n,90 s average,False,False,False,
-s35_070115m,s50_080725n,log reaction,False,True,False,1
-s35_070115m,s50_080725n,90 s average,False,True,False,5
-s40_070124n,s50_080725n,log reaction,False,True,False,3
-s40_070124n,s50_080725n,90 s average,False,True,True,5
-s41_061225n,s50_080725n,log reaction,False,False,False,
-s41_061225n,s50_080725n,90 s average,False,True,False,5
-s42_061229n,s50_080725n,log reaction,False,False,False,
-s42_061229n,s50_080725n,90 s average,False,True,False,5
-s43_070202m,s50_080725n,log reaction,False,True,False,3
-s43_070202m,s50_080725n,90 s average,False,True,False,5
-s44_070126m,s50_080725n,log reaction,False,False,False,
-s44_070126m,s50_080725n,90 s average,False,True,True,5
-s45_070307n,s50_080725n,log reaction,False,True,False,3
-s45_070307n,s50_080725n,90 s average,False,True,False,5
-s48_080501n,s50_080725n,log reaction,False,True,False,2
-s48_080501n,s50_080725n,90 s average,False,True,False,4
-s49_080522n,s50_080725n,log reaction,False,False,False,
-s49_080522n,s50_080725n,90 s average,False,True,False,4
-s50_080725n,s50_080725n,log reaction,True,True,False,3
-s50_080725n,s50_080725n,90 s average,True,True,True,5
-s52_081017n,s50_080725n,log reaction,False,True,False,4
-s52_081017n,s50_080725n,90 s average,False,False,False,
-s53_081018n,s50_080725n,log reaction,False,True,False,1
-s53_081018n,s50_080725n,90 s average,False,True,False,4
-s54_081226m,s50_080725n,log reaction,False,True,False,2
-s54_081226m,s50_080725n,90 s average,False,True,False,5
-s55_090930n,s50_080725n,log reaction,False,True,False,1
-s55_090930n,s50_080725n,90 s average,False,True,False,4
-s01_051017m,s52_081017n,log reaction,False,False,False,
-s01_051017m,s52_081017n,90 s average,False,False,False,
-s02_050921m,s52_081017n,log reaction,False,False,False,
-s02_050921m,s52_081017n,90 s average,False,True,False,3
-s04_051130m,s52_081017n,log reaction,False,False,False,
-s04_051130m,s52_081017n,90 s average,False,True,False,4
-s05_051120m,s52_081017n,log reaction,False,False,False,
-s05_051120m,s52_081017n,90 s average,False,False,False,
-s06_051119m,s52_081017n,log reaction,False,False,False,
-s06_051119m,s52_081017n,90 s average,False,False,False,
-s09_060313n,s52_081017n,log reaction,False,True,False,0
-s09_060313n,s52_081017n,90 s average,False,False,False,
-s11_060920_1n,s52_081017n,log reaction,False,False,False,
-s11_060920_1n,s52_081017n,90 s average,False,True,False,3
-s12_060710_1m,s52_081017n,log reaction,False,True,False,0
-s12_060710_1m,s52_081017n,90 s average,False,True,False,4
-s13_060213m,s52_081017n,log reaction,False,True,False,1
-s13_060213m,s52_081017n,90 s average,False,False,False,
-s14_060319m,s52_081017n,log reaction,False,False,False,
-s14_060319m,s52_081017n,90 s average,False,True,False,3
-s22_080513m,s52_081017n,log reaction,False,False,False,
-s22_080513m,s52_081017n,90 s average,False,True,False,3
-s23_060711_1m,s52_081017n,log reaction,False,False,False,
-s23_060711_1m,s52_081017n,90 s average,False,True,False,2
-s31_061020m,s52_081017n,log reaction,False,False,False,
-s31_061020m,s52_081017n,90 s average,False,False,False,
-s35_070115m,s52_081017n,log reaction,False,False,False,
-s35_070115m,s52_081017n,90 s average,False,False,False,
-s40_070124n,s52_081017n,log reaction,False,False,False,
-s40_070124n,s52_081017n,90 s average,False,True,False,3
-s41_061225n,s52_081017n,log reaction,False,False,False,
-s41_061225n,s52_081017n,90 s average,False,True,False,3
-s42_061229n,s52_081017n,log reaction,False,False,False,
-s42_061229n,s52_081017n,90 s average,False,True,False,2
-s43_070202m,s52_081017n,log reaction,False,True,False,1
-s43_070202m,s52_081017n,90 s average,False,True,False,5
-s44_070126m,s52_081017n,log reaction,False,False,False,
-s44_070126m,s52_081017n,90 s average,False,False,False,
-s45_070307n,s52_081017n,log reaction,False,False,False,
-s45_070307n,s52_081017n,90 s average,False,True,False,3
-s48_080501n,s52_081017n,log reaction,False,False,False,
-s48_080501n,s52_081017n,90 s average,False,False,False,
-s49_080522n,s52_081017n,log reaction,False,False,True,
-s49_080522n,s52_081017n,90 s average,False,True,False,3
-s50_080725n,s52_081017n,log reaction,False,False,False,
-s50_080725n,s52_081017n,90 s average,False,False,False,
-s52_081017n,s52_081017n,log reaction,True,True,False,0
-s52_081017n,s52_081017n,90 s average,True,True,False,3
-s53_081018n,s52_081017n,log reaction,False,False,False,
-s53_081018n,s52_081017n,90 s average,False,True,False,3
-s54_081226m,s52_081017n,log reaction,False,False,False,
-s54_081226m,s52_081017n,90 s average,False,True,False,3
-s55_090930n,s52_081017n,log reaction,False,False,False,
-s55_090930n,s52_081017n,90 s average,False,True,False,3
-s01_051017m,s53_081018n,log reaction,False,False,False,
-s01_051017m,s53_081018n,90 s average,False,False,False,
-s02_050921m,s53_081018n,log reaction,False,False,False,
-s02_050921m,s53_081018n,90 s average,False,False,False,
-s04_051130m,s53_081018n,log reaction,False,True,False,2
-s04_051130m,s53_081018n,90 s average,False,True,False,0
-s05_051120m,s53_081018n,log reaction,False,False,False,
-s05_051120m,s53_081018n,90 s average,False,True,False,2
-s06_051119m,s53_081018n,log reaction,False,False,False,
-s06_051119m,s53_081018n,90 s average,False,True,False,3
-s09_060313n,s53_081018n,log reaction,False,True,False,5
-s09_060313n,s53_081018n,90 s average,False,True,False,2
-s11_060920_1n,s53_081018n,log reaction,False,False,False,
-s11_060920_1n,s53_081018n,90 s average,False,False,False,
-s12_060710_1m,s53_081018n,log reaction,False,False,False,
-s12_060710_1m,s53_081018n,90 s average,False,True,False,3
-s13_060213m,s53_081018n,log reaction,False,True,True,2
-s13_060213m,s53_081018n,90 s average,False,True,False,4
-s14_060319m,s53_081018n,log reaction,False,False,False,
-s14_060319m,s53_081018n,90 s average,False,False,True,
-s22_080513m,s53_081018n,log reaction,False,True,False,3
-s22_080513m,s53_081018n,90 s average,False,True,False,3
-s23_060711_1m,s53_081018n,log reaction,False,False,False,
-s23_060711_1m,s53_081018n,90 s average,False,False,False,
-s31_061020m,s53_081018n,log reaction,False,False,False,
-s31_061020m,s53_081018n,90 s average,False,False,False,
-s35_070115m,s53_081018n,log reaction,False,True,False,1
-s35_070115m,s53_081018n,90 s average,False,True,False,4
-s40_070124n,s53_081018n,log reaction,False,True,False,1
-s40_070124n,s53_081018n,90 s average,False,True,False,2
-s41_061225n,s53_081018n,log reaction,False,False,False,
-s41_061225n,s53_081018n,90 s average,False,False,False,
-s42_061229n,s53_081018n,log reaction,False,False,False,
-s42_061229n,s53_081018n,90 s average,False,False,False,
-s43_070202m,s53_081018n,log reaction,False,True,False,0
-s43_070202m,s53_081018n,90 s average,False,True,False,3
-s44_070126m,s53_081018n,log reaction,False,False,False,
-s44_070126m,s53_081018n,90 s average,False,True,False,2
-s45_070307n,s53_081018n,log reaction,False,False,False,
-s45_070307n,s53_081018n,90 s average,False,True,False,2
-s48_080501n,s53_081018n,log reaction,False,True,False,0
-s48_080501n,s53_081018n,90 s average,False,True,False,5
-s49_080522n,s53_081018n,log reaction,False,True,False,1
-s49_080522n,s53_081018n,90 s average,False,True,False,5
-s50_080725n,s53_081018n,log reaction,False,True,False,3
-s50_080725n,s53_081018n,90 s average,False,True,False,4
-s52_081017n,s53_081018n,log reaction,False,True,True,2
-s52_081017n,s53_081018n,90 s average,False,False,False,
-s53_081018n,s53_081018n,log reaction,True,True,False,2
-s53_081018n,s53_081018n,90 s average,True,True,False,3
-s54_081226m,s53_081018n,log reaction,False,False,False,
-s54_081226m,s53_081018n,90 s average,False,True,False,2
-s55_090930n,s53_081018n,log reaction,False,False,False,
-s55_090930n,s53_081018n,90 s average,False,True,False,3
-s01_051017m,s54_081226m,log reaction,False,False,False,
-s01_051017m,s54_081226m,90 s average,False,True,False,5
-s02_050921m,s54_081226m,log reaction,False,False,False,
-s02_050921m,s54_081226m,90 s average,False,True,False,5
-s04_051130m,s54_081226m,log reaction,False,False,False,
-s04_051130m,s54_081226m,90 s average,False,True,False,3
-s05_051120m,s54_081226m,log reaction,False,False,False,
-s05_051120m,s54_081226m,90 s average,False,True,False,2
-s06_051119m,s54_081226m,log reaction,False,False,False,
-s06_051119m,s54_081226m,90 s average,False,True,False,3
-s09_060313n,s54_081226m,log reaction,False,True,False,2
-s09_060313n,s54_081226m,90 s average,False,True,False,5
-s11_060920_1n,s54_081226m,log reaction,False,False,False,
-s11_060920_1n,s54_081226m,90 s average,False,True,False,1
-s12_060710_1m,s54_081226m,log reaction,False,False,False,
-s12_060710_1m,s54_081226m,90 s average,False,True,False,4
-s13_060213m,s54_081226m,log reaction,False,True,False,1
-s13_060213m,s54_081226m,90 s average,False,True,False,4
-s14_060319m,s54_081226m,log reaction,False,True,False,0
-s14_060319m,s54_081226m,90 s average,False,True,False,5
-s22_080513m,s54_081226m,log reaction,False,False,False,
-s22_080513m,s54_081226m,90 s average,False,True,False,4
-s23_060711_1m,s54_081226m,log reaction,False,False,False,
-s23_060711_1m,s54_081226m,90 s average,False,False,False,
-s31_061020m,s54_081226m,log reaction,False,True,False,1
-s31_061020m,s54_081226m,90 s average,False,True,False,0
-s35_070115m,s54_081226m,log reaction,False,False,False,
-s35_070115m,s54_081226m,90 s average,False,True,False,4
-s40_070124n,s54_081226m,log reaction,False,False,False,
-s40_070124n,s54_081226m,90 s average,False,True,False,5
-s41_061225n,s54_081226m,log reaction,False,True,False,0
-s41_061225n,s54_081226m,90 s average,False,True,False,4
-s42_061229n,s54_081226m,log reaction,False,True,False,1
-s42_061229n,s54_081226m,90 s average,False,True,False,4
-s43_070202m,s54_081226m,log reaction,False,True,False,0
-s43_070202m,s54_081226m,90 s average,False,True,False,2
-s44_070126m,s54_081226m,log reaction,False,False,False,
-s44_070126m,s54_081226m,90 s average,False,True,False,4
-s45_070307n,s54_081226m,log reaction,False,False,False,
-s45_070307n,s54_081226m,90 s average,False,True,False,2
-s48_080501n,s54_081226m,log reaction,False,False,False,
-s48_080501n,s54_081226m,90 s average,False,True,False,5
-s49_080522n,s54_081226m,log reaction,False,True,True,1
-s49_080522n,s54_081226m,90 s average,False,True,False,3
-s50_080725n,s54_081226m,log reaction,False,False,False,
-s50_080725n,s54_081226m,90 s average,False,True,False,4
-s52_081017n,s54_081226m,log reaction,False,False,False,
-s52_081017n,s54_081226m,90 s average,False,True,False,3
-s53_081018n,s54_081226m,log reaction,False,False,False,
-s53_081018n,s54_081226m,90 s average,False,True,False,3
-s54_081226m,s54_081226m,log reaction,True,True,False,1
-s54_081226m,s54_081226m,90 s average,True,True,False,4
-s55_090930n,s54_081226m,log reaction,False,True,False,0
-s55_090930n,s54_081226m,90 s average,False,True,False,4
-s01_051017m,s55_090930n,log reaction,False,False,False,
-s01_051017m,s55_090930n,90 s average,False,False,False,
-s02_050921m,s55_090930n,log reaction,False,False,False,
-s02_050921m,s55_090930n,90 s average,False,True,False,5
-s04_051130m,s55_090930n,log reaction,False,False,False,
-s04_051130m,s55_090930n,90 s average,False,True,False,4
-s05_051120m,s55_090930n,log reaction,False,False,False,
-s05_051120m,s55_090930n,90 s average,False,True,False,5
-s06_051119m,s55_090930n,log reaction,False,True,False,1
-s06_051119m,s55_090930n,90 s average,False,True,False,5
-s09_060313n,s55_090930n,log reaction,False,False,False,
-s09_060313n,s55_090930n,90 s average,False,False,False,
-s11_060920_1n,s55_090930n,log reaction,False,False,False,
-s11_060920_1n,s55_090930n,90 s average,False,True,False,3
-s12_060710_1m,s55_090930n,log reaction,False,False,False,
-s12_060710_1m,s55_090930n,90 s average,False,True,False,5
-s13_060213m,s55_090930n,log reaction,False,True,False,3
-s13_060213m,s55_090930n,90 s average,False,True,False,4
-s14_060319m,s55_090930n,log reaction,False,False,False,
-s14_060319m,s55_090930n,90 s average,False,True,False,5
-s22_080513m,s55_090930n,log reaction,False,True,False,3
-s22_080513m,s55_090930n,90 s average,False,True,False,4
-s23_060711_1m,s55_090930n,log reaction,False,True,False,1
-s23_060711_1m,s55_090930n,90 s average,False,True,False,3
-s31_061020m,s55_090930n,log reaction,False,False,False,
-s31_061020m,s55_090930n,90 s average,False,False,False,
-s35_070115m,s55_090930n,log reaction,False,False,False,
-s35_070115m,s55_090930n,90 s average,False,False,False,
-s40_070124n,s55_090930n,log reaction,False,False,False,
-s40_070124n,s55_090930n,90 s average,False,True,False,4
-s41_061225n,s55_090930n,log reaction,False,True,False,2
-s41_061225n,s55_090930n,90 s average,False,True,False,4
-s42_061229n,s55_090930n,log reaction,False,False,False,
-s42_061229n,s55_090930n,90 s average,False,True,False,3
-s43_070202m,s55_090930n,log reaction,False,True,False,0
-s43_070202m,s55_090930n,90 s average,False,True,False,2
-s44_070126m,s55_090930n,log reaction,False,True,False,2
-s44_070126m,s55_090930n,90 s average,False,False,False,
-s45_070307n,s55_090930n,log reaction,False,False,False,
-s45_070307n,s55_090930n,90 s average,False,True,False,4
-s48_080501n,s55_090930n,log reaction,False,False,False,
-s48_080501n,s55_090930n,90 s average,False,True,False,5
-s49_080522n,s55_090930n,log reaction,False,True,False,1
-s49_080522n,s55_090930n,90 s average,False,True,False,4
-s50_080725n,s55_090930n,log reaction,False,True,False,0
-s50_080725n,s55_090930n,90 s average,False,True,True,5
-s52_081017n,s55_090930n,log reaction,False,True,False,1
-s52_081017n,s55_090930n,90 s average,False,True,False,4
-s53_081018n,s55_090930n,log reaction,False,False,False,
-s53_081018n,s55_090930n,90 s average,False,True,False,3
-s54_081226m,s55_090930n,log reaction,False,True,False,1
-s54_081226m,s55_090930n,90 s average,False,True,False,3
-s55_090930n,s55_090930n,log reaction,True,True,True,1
-s55_090930n,s55_090930n,90 s average,True,True,False,4
+a,b,target,own,claim,on_shuffled,yes_to_shifts,audit_random_half,audit_later_half
+s01_051017m,s01_051017m,log reaction,True,True,False,0,True,True
+s01_051017m,s01_051017m,90 s average,True,True,False,3,True,True
+s02_050921m,s01_051017m,log reaction,False,False,False,,,
+s02_050921m,s01_051017m,90 s average,False,True,False,1,True,False
+s04_051130m,s01_051017m,log reaction,False,False,False,,,
+s04_051130m,s01_051017m,90 s average,False,False,False,,,
+s05_051120m,s01_051017m,log reaction,False,False,False,,,
+s05_051120m,s01_051017m,90 s average,False,False,False,,,
+s06_051119m,s01_051017m,log reaction,False,False,False,,,
+s06_051119m,s01_051017m,90 s average,False,True,False,1,True,False
+s09_060313n,s01_051017m,log reaction,False,False,False,,,
+s09_060313n,s01_051017m,90 s average,False,True,False,0,True,False
+s11_060920_1n,s01_051017m,log reaction,False,False,False,,,
+s11_060920_1n,s01_051017m,90 s average,False,False,False,,,
+s12_060710_1m,s01_051017m,log reaction,False,False,True,,,
+s12_060710_1m,s01_051017m,90 s average,False,True,False,0,False,False
+s13_060213m,s01_051017m,log reaction,False,False,True,,,
+s13_060213m,s01_051017m,90 s average,False,True,False,2,True,False
+s14_060319m,s01_051017m,log reaction,False,False,False,,,
+s14_060319m,s01_051017m,90 s average,False,True,False,2,False,False
+s22_080513m,s01_051017m,log reaction,False,False,False,,,
+s22_080513m,s01_051017m,90 s average,False,True,False,2,True,False
+s23_060711_1m,s01_051017m,log reaction,False,False,False,,,
+s23_060711_1m,s01_051017m,90 s average,False,True,False,0,True,True
+s31_061020m,s01_051017m,log reaction,False,True,False,0,False,True
+s31_061020m,s01_051017m,90 s average,False,False,False,,,
+s35_070115m,s01_051017m,log reaction,False,False,False,,,
+s35_070115m,s01_051017m,90 s average,False,False,False,,,
+s40_070124n,s01_051017m,log reaction,False,False,False,,,
+s40_070124n,s01_051017m,90 s average,False,False,False,,,
+s41_061225n,s01_051017m,log reaction,False,False,False,,,
+s41_061225n,s01_051017m,90 s average,False,False,False,,,
+s42_061229n,s01_051017m,log reaction,False,False,True,,,
+s42_061229n,s01_051017m,90 s average,False,True,False,2,False,False
+s43_070202m,s01_051017m,log reaction,False,False,False,,,
+s43_070202m,s01_051017m,90 s average,False,False,False,,,
+s44_070126m,s01_051017m,log reaction,False,False,False,,,
+s44_070126m,s01_051017m,90 s average,False,True,False,3,False,False
+s45_070307n,s01_051017m,log reaction,False,False,False,,,
+s45_070307n,s01_051017m,90 s average,False,False,False,,,
+s48_080501n,s01_051017m,log reaction,False,False,False,,,
+s48_080501n,s01_051017m,90 s average,False,False,False,,,
+s49_080522n,s01_051017m,log reaction,False,False,False,,,
+s49_080522n,s01_051017m,90 s average,False,False,False,,,
+s50_080725n,s01_051017m,log reaction,False,False,False,,,
+s50_080725n,s01_051017m,90 s average,False,False,False,,,
+s52_081017n,s01_051017m,log reaction,False,False,False,,,
+s52_081017n,s01_051017m,90 s average,False,True,False,1,True,True
+s53_081018n,s01_051017m,log reaction,False,False,False,,,
+s53_081018n,s01_051017m,90 s average,False,True,False,0,False,False
+s54_081226m,s01_051017m,log reaction,False,False,False,,,
+s54_081226m,s01_051017m,90 s average,False,True,False,2,True,True
+s55_090930n,s01_051017m,log reaction,False,False,False,,,
+s55_090930n,s01_051017m,90 s average,False,False,False,,,
+s01_051017m,s02_050921m,log reaction,False,False,False,,,
+s01_051017m,s02_050921m,90 s average,False,True,False,3,True,True
+s02_050921m,s02_050921m,log reaction,True,True,False,0,False,False
+s02_050921m,s02_050921m,90 s average,True,False,False,,,
+s04_051130m,s02_050921m,log reaction,False,False,False,,,
+s04_051130m,s02_050921m,90 s average,False,True,False,0,False,False
+s05_051120m,s02_050921m,log reaction,False,False,False,,,
+s05_051120m,s02_050921m,90 s average,False,False,False,,,
+s06_051119m,s02_050921m,log reaction,False,False,False,,,
+s06_051119m,s02_050921m,90 s average,False,True,False,3,False,False
+s09_060313n,s02_050921m,log reaction,False,False,False,,,
+s09_060313n,s02_050921m,90 s average,False,False,False,,,
+s11_060920_1n,s02_050921m,log reaction,False,True,False,0,True,False
+s11_060920_1n,s02_050921m,90 s average,False,True,False,1,False,False
+s12_060710_1m,s02_050921m,log reaction,False,False,False,,,
+s12_060710_1m,s02_050921m,90 s average,False,True,False,4,True,False
+s13_060213m,s02_050921m,log reaction,False,False,False,,,
+s13_060213m,s02_050921m,90 s average,False,False,False,,,
+s14_060319m,s02_050921m,log reaction,False,False,False,,,
+s14_060319m,s02_050921m,90 s average,False,True,False,4,True,False
+s22_080513m,s02_050921m,log reaction,False,False,False,,,
+s22_080513m,s02_050921m,90 s average,False,True,False,2,True,True
+s23_060711_1m,s02_050921m,log reaction,False,False,False,,,
+s23_060711_1m,s02_050921m,90 s average,False,False,False,,,
+s31_061020m,s02_050921m,log reaction,False,False,False,,,
+s31_061020m,s02_050921m,90 s average,False,False,False,,,
+s35_070115m,s02_050921m,log reaction,False,False,False,,,
+s35_070115m,s02_050921m,90 s average,False,True,False,4,True,False
+s40_070124n,s02_050921m,log reaction,False,False,False,,,
+s40_070124n,s02_050921m,90 s average,False,True,False,4,True,False
+s41_061225n,s02_050921m,log reaction,False,False,False,,,
+s41_061225n,s02_050921m,90 s average,False,False,False,,,
+s42_061229n,s02_050921m,log reaction,False,False,False,,,
+s42_061229n,s02_050921m,90 s average,False,False,False,,,
+s43_070202m,s02_050921m,log reaction,False,False,False,,,
+s43_070202m,s02_050921m,90 s average,False,True,False,4,True,False
+s44_070126m,s02_050921m,log reaction,False,False,False,,,
+s44_070126m,s02_050921m,90 s average,False,True,False,2,True,True
+s45_070307n,s02_050921m,log reaction,False,False,False,,,
+s45_070307n,s02_050921m,90 s average,False,True,False,1,False,False
+s48_080501n,s02_050921m,log reaction,False,False,False,,,
+s48_080501n,s02_050921m,90 s average,False,True,False,3,True,False
+s49_080522n,s02_050921m,log reaction,False,False,False,,,
+s49_080522n,s02_050921m,90 s average,False,True,False,4,True,False
+s50_080725n,s02_050921m,log reaction,False,False,False,,,
+s50_080725n,s02_050921m,90 s average,False,True,False,2,True,False
+s52_081017n,s02_050921m,log reaction,False,False,False,,,
+s52_081017n,s02_050921m,90 s average,False,True,False,1,True,False
+s53_081018n,s02_050921m,log reaction,False,False,False,,,
+s53_081018n,s02_050921m,90 s average,False,True,False,0,True,False
+s54_081226m,s02_050921m,log reaction,False,False,False,,,
+s54_081226m,s02_050921m,90 s average,False,False,False,,,
+s55_090930n,s02_050921m,log reaction,False,False,True,,,
+s55_090930n,s02_050921m,90 s average,False,False,False,,,
+s01_051017m,s04_051130m,log reaction,False,False,False,,,
+s01_051017m,s04_051130m,90 s average,False,True,False,5,True,False
+s02_050921m,s04_051130m,log reaction,False,False,False,,,
+s02_050921m,s04_051130m,90 s average,False,True,False,5,True,False
+s04_051130m,s04_051130m,log reaction,True,False,False,,,
+s04_051130m,s04_051130m,90 s average,True,True,False,3,True,False
+s05_051120m,s04_051130m,log reaction,False,False,False,,,
+s05_051120m,s04_051130m,90 s average,False,True,False,2,True,False
+s06_051119m,s04_051130m,log reaction,False,False,False,,,
+s06_051119m,s04_051130m,90 s average,False,True,False,3,True,False
+s09_060313n,s04_051130m,log reaction,False,False,False,,,
+s09_060313n,s04_051130m,90 s average,False,True,False,5,True,False
+s11_060920_1n,s04_051130m,log reaction,False,False,False,,,
+s11_060920_1n,s04_051130m,90 s average,False,True,False,3,True,True
+s12_060710_1m,s04_051130m,log reaction,False,False,False,,,
+s12_060710_1m,s04_051130m,90 s average,False,True,False,5,True,False
+s13_060213m,s04_051130m,log reaction,False,False,False,,,
+s13_060213m,s04_051130m,90 s average,False,True,False,4,True,False
+s14_060319m,s04_051130m,log reaction,False,False,True,,,
+s14_060319m,s04_051130m,90 s average,False,True,False,5,True,False
+s22_080513m,s04_051130m,log reaction,False,False,False,,,
+s22_080513m,s04_051130m,90 s average,False,True,False,5,True,False
+s23_060711_1m,s04_051130m,log reaction,False,False,False,,,
+s23_060711_1m,s04_051130m,90 s average,False,True,False,3,True,False
+s31_061020m,s04_051130m,log reaction,False,False,False,,,
+s31_061020m,s04_051130m,90 s average,False,True,False,1,True,False
+s35_070115m,s04_051130m,log reaction,False,False,False,,,
+s35_070115m,s04_051130m,90 s average,False,True,False,5,True,False
+s40_070124n,s04_051130m,log reaction,False,False,False,,,
+s40_070124n,s04_051130m,90 s average,False,True,False,4,True,False
+s41_061225n,s04_051130m,log reaction,False,False,False,,,
+s41_061225n,s04_051130m,90 s average,False,True,False,5,True,False
+s42_061229n,s04_051130m,log reaction,False,False,False,,,
+s42_061229n,s04_051130m,90 s average,False,True,False,4,True,False
+s43_070202m,s04_051130m,log reaction,False,False,False,,,
+s43_070202m,s04_051130m,90 s average,False,True,False,4,True,False
+s44_070126m,s04_051130m,log reaction,False,False,False,,,
+s44_070126m,s04_051130m,90 s average,False,True,False,5,True,False
+s45_070307n,s04_051130m,log reaction,False,False,False,,,
+s45_070307n,s04_051130m,90 s average,False,True,False,4,True,False
+s48_080501n,s04_051130m,log reaction,False,False,False,,,
+s48_080501n,s04_051130m,90 s average,False,True,False,4,True,False
+s49_080522n,s04_051130m,log reaction,False,False,False,,,
+s49_080522n,s04_051130m,90 s average,False,True,False,4,True,False
+s50_080725n,s04_051130m,log reaction,False,True,False,1,False,False
+s50_080725n,s04_051130m,90 s average,False,True,False,4,True,False
+s52_081017n,s04_051130m,log reaction,False,False,False,,,
+s52_081017n,s04_051130m,90 s average,False,True,False,4,True,True
+s53_081018n,s04_051130m,log reaction,False,False,False,,,
+s53_081018n,s04_051130m,90 s average,False,True,False,3,True,False
+s54_081226m,s04_051130m,log reaction,False,False,False,,,
+s54_081226m,s04_051130m,90 s average,False,True,False,3,True,False
+s55_090930n,s04_051130m,log reaction,False,False,False,,,
+s55_090930n,s04_051130m,90 s average,False,True,False,5,True,False
+s01_051017m,s05_051120m,log reaction,False,False,False,,,
+s01_051017m,s05_051120m,90 s average,False,True,False,4,True,False
+s02_050921m,s05_051120m,log reaction,False,False,False,,,
+s02_050921m,s05_051120m,90 s average,False,True,False,5,True,False
+s04_051130m,s05_051120m,log reaction,False,False,False,,,
+s04_051130m,s05_051120m,90 s average,False,True,False,3,True,False
+s05_051120m,s05_051120m,log reaction,True,False,False,,,
+s05_051120m,s05_051120m,90 s average,True,True,False,4,True,False
+s06_051119m,s05_051120m,log reaction,False,False,False,,,
+s06_051119m,s05_051120m,90 s average,False,True,False,4,True,False
+s09_060313n,s05_051120m,log reaction,False,False,False,,,
+s09_060313n,s05_051120m,90 s average,False,True,False,5,True,False
+s11_060920_1n,s05_051120m,log reaction,False,False,False,,,
+s11_060920_1n,s05_051120m,90 s average,False,True,False,4,True,True
+s12_060710_1m,s05_051120m,log reaction,False,False,False,,,
+s12_060710_1m,s05_051120m,90 s average,False,True,False,4,True,False
+s13_060213m,s05_051120m,log reaction,False,False,False,,,
+s13_060213m,s05_051120m,90 s average,False,True,False,5,True,False
+s14_060319m,s05_051120m,log reaction,False,False,True,,,
+s14_060319m,s05_051120m,90 s average,False,True,False,4,True,False
+s22_080513m,s05_051120m,log reaction,False,False,False,,,
+s22_080513m,s05_051120m,90 s average,False,True,False,4,True,False
+s23_060711_1m,s05_051120m,log reaction,False,True,False,0,False,False
+s23_060711_1m,s05_051120m,90 s average,False,True,False,3,True,False
+s31_061020m,s05_051120m,log reaction,False,False,False,,,
+s31_061020m,s05_051120m,90 s average,False,True,False,3,True,False
+s35_070115m,s05_051120m,log reaction,False,False,True,,,
+s35_070115m,s05_051120m,90 s average,False,True,False,5,True,False
+s40_070124n,s05_051120m,log reaction,False,False,False,,,
+s40_070124n,s05_051120m,90 s average,False,True,False,5,True,False
+s41_061225n,s05_051120m,log reaction,False,False,False,,,
+s41_061225n,s05_051120m,90 s average,False,True,False,3,True,False
+s42_061229n,s05_051120m,log reaction,False,False,False,,,
+s42_061229n,s05_051120m,90 s average,False,True,False,4,True,False
+s43_070202m,s05_051120m,log reaction,False,False,False,,,
+s43_070202m,s05_051120m,90 s average,False,True,False,5,True,False
+s44_070126m,s05_051120m,log reaction,False,False,False,,,
+s44_070126m,s05_051120m,90 s average,False,True,False,5,True,False
+s45_070307n,s05_051120m,log reaction,False,False,False,,,
+s45_070307n,s05_051120m,90 s average,False,True,False,3,True,False
+s48_080501n,s05_051120m,log reaction,False,False,False,,,
+s48_080501n,s05_051120m,90 s average,False,True,False,4,True,False
+s49_080522n,s05_051120m,log reaction,False,False,False,,,
+s49_080522n,s05_051120m,90 s average,False,True,False,4,True,False
+s50_080725n,s05_051120m,log reaction,False,False,False,,,
+s50_080725n,s05_051120m,90 s average,False,True,False,5,True,False
+s52_081017n,s05_051120m,log reaction,False,False,False,,,
+s52_081017n,s05_051120m,90 s average,False,True,False,5,True,True
+s53_081018n,s05_051120m,log reaction,False,False,False,,,
+s53_081018n,s05_051120m,90 s average,False,True,False,3,True,False
+s54_081226m,s05_051120m,log reaction,False,False,False,,,
+s54_081226m,s05_051120m,90 s average,False,True,False,4,True,False
+s55_090930n,s05_051120m,log reaction,False,True,False,0,False,False
+s55_090930n,s05_051120m,90 s average,False,True,False,5,False,False
+s01_051017m,s06_051119m,log reaction,False,False,False,,,
+s01_051017m,s06_051119m,90 s average,False,True,False,2,True,True
+s02_050921m,s06_051119m,log reaction,False,False,False,,,
+s02_050921m,s06_051119m,90 s average,False,True,False,5,True,False
+s04_051130m,s06_051119m,log reaction,False,False,False,,,
+s04_051130m,s06_051119m,90 s average,False,True,True,2,True,False
+s05_051120m,s06_051119m,log reaction,False,False,False,,,
+s05_051120m,s06_051119m,90 s average,False,True,False,3,True,False
+s06_051119m,s06_051119m,log reaction,True,True,False,0,True,False
+s06_051119m,s06_051119m,90 s average,True,True,False,1,True,True
+s09_060313n,s06_051119m,log reaction,False,False,False,,,
+s09_060313n,s06_051119m,90 s average,False,True,False,2,True,False
+s11_060920_1n,s06_051119m,log reaction,False,False,False,,,
+s11_060920_1n,s06_051119m,90 s average,False,False,False,,,
+s12_060710_1m,s06_051119m,log reaction,False,False,False,,,
+s12_060710_1m,s06_051119m,90 s average,False,True,False,4,True,False
+s13_060213m,s06_051119m,log reaction,False,True,False,1,False,False
+s13_060213m,s06_051119m,90 s average,False,True,False,4,True,False
+s14_060319m,s06_051119m,log reaction,False,False,False,,,
+s14_060319m,s06_051119m,90 s average,False,True,False,2,True,False
+s22_080513m,s06_051119m,log reaction,False,False,False,,,
+s22_080513m,s06_051119m,90 s average,False,True,False,2,True,False
+s23_060711_1m,s06_051119m,log reaction,False,True,False,1,True,False
+s23_060711_1m,s06_051119m,90 s average,False,False,False,,,
+s31_061020m,s06_051119m,log reaction,False,False,False,,,
+s31_061020m,s06_051119m,90 s average,False,False,False,,,
+s35_070115m,s06_051119m,log reaction,False,False,False,,,
+s35_070115m,s06_051119m,90 s average,False,True,False,3,False,False
+s40_070124n,s06_051119m,log reaction,False,False,False,,,
+s40_070124n,s06_051119m,90 s average,False,False,False,,,
+s41_061225n,s06_051119m,log reaction,False,False,False,,,
+s41_061225n,s06_051119m,90 s average,False,False,False,,,
+s42_061229n,s06_051119m,log reaction,False,False,False,,,
+s42_061229n,s06_051119m,90 s average,False,True,False,4,True,False
+s43_070202m,s06_051119m,log reaction,False,False,False,,,
+s43_070202m,s06_051119m,90 s average,False,True,False,1,True,True
+s44_070126m,s06_051119m,log reaction,False,False,False,,,
+s44_070126m,s06_051119m,90 s average,False,True,True,2,True,False
+s45_070307n,s06_051119m,log reaction,False,False,False,,,
+s45_070307n,s06_051119m,90 s average,False,False,False,,,
+s48_080501n,s06_051119m,log reaction,False,False,False,,,
+s48_080501n,s06_051119m,90 s average,False,True,False,5,True,False
+s49_080522n,s06_051119m,log reaction,False,False,False,,,
+s49_080522n,s06_051119m,90 s average,False,True,False,2,False,False
+s50_080725n,s06_051119m,log reaction,False,False,False,,,
+s50_080725n,s06_051119m,90 s average,False,False,False,,,
+s52_081017n,s06_051119m,log reaction,False,False,False,,,
+s52_081017n,s06_051119m,90 s average,False,True,False,3,False,False
+s53_081018n,s06_051119m,log reaction,False,False,False,,,
+s53_081018n,s06_051119m,90 s average,False,True,False,3,True,False
+s54_081226m,s06_051119m,log reaction,False,False,False,,,
+s54_081226m,s06_051119m,90 s average,False,True,False,3,True,False
+s55_090930n,s06_051119m,log reaction,False,False,False,,,
+s55_090930n,s06_051119m,90 s average,False,False,False,,,
+s01_051017m,s09_060313n,log reaction,False,False,False,,,
+s01_051017m,s09_060313n,90 s average,False,False,False,,,
+s02_050921m,s09_060313n,log reaction,False,False,False,,,
+s02_050921m,s09_060313n,90 s average,False,False,False,,,
+s04_051130m,s09_060313n,log reaction,False,False,False,,,
+s04_051130m,s09_060313n,90 s average,False,False,False,,,
+s05_051120m,s09_060313n,log reaction,False,False,False,,,
+s05_051120m,s09_060313n,90 s average,False,False,False,,,
+s06_051119m,s09_060313n,log reaction,False,False,False,,,
+s06_051119m,s09_060313n,90 s average,False,False,False,,,
+s09_060313n,s09_060313n,log reaction,True,True,False,1,False,False
+s09_060313n,s09_060313n,90 s average,True,True,False,3,True,False
+s11_060920_1n,s09_060313n,log reaction,False,True,False,1,True,False
+s11_060920_1n,s09_060313n,90 s average,False,False,False,,,
+s12_060710_1m,s09_060313n,log reaction,False,False,False,,,
+s12_060710_1m,s09_060313n,90 s average,False,True,False,1,False,False
+s13_060213m,s09_060313n,log reaction,False,True,False,1,True,False
+s13_060213m,s09_060313n,90 s average,False,True,False,3,True,True
+s14_060319m,s09_060313n,log reaction,False,False,False,,,
+s14_060319m,s09_060313n,90 s average,False,True,False,3,True,False
+s22_080513m,s09_060313n,log reaction,False,False,False,,,
+s22_080513m,s09_060313n,90 s average,False,False,False,,,
+s23_060711_1m,s09_060313n,log reaction,False,False,False,,,
+s23_060711_1m,s09_060313n,90 s average,False,False,False,,,
+s31_061020m,s09_060313n,log reaction,False,False,False,,,
+s31_061020m,s09_060313n,90 s average,False,False,True,,,
+s35_070115m,s09_060313n,log reaction,False,False,False,,,
+s35_070115m,s09_060313n,90 s average,False,False,False,,,
+s40_070124n,s09_060313n,log reaction,False,False,False,,,
+s40_070124n,s09_060313n,90 s average,False,True,False,3,False,False
+s41_061225n,s09_060313n,log reaction,False,False,False,,,
+s41_061225n,s09_060313n,90 s average,False,False,False,,,
+s42_061229n,s09_060313n,log reaction,False,True,False,1,False,True
+s42_061229n,s09_060313n,90 s average,False,False,False,,,
+s43_070202m,s09_060313n,log reaction,False,False,False,,,
+s43_070202m,s09_060313n,90 s average,False,False,False,,,
+s44_070126m,s09_060313n,log reaction,False,False,False,,,
+s44_070126m,s09_060313n,90 s average,False,False,False,,,
+s45_070307n,s09_060313n,log reaction,False,True,False,0,False,True
+s45_070307n,s09_060313n,90 s average,False,True,False,1,True,True
+s48_080501n,s09_060313n,log reaction,False,False,False,,,
+s48_080501n,s09_060313n,90 s average,False,False,False,,,
+s49_080522n,s09_060313n,log reaction,False,False,False,,,
+s49_080522n,s09_060313n,90 s average,False,False,False,,,
+s50_080725n,s09_060313n,log reaction,False,True,False,1,True,False
+s50_080725n,s09_060313n,90 s average,False,True,False,5,False,False
+s52_081017n,s09_060313n,log reaction,False,False,True,,,
+s52_081017n,s09_060313n,90 s average,False,True,False,2,True,False
+s53_081018n,s09_060313n,log reaction,False,False,False,,,
+s53_081018n,s09_060313n,90 s average,False,True,False,2,True,False
+s54_081226m,s09_060313n,log reaction,False,False,False,,,
+s54_081226m,s09_060313n,90 s average,False,False,False,,,
+s55_090930n,s09_060313n,log reaction,False,False,False,,,
+s55_090930n,s09_060313n,90 s average,False,False,False,,,
+s01_051017m,s11_060920_1n,log reaction,False,False,False,,,
+s01_051017m,s11_060920_1n,90 s average,False,True,False,5,True,False
+s02_050921m,s11_060920_1n,log reaction,False,True,False,1,False,False
+s02_050921m,s11_060920_1n,90 s average,False,True,False,5,True,False
+s04_051130m,s11_060920_1n,log reaction,False,False,False,,,
+s04_051130m,s11_060920_1n,90 s average,False,True,False,2,True,False
+s05_051120m,s11_060920_1n,log reaction,False,False,False,,,
+s05_051120m,s11_060920_1n,90 s average,False,True,False,2,True,False
+s06_051119m,s11_060920_1n,log reaction,False,False,False,,,
+s06_051119m,s11_060920_1n,90 s average,False,False,False,,,
+s09_060313n,s11_060920_1n,log reaction,False,True,True,0,False,True
+s09_060313n,s11_060920_1n,90 s average,False,True,False,1,True,False
+s11_060920_1n,s11_060920_1n,log reaction,True,True,False,0,True,True
+s11_060920_1n,s11_060920_1n,90 s average,True,True,False,3,True,True
+s12_060710_1m,s11_060920_1n,log reaction,False,False,False,,,
+s12_060710_1m,s11_060920_1n,90 s average,False,True,False,3,True,False
+s13_060213m,s11_060920_1n,log reaction,False,True,False,1,False,False
+s13_060213m,s11_060920_1n,90 s average,False,True,False,5,True,True
+s14_060319m,s11_060920_1n,log reaction,False,False,False,,,
+s14_060319m,s11_060920_1n,90 s average,False,True,False,4,True,True
+s22_080513m,s11_060920_1n,log reaction,False,False,False,,,
+s22_080513m,s11_060920_1n,90 s average,False,True,False,2,True,False
+s23_060711_1m,s11_060920_1n,log reaction,False,False,False,,,
+s23_060711_1m,s11_060920_1n,90 s average,False,False,False,,,
+s31_061020m,s11_060920_1n,log reaction,False,False,False,,,
+s31_061020m,s11_060920_1n,90 s average,False,False,True,,,
+s35_070115m,s11_060920_1n,log reaction,False,False,False,,,
+s35_070115m,s11_060920_1n,90 s average,False,False,False,,,
+s40_070124n,s11_060920_1n,log reaction,False,True,False,0,True,False
+s40_070124n,s11_060920_1n,90 s average,False,True,False,3,True,False
+s41_061225n,s11_060920_1n,log reaction,False,False,False,,,
+s41_061225n,s11_060920_1n,90 s average,False,True,False,2,True,False
+s42_061229n,s11_060920_1n,log reaction,False,False,False,,,
+s42_061229n,s11_060920_1n,90 s average,False,True,False,5,True,False
+s43_070202m,s11_060920_1n,log reaction,False,False,False,,,
+s43_070202m,s11_060920_1n,90 s average,False,False,False,,,
+s44_070126m,s11_060920_1n,log reaction,False,False,False,,,
+s44_070126m,s11_060920_1n,90 s average,False,True,False,2,False,False
+s45_070307n,s11_060920_1n,log reaction,False,False,False,,,
+s45_070307n,s11_060920_1n,90 s average,False,True,False,4,True,False
+s48_080501n,s11_060920_1n,log reaction,False,False,False,,,
+s48_080501n,s11_060920_1n,90 s average,False,True,False,5,True,False
+s49_080522n,s11_060920_1n,log reaction,False,False,False,,,
+s49_080522n,s11_060920_1n,90 s average,False,True,True,3,True,False
+s50_080725n,s11_060920_1n,log reaction,False,False,False,,,
+s50_080725n,s11_060920_1n,90 s average,False,False,False,,,
+s52_081017n,s11_060920_1n,log reaction,False,False,False,,,
+s52_081017n,s11_060920_1n,90 s average,False,True,False,5,True,False
+s53_081018n,s11_060920_1n,log reaction,False,False,False,,,
+s53_081018n,s11_060920_1n,90 s average,False,True,False,4,True,False
+s54_081226m,s11_060920_1n,log reaction,False,False,False,,,
+s54_081226m,s11_060920_1n,90 s average,False,True,False,4,True,True
+s55_090930n,s11_060920_1n,log reaction,False,False,False,,,
+s55_090930n,s11_060920_1n,90 s average,False,True,False,4,True,True
+s01_051017m,s12_060710_1m,log reaction,False,False,False,,,
+s01_051017m,s12_060710_1m,90 s average,False,True,False,5,True,False
+s02_050921m,s12_060710_1m,log reaction,False,False,False,,,
+s02_050921m,s12_060710_1m,90 s average,False,True,False,5,True,False
+s04_051130m,s12_060710_1m,log reaction,False,False,False,,,
+s04_051130m,s12_060710_1m,90 s average,False,True,False,4,True,False
+s05_051120m,s12_060710_1m,log reaction,False,False,False,,,
+s05_051120m,s12_060710_1m,90 s average,False,True,False,2,True,False
+s06_051119m,s12_060710_1m,log reaction,False,False,False,,,
+s06_051119m,s12_060710_1m,90 s average,False,True,False,3,True,False
+s09_060313n,s12_060710_1m,log reaction,False,False,False,,,
+s09_060313n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s11_060920_1n,s12_060710_1m,log reaction,False,False,False,,,
+s11_060920_1n,s12_060710_1m,90 s average,False,True,False,4,True,True
+s12_060710_1m,s12_060710_1m,log reaction,True,True,False,0,True,False
+s12_060710_1m,s12_060710_1m,90 s average,True,True,False,5,True,False
+s13_060213m,s12_060710_1m,log reaction,False,False,False,,,
+s13_060213m,s12_060710_1m,90 s average,False,True,False,4,True,False
+s14_060319m,s12_060710_1m,log reaction,False,False,False,,,
+s14_060319m,s12_060710_1m,90 s average,False,True,False,2,True,False
+s22_080513m,s12_060710_1m,log reaction,False,False,False,,,
+s22_080513m,s12_060710_1m,90 s average,False,True,False,5,True,False
+s23_060711_1m,s12_060710_1m,log reaction,False,False,True,,,
+s23_060711_1m,s12_060710_1m,90 s average,False,True,True,3,True,False
+s31_061020m,s12_060710_1m,log reaction,False,False,False,,,
+s31_061020m,s12_060710_1m,90 s average,False,True,False,4,True,False
+s35_070115m,s12_060710_1m,log reaction,False,False,False,,,
+s35_070115m,s12_060710_1m,90 s average,False,True,False,5,True,False
+s40_070124n,s12_060710_1m,log reaction,False,False,False,,,
+s40_070124n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s41_061225n,s12_060710_1m,log reaction,False,False,False,,,
+s41_061225n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s42_061229n,s12_060710_1m,log reaction,False,False,False,,,
+s42_061229n,s12_060710_1m,90 s average,False,True,False,3,True,True
+s43_070202m,s12_060710_1m,log reaction,False,False,False,,,
+s43_070202m,s12_060710_1m,90 s average,False,True,False,5,True,False
+s44_070126m,s12_060710_1m,log reaction,False,True,False,1,False,False
+s44_070126m,s12_060710_1m,90 s average,False,True,False,5,True,True
+s45_070307n,s12_060710_1m,log reaction,False,False,False,,,
+s45_070307n,s12_060710_1m,90 s average,False,True,False,3,False,False
+s48_080501n,s12_060710_1m,log reaction,False,False,False,,,
+s48_080501n,s12_060710_1m,90 s average,False,True,False,4,True,False
+s49_080522n,s12_060710_1m,log reaction,False,False,False,,,
+s49_080522n,s12_060710_1m,90 s average,False,True,False,4,True,True
+s50_080725n,s12_060710_1m,log reaction,False,False,False,,,
+s50_080725n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s52_081017n,s12_060710_1m,log reaction,False,False,False,,,
+s52_081017n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s53_081018n,s12_060710_1m,log reaction,False,True,False,0,True,False
+s53_081018n,s12_060710_1m,90 s average,False,False,False,,,
+s54_081226m,s12_060710_1m,log reaction,False,False,False,,,
+s54_081226m,s12_060710_1m,90 s average,False,True,False,1,True,False
+s55_090930n,s12_060710_1m,log reaction,False,False,False,,,
+s55_090930n,s12_060710_1m,90 s average,False,True,False,5,True,False
+s01_051017m,s13_060213m,log reaction,False,False,False,,,
+s01_051017m,s13_060213m,90 s average,False,True,False,0,False,False
+s02_050921m,s13_060213m,log reaction,False,False,False,,,
+s02_050921m,s13_060213m,90 s average,False,False,False,,,
+s04_051130m,s13_060213m,log reaction,False,False,False,,,
+s04_051130m,s13_060213m,90 s average,False,False,False,,,
+s05_051120m,s13_060213m,log reaction,False,False,False,,,
+s05_051120m,s13_060213m,90 s average,False,False,False,,,
+s06_051119m,s13_060213m,log reaction,False,False,False,,,
+s06_051119m,s13_060213m,90 s average,False,False,False,,,
+s09_060313n,s13_060213m,log reaction,False,False,True,,,
+s09_060313n,s13_060213m,90 s average,False,True,True,3,True,True
+s11_060920_1n,s13_060213m,log reaction,False,False,False,,,
+s11_060920_1n,s13_060213m,90 s average,False,True,False,3,True,False
+s12_060710_1m,s13_060213m,log reaction,False,False,False,,,
+s12_060710_1m,s13_060213m,90 s average,False,False,False,,,
+s13_060213m,s13_060213m,log reaction,True,False,False,,,
+s13_060213m,s13_060213m,90 s average,True,True,False,4,True,False
+s14_060319m,s13_060213m,log reaction,False,False,False,,,
+s14_060319m,s13_060213m,90 s average,False,True,False,2,True,True
+s22_080513m,s13_060213m,log reaction,False,True,False,0,False,True
+s22_080513m,s13_060213m,90 s average,False,False,False,,,
+s23_060711_1m,s13_060213m,log reaction,False,False,False,,,
+s23_060711_1m,s13_060213m,90 s average,False,False,False,,,
+s31_061020m,s13_060213m,log reaction,False,False,False,,,
+s31_061020m,s13_060213m,90 s average,False,False,False,,,
+s35_070115m,s13_060213m,log reaction,False,False,False,,,
+s35_070115m,s13_060213m,90 s average,False,False,False,,,
+s40_070124n,s13_060213m,log reaction,False,False,False,,,
+s40_070124n,s13_060213m,90 s average,False,False,False,,,
+s41_061225n,s13_060213m,log reaction,False,False,False,,,
+s41_061225n,s13_060213m,90 s average,False,False,False,,,
+s42_061229n,s13_060213m,log reaction,False,False,False,,,
+s42_061229n,s13_060213m,90 s average,False,False,False,,,
+s43_070202m,s13_060213m,log reaction,False,False,True,,,
+s43_070202m,s13_060213m,90 s average,False,False,True,,,
+s44_070126m,s13_060213m,log reaction,False,False,False,,,
+s44_070126m,s13_060213m,90 s average,False,True,False,4,True,False
+s45_070307n,s13_060213m,log reaction,False,False,False,,,
+s45_070307n,s13_060213m,90 s average,False,True,False,4,True,True
+s48_080501n,s13_060213m,log reaction,False,False,False,,,
+s48_080501n,s13_060213m,90 s average,False,True,False,4,True,False
+s49_080522n,s13_060213m,log reaction,False,False,False,,,
+s49_080522n,s13_060213m,90 s average,False,False,False,,,
+s50_080725n,s13_060213m,log reaction,False,False,False,,,
+s50_080725n,s13_060213m,90 s average,False,True,False,4,False,False
+s52_081017n,s13_060213m,log reaction,False,False,False,,,
+s52_081017n,s13_060213m,90 s average,False,True,False,2,True,False
+s53_081018n,s13_060213m,log reaction,False,False,False,,,
+s53_081018n,s13_060213m,90 s average,False,False,False,,,
+s54_081226m,s13_060213m,log reaction,False,False,False,,,
+s54_081226m,s13_060213m,90 s average,False,False,True,,,
+s55_090930n,s13_060213m,log reaction,False,True,False,1,False,True
+s55_090930n,s13_060213m,90 s average,False,False,False,,,
+s01_051017m,s14_060319m,log reaction,False,False,False,,,
+s01_051017m,s14_060319m,90 s average,False,True,False,2,False,False
+s02_050921m,s14_060319m,log reaction,False,False,False,,,
+s02_050921m,s14_060319m,90 s average,False,False,False,,,
+s04_051130m,s14_060319m,log reaction,False,False,False,,,
+s04_051130m,s14_060319m,90 s average,False,True,False,2,True,False
+s05_051120m,s14_060319m,log reaction,False,False,False,,,
+s05_051120m,s14_060319m,90 s average,False,False,False,,,
+s06_051119m,s14_060319m,log reaction,False,False,False,,,
+s06_051119m,s14_060319m,90 s average,False,True,False,4,False,False
+s09_060313n,s14_060319m,log reaction,False,False,False,,,
+s09_060313n,s14_060319m,90 s average,False,True,False,4,True,True
+s11_060920_1n,s14_060319m,log reaction,False,False,False,,,
+s11_060920_1n,s14_060319m,90 s average,False,False,False,,,
+s12_060710_1m,s14_060319m,log reaction,False,False,False,,,
+s12_060710_1m,s14_060319m,90 s average,False,False,False,,,
+s13_060213m,s14_060319m,log reaction,False,False,False,,,
+s13_060213m,s14_060319m,90 s average,False,True,False,2,False,False
+s14_060319m,s14_060319m,log reaction,True,False,False,,,
+s14_060319m,s14_060319m,90 s average,True,True,False,3,True,False
+s22_080513m,s14_060319m,log reaction,False,False,False,,,
+s22_080513m,s14_060319m,90 s average,False,True,False,2,True,False
+s23_060711_1m,s14_060319m,log reaction,False,False,False,,,
+s23_060711_1m,s14_060319m,90 s average,False,False,False,,,
+s31_061020m,s14_060319m,log reaction,False,False,False,,,
+s31_061020m,s14_060319m,90 s average,False,False,False,,,
+s35_070115m,s14_060319m,log reaction,False,False,False,,,
+s35_070115m,s14_060319m,90 s average,False,True,False,2,True,False
+s40_070124n,s14_060319m,log reaction,False,False,False,,,
+s40_070124n,s14_060319m,90 s average,False,False,False,,,
+s41_061225n,s14_060319m,log reaction,False,False,False,,,
+s41_061225n,s14_060319m,90 s average,False,True,False,1,True,False
+s42_061229n,s14_060319m,log reaction,False,False,False,,,
+s42_061229n,s14_060319m,90 s average,False,False,False,,,
+s43_070202m,s14_060319m,log reaction,False,False,False,,,
+s43_070202m,s14_060319m,90 s average,False,False,True,,,
+s44_070126m,s14_060319m,log reaction,False,False,False,,,
+s44_070126m,s14_060319m,90 s average,False,True,False,4,True,False
+s45_070307n,s14_060319m,log reaction,False,False,False,,,
+s45_070307n,s14_060319m,90 s average,False,False,True,,,
+s48_080501n,s14_060319m,log reaction,False,False,False,,,
+s48_080501n,s14_060319m,90 s average,False,True,False,4,True,False
+s49_080522n,s14_060319m,log reaction,False,False,False,,,
+s49_080522n,s14_060319m,90 s average,False,True,False,1,False,False
+s50_080725n,s14_060319m,log reaction,False,False,False,,,
+s50_080725n,s14_060319m,90 s average,False,True,False,2,True,True
+s52_081017n,s14_060319m,log reaction,False,False,False,,,
+s52_081017n,s14_060319m,90 s average,False,True,False,2,False,False
+s53_081018n,s14_060319m,log reaction,False,False,False,,,
+s53_081018n,s14_060319m,90 s average,False,False,False,,,
+s54_081226m,s14_060319m,log reaction,False,False,False,,,
+s54_081226m,s14_060319m,90 s average,False,False,False,,,
+s55_090930n,s14_060319m,log reaction,False,False,False,,,
+s55_090930n,s14_060319m,90 s average,False,True,False,0,False,False
+s01_051017m,s22_080513m,log reaction,False,False,False,,,
+s01_051017m,s22_080513m,90 s average,False,True,False,5,True,False
+s02_050921m,s22_080513m,log reaction,False,True,False,1,True,False
+s02_050921m,s22_080513m,90 s average,False,True,False,3,True,False
+s04_051130m,s22_080513m,log reaction,False,False,False,,,
+s04_051130m,s22_080513m,90 s average,False,True,False,1,True,False
+s05_051120m,s22_080513m,log reaction,False,False,False,,,
+s05_051120m,s22_080513m,90 s average,False,True,False,4,True,False
+s06_051119m,s22_080513m,log reaction,False,True,False,1,False,False
+s06_051119m,s22_080513m,90 s average,False,False,False,,,
+s09_060313n,s22_080513m,log reaction,False,True,False,1,True,False
+s09_060313n,s22_080513m,90 s average,False,True,False,4,True,False
+s11_060920_1n,s22_080513m,log reaction,False,False,False,,,
+s11_060920_1n,s22_080513m,90 s average,False,True,False,3,True,False
+s12_060710_1m,s22_080513m,log reaction,False,False,True,,,
+s12_060710_1m,s22_080513m,90 s average,False,True,False,3,True,False
+s13_060213m,s22_080513m,log reaction,False,False,False,,,
+s13_060213m,s22_080513m,90 s average,False,True,True,4,True,True
+s14_060319m,s22_080513m,log reaction,False,False,False,,,
+s14_060319m,s22_080513m,90 s average,False,True,False,2,True,False
+s22_080513m,s22_080513m,log reaction,True,True,False,0,True,True
+s22_080513m,s22_080513m,90 s average,True,True,False,1,True,False
+s23_060711_1m,s22_080513m,log reaction,False,False,False,,,
+s23_060711_1m,s22_080513m,90 s average,False,False,False,,,
+s31_061020m,s22_080513m,log reaction,False,False,False,,,
+s31_061020m,s22_080513m,90 s average,False,True,False,1,True,False
+s35_070115m,s22_080513m,log reaction,False,True,False,0,False,False
+s35_070115m,s22_080513m,90 s average,False,False,False,,,
+s40_070124n,s22_080513m,log reaction,False,False,False,,,
+s40_070124n,s22_080513m,90 s average,False,True,False,3,True,False
+s41_061225n,s22_080513m,log reaction,False,True,False,0,True,False
+s41_061225n,s22_080513m,90 s average,False,True,False,4,True,False
+s42_061229n,s22_080513m,log reaction,False,False,False,,,
+s42_061229n,s22_080513m,90 s average,False,True,False,5,False,False
+s43_070202m,s22_080513m,log reaction,False,True,False,1,True,False
+s43_070202m,s22_080513m,90 s average,False,True,False,1,True,False
+s44_070126m,s22_080513m,log reaction,False,True,False,2,True,False
+s44_070126m,s22_080513m,90 s average,False,True,False,0,True,False
+s45_070307n,s22_080513m,log reaction,False,False,False,,,
+s45_070307n,s22_080513m,90 s average,False,True,False,4,True,False
+s48_080501n,s22_080513m,log reaction,False,False,False,,,
+s48_080501n,s22_080513m,90 s average,False,True,False,4,False,False
+s49_080522n,s22_080513m,log reaction,False,False,False,,,
+s49_080522n,s22_080513m,90 s average,False,True,False,3,True,False
+s50_080725n,s22_080513m,log reaction,False,True,False,0,True,False
+s50_080725n,s22_080513m,90 s average,False,True,False,5,True,False
+s52_081017n,s22_080513m,log reaction,False,False,False,,,
+s52_081017n,s22_080513m,90 s average,False,True,False,2,True,False
+s53_081018n,s22_080513m,log reaction,False,True,False,0,False,False
+s53_081018n,s22_080513m,90 s average,False,True,False,3,False,False
+s54_081226m,s22_080513m,log reaction,False,False,False,,,
+s54_081226m,s22_080513m,90 s average,False,True,False,2,True,False
+s55_090930n,s22_080513m,log reaction,False,False,False,,,
+s55_090930n,s22_080513m,90 s average,False,True,False,5,True,False
+s01_051017m,s23_060711_1m,log reaction,False,False,False,,,
+s01_051017m,s23_060711_1m,90 s average,False,True,False,5,False,False
+s02_050921m,s23_060711_1m,log reaction,False,True,True,0,False,False
+s02_050921m,s23_060711_1m,90 s average,False,True,False,3,True,False
+s04_051130m,s23_060711_1m,log reaction,False,False,False,,,
+s04_051130m,s23_060711_1m,90 s average,False,True,False,2,False,False
+s05_051120m,s23_060711_1m,log reaction,False,False,False,,,
+s05_051120m,s23_060711_1m,90 s average,False,True,False,4,False,False
+s06_051119m,s23_060711_1m,log reaction,False,False,False,,,
+s06_051119m,s23_060711_1m,90 s average,False,True,False,3,True,True
+s09_060313n,s23_060711_1m,log reaction,False,False,False,,,
+s09_060313n,s23_060711_1m,90 s average,False,True,False,5,False,False
+s11_060920_1n,s23_060711_1m,log reaction,False,True,False,0,False,False
+s11_060920_1n,s23_060711_1m,90 s average,False,True,False,2,True,False
+s12_060710_1m,s23_060711_1m,log reaction,False,False,False,,,
+s12_060710_1m,s23_060711_1m,90 s average,False,True,False,4,True,False
+s13_060213m,s23_060711_1m,log reaction,False,False,False,,,
+s13_060213m,s23_060711_1m,90 s average,False,True,False,5,True,False
+s14_060319m,s23_060711_1m,log reaction,False,False,False,,,
+s14_060319m,s23_060711_1m,90 s average,False,True,False,4,True,False
+s22_080513m,s23_060711_1m,log reaction,False,True,True,1,True,False
+s22_080513m,s23_060711_1m,90 s average,False,True,False,2,True,False
+s23_060711_1m,s23_060711_1m,log reaction,True,True,True,0,True,True
+s23_060711_1m,s23_060711_1m,90 s average,True,True,False,0,True,True
+s31_061020m,s23_060711_1m,log reaction,False,False,False,,,
+s31_061020m,s23_060711_1m,90 s average,False,False,False,,,
+s35_070115m,s23_060711_1m,log reaction,False,True,False,0,True,True
+s35_070115m,s23_060711_1m,90 s average,False,True,False,4,True,False
+s40_070124n,s23_060711_1m,log reaction,False,False,False,,,
+s40_070124n,s23_060711_1m,90 s average,False,True,False,3,True,True
+s41_061225n,s23_060711_1m,log reaction,False,False,False,,,
+s41_061225n,s23_060711_1m,90 s average,False,False,False,,,
+s42_061229n,s23_060711_1m,log reaction,False,True,False,1,True,True
+s42_061229n,s23_060711_1m,90 s average,False,True,False,2,True,False
+s43_070202m,s23_060711_1m,log reaction,False,False,False,,,
+s43_070202m,s23_060711_1m,90 s average,False,True,False,4,True,False
+s44_070126m,s23_060711_1m,log reaction,False,False,False,,,
+s44_070126m,s23_060711_1m,90 s average,False,False,False,,,
+s45_070307n,s23_060711_1m,log reaction,False,False,False,,,
+s45_070307n,s23_060711_1m,90 s average,False,False,False,,,
+s48_080501n,s23_060711_1m,log reaction,False,False,False,,,
+s48_080501n,s23_060711_1m,90 s average,False,True,False,5,True,False
+s49_080522n,s23_060711_1m,log reaction,False,False,False,,,
+s49_080522n,s23_060711_1m,90 s average,False,True,False,4,True,False
+s50_080725n,s23_060711_1m,log reaction,False,False,False,,,
+s50_080725n,s23_060711_1m,90 s average,False,True,False,4,True,False
+s52_081017n,s23_060711_1m,log reaction,False,False,False,,,
+s52_081017n,s23_060711_1m,90 s average,False,True,False,2,True,False
+s53_081018n,s23_060711_1m,log reaction,False,False,False,,,
+s53_081018n,s23_060711_1m,90 s average,False,True,False,5,True,False
+s54_081226m,s23_060711_1m,log reaction,False,False,False,,,
+s54_081226m,s23_060711_1m,90 s average,False,True,False,3,True,False
+s55_090930n,s23_060711_1m,log reaction,False,False,False,,,
+s55_090930n,s23_060711_1m,90 s average,False,True,False,2,False,False
+s01_051017m,s31_061020m,log reaction,False,False,False,,,
+s01_051017m,s31_061020m,90 s average,False,True,True,5,True,True
+s02_050921m,s31_061020m,log reaction,False,False,False,,,
+s02_050921m,s31_061020m,90 s average,False,True,True,5,True,True
+s04_051130m,s31_061020m,log reaction,False,False,True,,,
+s04_051130m,s31_061020m,90 s average,False,True,False,4,True,True
+s05_051120m,s31_061020m,log reaction,False,False,False,,,
+s05_051120m,s31_061020m,90 s average,False,True,False,4,False,True
+s06_051119m,s31_061020m,log reaction,False,False,False,,,
+s06_051119m,s31_061020m,90 s average,False,True,False,4,True,False
+s09_060313n,s31_061020m,log reaction,False,False,False,,,
+s09_060313n,s31_061020m,90 s average,False,False,False,,,
+s11_060920_1n,s31_061020m,log reaction,False,False,False,,,
+s11_060920_1n,s31_061020m,90 s average,False,True,False,5,True,False
+s12_060710_1m,s31_061020m,log reaction,False,False,False,,,
+s12_060710_1m,s31_061020m,90 s average,False,True,False,5,True,True
+s13_060213m,s31_061020m,log reaction,False,True,False,1,True,False
+s13_060213m,s31_061020m,90 s average,False,True,False,5,True,False
+s14_060319m,s31_061020m,log reaction,False,False,False,,,
+s14_060319m,s31_061020m,90 s average,False,False,False,,,
+s22_080513m,s31_061020m,log reaction,False,False,False,,,
+s22_080513m,s31_061020m,90 s average,False,True,False,5,True,False
+s23_060711_1m,s31_061020m,log reaction,False,False,False,,,
+s23_060711_1m,s31_061020m,90 s average,False,True,False,2,True,False
+s31_061020m,s31_061020m,log reaction,True,True,False,0,True,True
+s31_061020m,s31_061020m,90 s average,True,True,False,3,True,False
+s35_070115m,s31_061020m,log reaction,False,False,False,,,
+s35_070115m,s31_061020m,90 s average,False,True,False,2,True,False
+s40_070124n,s31_061020m,log reaction,False,False,False,,,
+s40_070124n,s31_061020m,90 s average,False,True,False,1,True,False
+s41_061225n,s31_061020m,log reaction,False,False,True,,,
+s41_061225n,s31_061020m,90 s average,False,True,False,5,False,False
+s42_061229n,s31_061020m,log reaction,False,False,False,,,
+s42_061229n,s31_061020m,90 s average,False,True,False,5,True,False
+s43_070202m,s31_061020m,log reaction,False,True,False,0,True,False
+s43_070202m,s31_061020m,90 s average,False,True,False,4,True,False
+s44_070126m,s31_061020m,log reaction,False,False,False,,,
+s44_070126m,s31_061020m,90 s average,False,True,False,5,True,True
+s45_070307n,s31_061020m,log reaction,False,False,False,,,
+s45_070307n,s31_061020m,90 s average,False,True,False,2,True,True
+s48_080501n,s31_061020m,log reaction,False,False,False,,,
+s48_080501n,s31_061020m,90 s average,False,True,False,5,True,False
+s49_080522n,s31_061020m,log reaction,False,True,False,2,True,False
+s49_080522n,s31_061020m,90 s average,False,True,False,5,True,False
+s50_080725n,s31_061020m,log reaction,False,True,False,1,True,False
+s50_080725n,s31_061020m,90 s average,False,True,False,5,True,False
+s52_081017n,s31_061020m,log reaction,False,True,True,1,True,False
+s52_081017n,s31_061020m,90 s average,False,True,False,5,True,True
+s53_081018n,s31_061020m,log reaction,False,False,False,,,
+s53_081018n,s31_061020m,90 s average,False,True,False,4,True,False
+s54_081226m,s31_061020m,log reaction,False,True,False,1,True,False
+s54_081226m,s31_061020m,90 s average,False,True,False,4,True,False
+s55_090930n,s31_061020m,log reaction,False,False,False,,,
+s55_090930n,s31_061020m,90 s average,False,True,False,3,False,False
+s01_051017m,s35_070115m,log reaction,False,False,False,,,
+s01_051017m,s35_070115m,90 s average,False,True,False,4,True,False
+s02_050921m,s35_070115m,log reaction,False,False,False,,,
+s02_050921m,s35_070115m,90 s average,False,True,False,1,True,True
+s04_051130m,s35_070115m,log reaction,False,False,False,,,
+s04_051130m,s35_070115m,90 s average,False,False,False,,,
+s05_051120m,s35_070115m,log reaction,False,False,False,,,
+s05_051120m,s35_070115m,90 s average,False,False,False,,,
+s06_051119m,s35_070115m,log reaction,False,False,False,,,
+s06_051119m,s35_070115m,90 s average,False,False,False,,,
+s09_060313n,s35_070115m,log reaction,False,False,False,,,
+s09_060313n,s35_070115m,90 s average,False,True,False,2,True,True
+s11_060920_1n,s35_070115m,log reaction,False,False,False,,,
+s11_060920_1n,s35_070115m,90 s average,False,True,False,3,False,False
+s12_060710_1m,s35_070115m,log reaction,False,False,False,,,
+s12_060710_1m,s35_070115m,90 s average,False,True,False,3,True,False
+s13_060213m,s35_070115m,log reaction,False,False,False,,,
+s13_060213m,s35_070115m,90 s average,False,True,False,5,True,True
+s14_060319m,s35_070115m,log reaction,False,False,False,,,
+s14_060319m,s35_070115m,90 s average,False,False,False,,,
+s22_080513m,s35_070115m,log reaction,False,False,False,,,
+s22_080513m,s35_070115m,90 s average,False,False,False,,,
+s23_060711_1m,s35_070115m,log reaction,False,False,False,,,
+s23_060711_1m,s35_070115m,90 s average,False,False,False,,,
+s31_061020m,s35_070115m,log reaction,False,False,False,,,
+s31_061020m,s35_070115m,90 s average,False,True,False,3,True,False
+s35_070115m,s35_070115m,log reaction,True,True,False,1,True,True
+s35_070115m,s35_070115m,90 s average,True,True,False,5,True,True
+s40_070124n,s35_070115m,log reaction,False,True,False,1,False,False
+s40_070124n,s35_070115m,90 s average,False,True,False,3,True,False
+s41_061225n,s35_070115m,log reaction,False,True,False,3,False,False
+s41_061225n,s35_070115m,90 s average,False,True,True,5,True,False
+s42_061229n,s35_070115m,log reaction,False,False,False,,,
+s42_061229n,s35_070115m,90 s average,False,False,False,,,
+s43_070202m,s35_070115m,log reaction,False,False,False,,,
+s43_070202m,s35_070115m,90 s average,False,True,False,5,True,False
+s44_070126m,s35_070115m,log reaction,False,True,False,3,True,False
+s44_070126m,s35_070115m,90 s average,False,True,True,5,True,False
+s45_070307n,s35_070115m,log reaction,False,False,False,,,
+s45_070307n,s35_070115m,90 s average,False,True,False,5,True,False
+s48_080501n,s35_070115m,log reaction,False,False,False,,,
+s48_080501n,s35_070115m,90 s average,False,False,False,,,
+s49_080522n,s35_070115m,log reaction,False,False,True,,,
+s49_080522n,s35_070115m,90 s average,False,False,False,,,
+s50_080725n,s35_070115m,log reaction,False,False,True,,,
+s50_080725n,s35_070115m,90 s average,False,True,False,4,False,False
+s52_081017n,s35_070115m,log reaction,False,True,False,0,False,False
+s52_081017n,s35_070115m,90 s average,False,False,False,,,
+s53_081018n,s35_070115m,log reaction,False,False,False,,,
+s53_081018n,s35_070115m,90 s average,False,True,False,1,True,False
+s54_081226m,s35_070115m,log reaction,False,False,False,,,
+s54_081226m,s35_070115m,90 s average,False,False,False,,,
+s55_090930n,s35_070115m,log reaction,False,True,False,1,True,False
+s55_090930n,s35_070115m,90 s average,False,True,False,3,True,False
+s01_051017m,s40_070124n,log reaction,False,False,False,,,
+s01_051017m,s40_070124n,90 s average,False,True,False,3,True,False
+s02_050921m,s40_070124n,log reaction,False,True,False,0,True,False
+s02_050921m,s40_070124n,90 s average,False,True,False,5,True,False
+s04_051130m,s40_070124n,log reaction,False,False,False,,,
+s04_051130m,s40_070124n,90 s average,False,True,False,2,True,True
+s05_051120m,s40_070124n,log reaction,False,False,False,,,
+s05_051120m,s40_070124n,90 s average,False,True,False,2,True,True
+s06_051119m,s40_070124n,log reaction,False,False,False,,,
+s06_051119m,s40_070124n,90 s average,False,True,False,2,False,False
+s09_060313n,s40_070124n,log reaction,False,False,False,,,
+s09_060313n,s40_070124n,90 s average,False,True,False,5,True,False
+s11_060920_1n,s40_070124n,log reaction,False,False,False,,,
+s11_060920_1n,s40_070124n,90 s average,False,True,False,3,True,False
+s12_060710_1m,s40_070124n,log reaction,False,False,False,,,
+s12_060710_1m,s40_070124n,90 s average,False,True,False,3,True,False
+s13_060213m,s40_070124n,log reaction,False,False,False,,,
+s13_060213m,s40_070124n,90 s average,False,True,False,4,True,False
+s14_060319m,s40_070124n,log reaction,False,True,False,0,True,False
+s14_060319m,s40_070124n,90 s average,False,True,False,4,True,False
+s22_080513m,s40_070124n,log reaction,False,False,False,,,
+s22_080513m,s40_070124n,90 s average,False,True,False,4,True,False
+s23_060711_1m,s40_070124n,log reaction,False,True,False,0,False,False
+s23_060711_1m,s40_070124n,90 s average,False,True,False,0,True,False
+s31_061020m,s40_070124n,log reaction,False,False,False,,,
+s31_061020m,s40_070124n,90 s average,False,False,False,,,
+s35_070115m,s40_070124n,log reaction,False,True,False,1,True,False
+s35_070115m,s40_070124n,90 s average,False,True,False,5,True,False
+s40_070124n,s40_070124n,log reaction,True,True,False,0,True,True
+s40_070124n,s40_070124n,90 s average,True,True,False,2,True,True
+s41_061225n,s40_070124n,log reaction,False,False,False,,,
+s41_061225n,s40_070124n,90 s average,False,True,False,4,True,False
+s42_061229n,s40_070124n,log reaction,False,False,False,,,
+s42_061229n,s40_070124n,90 s average,False,True,False,2,True,True
+s43_070202m,s40_070124n,log reaction,False,False,False,,,
+s43_070202m,s40_070124n,90 s average,False,True,False,3,False,False
+s44_070126m,s40_070124n,log reaction,False,False,False,,,
+s44_070126m,s40_070124n,90 s average,False,True,True,5,True,True
+s45_070307n,s40_070124n,log reaction,False,False,False,,,
+s45_070307n,s40_070124n,90 s average,False,True,False,4,True,True
+s48_080501n,s40_070124n,log reaction,False,False,False,,,
+s48_080501n,s40_070124n,90 s average,False,True,False,4,True,False
+s49_080522n,s40_070124n,log reaction,False,False,False,,,
+s49_080522n,s40_070124n,90 s average,False,True,False,4,True,False
+s50_080725n,s40_070124n,log reaction,False,False,False,,,
+s50_080725n,s40_070124n,90 s average,False,True,False,5,True,False
+s52_081017n,s40_070124n,log reaction,False,False,False,,,
+s52_081017n,s40_070124n,90 s average,False,False,False,,,
+s53_081018n,s40_070124n,log reaction,False,True,False,1,False,False
+s53_081018n,s40_070124n,90 s average,False,True,False,3,True,False
+s54_081226m,s40_070124n,log reaction,False,False,False,,,
+s54_081226m,s40_070124n,90 s average,False,True,False,3,True,False
+s55_090930n,s40_070124n,log reaction,False,True,False,0,True,True
+s55_090930n,s40_070124n,90 s average,False,True,False,3,True,True
+s01_051017m,s41_061225n,log reaction,False,False,True,,,
+s01_051017m,s41_061225n,90 s average,False,True,False,5,True,False
+s02_050921m,s41_061225n,log reaction,False,True,False,1,True,False
+s02_050921m,s41_061225n,90 s average,False,True,False,5,True,False
+s04_051130m,s41_061225n,log reaction,False,False,False,,,
+s04_051130m,s41_061225n,90 s average,False,True,False,4,False,False
+s05_051120m,s41_061225n,log reaction,False,False,False,,,
+s05_051120m,s41_061225n,90 s average,False,False,False,,,
+s06_051119m,s41_061225n,log reaction,False,True,False,2,False,False
+s06_051119m,s41_061225n,90 s average,False,True,False,5,True,False
+s09_060313n,s41_061225n,log reaction,False,True,False,0,False,False
+s09_060313n,s41_061225n,90 s average,False,True,False,5,True,True
+s11_060920_1n,s41_061225n,log reaction,False,False,False,,,
+s11_060920_1n,s41_061225n,90 s average,False,True,False,4,True,False
+s12_060710_1m,s41_061225n,log reaction,False,False,False,,,
+s12_060710_1m,s41_061225n,90 s average,False,True,False,5,True,False
+s13_060213m,s41_061225n,log reaction,False,True,False,3,True,False
+s13_060213m,s41_061225n,90 s average,False,True,False,5,True,False
+s14_060319m,s41_061225n,log reaction,False,False,False,,,
+s14_060319m,s41_061225n,90 s average,False,True,False,5,True,False
+s22_080513m,s41_061225n,log reaction,False,True,False,0,True,False
+s22_080513m,s41_061225n,90 s average,False,True,False,5,True,False
+s23_060711_1m,s41_061225n,log reaction,False,False,False,,,
+s23_060711_1m,s41_061225n,90 s average,False,True,True,4,True,False
+s31_061020m,s41_061225n,log reaction,False,False,False,,,
+s31_061020m,s41_061225n,90 s average,False,False,False,,,
+s35_070115m,s41_061225n,log reaction,False,False,False,,,
+s35_070115m,s41_061225n,90 s average,False,True,False,5,True,True
+s40_070124n,s41_061225n,log reaction,False,True,False,1,False,False
+s40_070124n,s41_061225n,90 s average,False,True,False,4,True,False
+s41_061225n,s41_061225n,log reaction,True,True,False,2,True,True
+s41_061225n,s41_061225n,90 s average,True,True,False,5,True,True
+s42_061229n,s41_061225n,log reaction,False,True,False,1,True,False
+s42_061229n,s41_061225n,90 s average,False,True,False,4,False,False
+s43_070202m,s41_061225n,log reaction,False,False,False,,,
+s43_070202m,s41_061225n,90 s average,False,True,False,5,True,True
+s44_070126m,s41_061225n,log reaction,False,False,False,,,
+s44_070126m,s41_061225n,90 s average,False,True,False,5,True,False
+s45_070307n,s41_061225n,log reaction,False,True,False,2,True,False
+s45_070307n,s41_061225n,90 s average,False,True,True,5,True,True
+s48_080501n,s41_061225n,log reaction,False,True,False,2,False,False
+s48_080501n,s41_061225n,90 s average,False,True,False,5,True,False
+s49_080522n,s41_061225n,log reaction,False,False,False,,,
+s49_080522n,s41_061225n,90 s average,False,True,False,5,True,False
+s50_080725n,s41_061225n,log reaction,False,False,False,,,
+s50_080725n,s41_061225n,90 s average,False,True,False,5,True,False
+s52_081017n,s41_061225n,log reaction,False,False,False,,,
+s52_081017n,s41_061225n,90 s average,False,True,False,4,True,False
+s53_081018n,s41_061225n,log reaction,False,True,False,1,False,False
+s53_081018n,s41_061225n,90 s average,False,True,False,5,True,False
+s54_081226m,s41_061225n,log reaction,False,False,False,,,
+s54_081226m,s41_061225n,90 s average,False,False,False,,,
+s55_090930n,s41_061225n,log reaction,False,False,False,,,
+s55_090930n,s41_061225n,90 s average,False,True,False,4,True,False
+s01_051017m,s42_061229n,log reaction,False,True,False,1,True,False
+s01_051017m,s42_061229n,90 s average,False,True,False,4,True,True
+s02_050921m,s42_061229n,log reaction,False,False,False,,,
+s02_050921m,s42_061229n,90 s average,False,True,False,2,True,False
+s04_051130m,s42_061229n,log reaction,False,False,False,,,
+s04_051130m,s42_061229n,90 s average,False,True,False,3,True,True
+s05_051120m,s42_061229n,log reaction,False,False,False,,,
+s05_051120m,s42_061229n,90 s average,False,True,False,2,True,True
+s06_051119m,s42_061229n,log reaction,False,False,False,,,
+s06_051119m,s42_061229n,90 s average,False,True,False,4,True,False
+s09_060313n,s42_061229n,log reaction,False,False,False,,,
+s09_060313n,s42_061229n,90 s average,False,False,False,,,
+s11_060920_1n,s42_061229n,log reaction,False,False,False,,,
+s11_060920_1n,s42_061229n,90 s average,False,True,False,3,True,True
+s12_060710_1m,s42_061229n,log reaction,False,False,False,,,
+s12_060710_1m,s42_061229n,90 s average,False,True,False,3,True,False
+s13_060213m,s42_061229n,log reaction,False,False,False,,,
+s13_060213m,s42_061229n,90 s average,False,True,False,5,True,False
+s14_060319m,s42_061229n,log reaction,False,False,False,,,
+s14_060319m,s42_061229n,90 s average,False,True,False,5,True,True
+s22_080513m,s42_061229n,log reaction,False,False,False,,,
+s22_080513m,s42_061229n,90 s average,False,True,False,4,True,False
+s23_060711_1m,s42_061229n,log reaction,False,False,False,,,
+s23_060711_1m,s42_061229n,90 s average,False,False,False,,,
+s31_061020m,s42_061229n,log reaction,False,False,False,,,
+s31_061020m,s42_061229n,90 s average,False,False,False,,,
+s35_070115m,s42_061229n,log reaction,False,False,False,,,
+s35_070115m,s42_061229n,90 s average,False,False,False,,,
+s40_070124n,s42_061229n,log reaction,False,False,False,,,
+s40_070124n,s42_061229n,90 s average,False,True,False,2,True,False
+s41_061225n,s42_061229n,log reaction,False,False,False,,,
+s41_061225n,s42_061229n,90 s average,False,True,False,1,True,False
+s42_061229n,s42_061229n,log reaction,True,True,False,0,True,True
+s42_061229n,s42_061229n,90 s average,True,True,False,3,True,True
+s43_070202m,s42_061229n,log reaction,False,False,False,,,
+s43_070202m,s42_061229n,90 s average,False,True,True,4,True,False
+s44_070126m,s42_061229n,log reaction,False,False,False,,,
+s44_070126m,s42_061229n,90 s average,False,True,False,3,True,False
+s45_070307n,s42_061229n,log reaction,False,False,False,,,
+s45_070307n,s42_061229n,90 s average,False,False,False,,,
+s48_080501n,s42_061229n,log reaction,False,False,False,,,
+s48_080501n,s42_061229n,90 s average,False,True,False,5,True,False
+s49_080522n,s42_061229n,log reaction,False,False,False,,,
+s49_080522n,s42_061229n,90 s average,False,True,False,3,True,False
+s50_080725n,s42_061229n,log reaction,False,False,False,,,
+s50_080725n,s42_061229n,90 s average,False,True,False,3,True,False
+s52_081017n,s42_061229n,log reaction,False,False,False,,,
+s52_081017n,s42_061229n,90 s average,False,True,False,5,True,False
+s53_081018n,s42_061229n,log reaction,False,False,False,,,
+s53_081018n,s42_061229n,90 s average,False,False,True,,,
+s54_081226m,s42_061229n,log reaction,False,False,False,,,
+s54_081226m,s42_061229n,90 s average,False,True,False,1,False,False
+s55_090930n,s42_061229n,log reaction,False,False,False,,,
+s55_090930n,s42_061229n,90 s average,False,True,False,3,True,True
+s01_051017m,s43_070202m,log reaction,False,False,False,,,
+s01_051017m,s43_070202m,90 s average,False,False,False,,,
+s02_050921m,s43_070202m,log reaction,False,False,False,,,
+s02_050921m,s43_070202m,90 s average,False,True,False,5,True,False
+s04_051130m,s43_070202m,log reaction,False,False,False,,,
+s04_051130m,s43_070202m,90 s average,False,True,False,5,True,False
+s05_051120m,s43_070202m,log reaction,False,False,False,,,
+s05_051120m,s43_070202m,90 s average,False,True,False,5,True,False
+s06_051119m,s43_070202m,log reaction,False,True,True,2,True,True
+s06_051119m,s43_070202m,90 s average,False,True,False,5,True,False
+s09_060313n,s43_070202m,log reaction,False,True,False,3,False,True
+s09_060313n,s43_070202m,90 s average,False,True,False,5,True,True
+s11_060920_1n,s43_070202m,log reaction,False,True,False,3,True,False
+s11_060920_1n,s43_070202m,90 s average,False,True,False,4,True,False
+s12_060710_1m,s43_070202m,log reaction,False,False,False,,,
+s12_060710_1m,s43_070202m,90 s average,False,True,False,5,True,False
+s13_060213m,s43_070202m,log reaction,False,True,False,5,True,False
+s13_060213m,s43_070202m,90 s average,False,True,False,5,True,False
+s14_060319m,s43_070202m,log reaction,False,True,False,1,True,True
+s14_060319m,s43_070202m,90 s average,False,True,False,4,True,True
+s22_080513m,s43_070202m,log reaction,False,True,False,3,True,False
+s22_080513m,s43_070202m,90 s average,False,True,False,5,True,False
+s23_060711_1m,s43_070202m,log reaction,False,False,False,,,
+s23_060711_1m,s43_070202m,90 s average,False,True,True,5,True,False
+s31_061020m,s43_070202m,log reaction,False,True,False,3,True,False
+s31_061020m,s43_070202m,90 s average,False,True,False,4,True,True
+s35_070115m,s43_070202m,log reaction,False,True,False,5,True,False
+s35_070115m,s43_070202m,90 s average,False,True,False,5,True,False
+s40_070124n,s43_070202m,log reaction,False,True,True,2,True,False
+s40_070124n,s43_070202m,90 s average,False,True,False,5,True,False
+s41_061225n,s43_070202m,log reaction,False,False,True,,,
+s41_061225n,s43_070202m,90 s average,False,True,False,5,True,False
+s42_061229n,s43_070202m,log reaction,False,False,False,,,
+s42_061229n,s43_070202m,90 s average,False,False,False,,,
+s43_070202m,s43_070202m,log reaction,True,True,False,3,True,True
+s43_070202m,s43_070202m,90 s average,True,True,False,3,True,True
+s44_070126m,s43_070202m,log reaction,False,True,False,3,True,False
+s44_070126m,s43_070202m,90 s average,False,True,False,5,True,True
+s45_070307n,s43_070202m,log reaction,False,True,False,4,True,False
+s45_070307n,s43_070202m,90 s average,False,True,False,4,True,False
+s48_080501n,s43_070202m,log reaction,False,True,False,1,True,False
+s48_080501n,s43_070202m,90 s average,False,True,False,5,True,True
+s49_080522n,s43_070202m,log reaction,False,True,False,2,True,False
+s49_080522n,s43_070202m,90 s average,False,True,False,5,True,False
+s50_080725n,s43_070202m,log reaction,False,True,False,3,True,True
+s50_080725n,s43_070202m,90 s average,False,True,False,5,True,False
+s52_081017n,s43_070202m,log reaction,False,True,False,2,False,False
+s52_081017n,s43_070202m,90 s average,False,True,False,4,True,False
+s53_081018n,s43_070202m,log reaction,False,False,False,,,
+s53_081018n,s43_070202m,90 s average,False,True,False,5,True,False
+s54_081226m,s43_070202m,log reaction,False,True,False,0,False,False
+s54_081226m,s43_070202m,90 s average,False,True,False,2,True,False
+s55_090930n,s43_070202m,log reaction,False,False,False,,,
+s55_090930n,s43_070202m,90 s average,False,False,False,,,
+s01_051017m,s44_070126m,log reaction,False,False,False,,,
+s01_051017m,s44_070126m,90 s average,False,False,False,,,
+s02_050921m,s44_070126m,log reaction,False,True,False,3,True,True
+s02_050921m,s44_070126m,90 s average,False,True,False,5,True,True
+s04_051130m,s44_070126m,log reaction,False,False,False,,,
+s04_051130m,s44_070126m,90 s average,False,True,False,5,True,False
+s05_051120m,s44_070126m,log reaction,False,False,False,,,
+s05_051120m,s44_070126m,90 s average,False,True,True,2,True,False
+s06_051119m,s44_070126m,log reaction,False,False,False,,,
+s06_051119m,s44_070126m,90 s average,False,True,True,4,True,False
+s09_060313n,s44_070126m,log reaction,False,False,False,,,
+s09_060313n,s44_070126m,90 s average,False,True,False,4,False,False
+s11_060920_1n,s44_070126m,log reaction,False,False,False,,,
+s11_060920_1n,s44_070126m,90 s average,False,False,False,,,
+s12_060710_1m,s44_070126m,log reaction,False,False,False,,,
+s12_060710_1m,s44_070126m,90 s average,False,True,False,5,True,True
+s13_060213m,s44_070126m,log reaction,False,False,False,,,
+s13_060213m,s44_070126m,90 s average,False,True,False,5,False,False
+s14_060319m,s44_070126m,log reaction,False,True,False,4,True,False
+s14_060319m,s44_070126m,90 s average,False,True,False,4,True,False
+s22_080513m,s44_070126m,log reaction,False,False,False,,,
+s22_080513m,s44_070126m,90 s average,False,True,False,5,True,False
+s23_060711_1m,s44_070126m,log reaction,False,False,False,,,
+s23_060711_1m,s44_070126m,90 s average,False,True,False,5,False,False
+s31_061020m,s44_070126m,log reaction,False,False,False,,,
+s31_061020m,s44_070126m,90 s average,False,True,False,4,True,True
+s35_070115m,s44_070126m,log reaction,False,True,False,0,True,False
+s35_070115m,s44_070126m,90 s average,False,True,False,5,True,False
+s40_070124n,s44_070126m,log reaction,False,True,False,2,True,False
+s40_070124n,s44_070126m,90 s average,False,True,False,5,True,True
+s41_061225n,s44_070126m,log reaction,False,False,False,,,
+s41_061225n,s44_070126m,90 s average,False,True,False,5,True,True
+s42_061229n,s44_070126m,log reaction,False,False,False,,,
+s42_061229n,s44_070126m,90 s average,False,False,False,,,
+s43_070202m,s44_070126m,log reaction,False,False,False,,,
+s43_070202m,s44_070126m,90 s average,False,True,False,5,True,True
+s44_070126m,s44_070126m,log reaction,True,True,False,5,True,True
+s44_070126m,s44_070126m,90 s average,True,True,False,5,True,True
+s45_070307n,s44_070126m,log reaction,False,True,False,3,False,False
+s45_070307n,s44_070126m,90 s average,False,True,False,5,True,True
+s48_080501n,s44_070126m,log reaction,False,True,False,2,True,True
+s48_080501n,s44_070126m,90 s average,False,True,False,5,True,True
+s49_080522n,s44_070126m,log reaction,False,True,False,1,True,False
+s49_080522n,s44_070126m,90 s average,False,True,False,3,True,False
+s50_080725n,s44_070126m,log reaction,False,False,False,,,
+s50_080725n,s44_070126m,90 s average,False,True,False,5,True,False
+s52_081017n,s44_070126m,log reaction,False,False,False,,,
+s52_081017n,s44_070126m,90 s average,False,False,False,,,
+s53_081018n,s44_070126m,log reaction,False,True,False,2,False,False
+s53_081018n,s44_070126m,90 s average,False,True,False,4,True,False
+s54_081226m,s44_070126m,log reaction,False,False,False,,,
+s54_081226m,s44_070126m,90 s average,False,True,False,5,True,False
+s55_090930n,s44_070126m,log reaction,False,False,False,,,
+s55_090930n,s44_070126m,90 s average,False,True,False,3,False,False
+s01_051017m,s45_070307n,log reaction,False,False,False,,,
+s01_051017m,s45_070307n,90 s average,False,True,False,5,False,False
+s02_050921m,s45_070307n,log reaction,False,True,False,5,True,False
+s02_050921m,s45_070307n,90 s average,False,True,False,5,True,False
+s04_051130m,s45_070307n,log reaction,False,False,False,,,
+s04_051130m,s45_070307n,90 s average,False,True,False,4,True,False
+s05_051120m,s45_070307n,log reaction,False,False,False,,,
+s05_051120m,s45_070307n,90 s average,False,True,False,2,True,False
+s06_051119m,s45_070307n,log reaction,False,True,False,4,True,True
+s06_051119m,s45_070307n,90 s average,False,True,False,5,True,True
+s09_060313n,s45_070307n,log reaction,False,True,False,4,True,False
+s09_060313n,s45_070307n,90 s average,False,True,False,5,True,True
+s11_060920_1n,s45_070307n,log reaction,False,True,False,4,True,False
+s11_060920_1n,s45_070307n,90 s average,False,True,False,4,True,False
+s12_060710_1m,s45_070307n,log reaction,False,True,False,5,True,False
+s12_060710_1m,s45_070307n,90 s average,False,True,False,5,True,False
+s13_060213m,s45_070307n,log reaction,False,True,False,5,True,False
+s13_060213m,s45_070307n,90 s average,False,True,False,5,True,False
+s14_060319m,s45_070307n,log reaction,False,False,False,,,
+s14_060319m,s45_070307n,90 s average,False,True,False,4,True,False
+s22_080513m,s45_070307n,log reaction,False,True,False,5,True,False
+s22_080513m,s45_070307n,90 s average,False,True,False,5,True,False
+s23_060711_1m,s45_070307n,log reaction,False,True,False,0,True,False
+s23_060711_1m,s45_070307n,90 s average,False,True,False,5,True,True
+s31_061020m,s45_070307n,log reaction,False,True,False,1,True,False
+s31_061020m,s45_070307n,90 s average,False,True,False,1,True,True
+s35_070115m,s45_070307n,log reaction,False,True,False,4,True,False
+s35_070115m,s45_070307n,90 s average,False,True,False,5,True,False
+s40_070124n,s45_070307n,log reaction,False,True,False,4,True,False
+s40_070124n,s45_070307n,90 s average,False,True,False,5,True,False
+s41_061225n,s45_070307n,log reaction,False,True,True,5,True,False
+s41_061225n,s45_070307n,90 s average,False,True,False,5,True,False
+s42_061229n,s45_070307n,log reaction,False,True,False,3,True,False
+s42_061229n,s45_070307n,90 s average,False,True,False,5,True,False
+s43_070202m,s45_070307n,log reaction,False,True,True,5,True,False
+s43_070202m,s45_070307n,90 s average,False,True,True,5,True,False
+s44_070126m,s45_070307n,log reaction,False,True,False,5,True,False
+s44_070126m,s45_070307n,90 s average,False,True,False,5,True,True
+s45_070307n,s45_070307n,log reaction,True,True,False,5,True,False
+s45_070307n,s45_070307n,90 s average,True,True,False,5,True,False
+s48_080501n,s45_070307n,log reaction,False,True,False,5,True,False
+s48_080501n,s45_070307n,90 s average,False,True,False,5,True,False
+s49_080522n,s45_070307n,log reaction,False,True,False,4,True,False
+s49_080522n,s45_070307n,90 s average,False,True,False,5,True,False
+s50_080725n,s45_070307n,log reaction,False,True,False,2,True,False
+s50_080725n,s45_070307n,90 s average,False,True,False,5,True,False
+s52_081017n,s45_070307n,log reaction,False,True,False,5,True,False
+s52_081017n,s45_070307n,90 s average,False,True,False,5,True,False
+s53_081018n,s45_070307n,log reaction,False,True,False,5,True,False
+s53_081018n,s45_070307n,90 s average,False,True,False,5,True,False
+s54_081226m,s45_070307n,log reaction,False,True,False,5,True,True
+s54_081226m,s45_070307n,90 s average,False,True,False,5,True,False
+s55_090930n,s45_070307n,log reaction,False,True,False,3,True,False
+s55_090930n,s45_070307n,90 s average,False,True,False,4,True,False
+s01_051017m,s48_080501n,log reaction,False,True,False,2,True,True
+s01_051017m,s48_080501n,90 s average,False,True,False,4,True,False
+s02_050921m,s48_080501n,log reaction,False,True,False,3,True,False
+s02_050921m,s48_080501n,90 s average,False,True,False,5,True,False
+s04_051130m,s48_080501n,log reaction,False,True,False,2,True,False
+s04_051130m,s48_080501n,90 s average,False,True,False,3,True,False
+s05_051120m,s48_080501n,log reaction,False,True,False,1,True,False
+s05_051120m,s48_080501n,90 s average,False,True,False,3,True,False
+s06_051119m,s48_080501n,log reaction,False,False,False,,,
+s06_051119m,s48_080501n,90 s average,False,True,False,5,False,False
+s09_060313n,s48_080501n,log reaction,False,True,False,4,False,False
+s09_060313n,s48_080501n,90 s average,False,True,False,2,False,False
+s11_060920_1n,s48_080501n,log reaction,False,True,False,3,True,False
+s11_060920_1n,s48_080501n,90 s average,False,True,True,4,True,False
+s12_060710_1m,s48_080501n,log reaction,False,True,False,4,True,False
+s12_060710_1m,s48_080501n,90 s average,False,True,False,5,True,True
+s13_060213m,s48_080501n,log reaction,False,True,False,3,True,False
+s13_060213m,s48_080501n,90 s average,False,True,False,5,True,False
+s14_060319m,s48_080501n,log reaction,False,False,False,,,
+s14_060319m,s48_080501n,90 s average,False,True,False,4,True,False
+s22_080513m,s48_080501n,log reaction,False,True,False,2,True,False
+s22_080513m,s48_080501n,90 s average,False,True,False,5,True,True
+s23_060711_1m,s48_080501n,log reaction,False,False,False,,,
+s23_060711_1m,s48_080501n,90 s average,False,True,False,3,True,False
+s31_061020m,s48_080501n,log reaction,False,True,False,3,False,False
+s31_061020m,s48_080501n,90 s average,False,False,False,,,
+s35_070115m,s48_080501n,log reaction,False,True,False,5,False,False
+s35_070115m,s48_080501n,90 s average,False,True,False,5,True,False
+s40_070124n,s48_080501n,log reaction,False,True,False,3,True,False
+s40_070124n,s48_080501n,90 s average,False,True,False,4,True,False
+s41_061225n,s48_080501n,log reaction,False,True,False,5,True,True
+s41_061225n,s48_080501n,90 s average,False,False,False,,,
+s42_061229n,s48_080501n,log reaction,False,False,False,,,
+s42_061229n,s48_080501n,90 s average,False,False,False,,,
+s43_070202m,s48_080501n,log reaction,False,True,False,4,True,False
+s43_070202m,s48_080501n,90 s average,False,True,False,5,True,False
+s44_070126m,s48_080501n,log reaction,False,True,False,1,True,False
+s44_070126m,s48_080501n,90 s average,False,True,False,5,True,True
+s45_070307n,s48_080501n,log reaction,False,True,False,5,True,True
+s45_070307n,s48_080501n,90 s average,False,True,False,5,True,True
+s48_080501n,s48_080501n,log reaction,True,True,False,4,True,False
+s48_080501n,s48_080501n,90 s average,True,True,False,4,True,False
+s49_080522n,s48_080501n,log reaction,False,True,False,4,False,False
+s49_080522n,s48_080501n,90 s average,False,True,False,5,True,False
+s50_080725n,s48_080501n,log reaction,False,True,False,3,False,False
+s50_080725n,s48_080501n,90 s average,False,True,False,5,True,False
+s52_081017n,s48_080501n,log reaction,False,False,False,,,
+s52_081017n,s48_080501n,90 s average,False,True,False,5,True,True
+s53_081018n,s48_080501n,log reaction,False,True,False,2,True,False
+s53_081018n,s48_080501n,90 s average,False,True,False,3,True,False
+s54_081226m,s48_080501n,log reaction,False,False,False,,,
+s54_081226m,s48_080501n,90 s average,False,False,False,,,
+s55_090930n,s48_080501n,log reaction,False,False,False,,,
+s55_090930n,s48_080501n,90 s average,False,True,False,4,True,False
+s01_051017m,s49_080522n,log reaction,False,False,False,,,
+s01_051017m,s49_080522n,90 s average,False,True,False,4,False,False
+s02_050921m,s49_080522n,log reaction,False,False,False,,,
+s02_050921m,s49_080522n,90 s average,False,True,False,5,True,False
+s04_051130m,s49_080522n,log reaction,False,False,False,,,
+s04_051130m,s49_080522n,90 s average,False,True,False,4,True,True
+s05_051120m,s49_080522n,log reaction,False,True,False,1,True,False
+s05_051120m,s49_080522n,90 s average,False,True,False,5,True,True
+s06_051119m,s49_080522n,log reaction,False,False,False,,,
+s06_051119m,s49_080522n,90 s average,False,False,False,,,
+s09_060313n,s49_080522n,log reaction,False,True,False,0,True,False
+s09_060313n,s49_080522n,90 s average,False,True,False,4,True,False
+s11_060920_1n,s49_080522n,log reaction,False,False,False,,,
+s11_060920_1n,s49_080522n,90 s average,False,True,False,3,True,True
+s12_060710_1m,s49_080522n,log reaction,False,False,True,,,
+s12_060710_1m,s49_080522n,90 s average,False,True,False,5,True,True
+s13_060213m,s49_080522n,log reaction,False,False,False,,,
+s13_060213m,s49_080522n,90 s average,False,True,False,5,True,False
+s14_060319m,s49_080522n,log reaction,False,False,False,,,
+s14_060319m,s49_080522n,90 s average,False,True,False,5,True,False
+s22_080513m,s49_080522n,log reaction,False,True,False,0,False,False
+s22_080513m,s49_080522n,90 s average,False,True,False,5,True,False
+s23_060711_1m,s49_080522n,log reaction,False,False,False,,,
+s23_060711_1m,s49_080522n,90 s average,False,False,False,,,
+s31_061020m,s49_080522n,log reaction,False,False,False,,,
+s31_061020m,s49_080522n,90 s average,False,True,False,5,True,True
+s35_070115m,s49_080522n,log reaction,False,True,False,1,True,False
+s35_070115m,s49_080522n,90 s average,False,True,False,5,True,False
+s40_070124n,s49_080522n,log reaction,False,True,False,0,False,True
+s40_070124n,s49_080522n,90 s average,False,True,True,5,True,True
+s41_061225n,s49_080522n,log reaction,False,False,False,,,
+s41_061225n,s49_080522n,90 s average,False,True,False,4,True,True
+s42_061229n,s49_080522n,log reaction,False,True,True,0,False,False
+s42_061229n,s49_080522n,90 s average,False,True,True,4,False,False
+s43_070202m,s49_080522n,log reaction,False,False,False,,,
+s43_070202m,s49_080522n,90 s average,False,True,False,5,True,False
+s44_070126m,s49_080522n,log reaction,False,False,False,,,
+s44_070126m,s49_080522n,90 s average,False,True,True,5,True,True
+s45_070307n,s49_080522n,log reaction,False,False,False,,,
+s45_070307n,s49_080522n,90 s average,False,True,False,3,True,False
+s48_080501n,s49_080522n,log reaction,False,False,False,,,
+s48_080501n,s49_080522n,90 s average,False,False,True,,,
+s49_080522n,s49_080522n,log reaction,True,False,False,,,
+s49_080522n,s49_080522n,90 s average,True,True,False,5,False,False
+s50_080725n,s49_080522n,log reaction,False,False,True,,,
+s50_080725n,s49_080522n,90 s average,False,True,False,5,True,True
+s52_081017n,s49_080522n,log reaction,False,False,False,,,
+s52_081017n,s49_080522n,90 s average,False,True,True,4,True,True
+s53_081018n,s49_080522n,log reaction,False,False,False,,,
+s53_081018n,s49_080522n,90 s average,False,True,False,4,True,True
+s54_081226m,s49_080522n,log reaction,False,False,False,,,
+s54_081226m,s49_080522n,90 s average,False,False,False,,,
+s55_090930n,s49_080522n,log reaction,False,False,False,,,
+s55_090930n,s49_080522n,90 s average,False,True,False,0,True,False
+s01_051017m,s50_080725n,log reaction,False,False,False,,,
+s01_051017m,s50_080725n,90 s average,False,True,False,3,True,True
+s02_050921m,s50_080725n,log reaction,False,False,False,,,
+s02_050921m,s50_080725n,90 s average,False,True,False,5,True,False
+s04_051130m,s50_080725n,log reaction,False,True,False,1,True,False
+s04_051130m,s50_080725n,90 s average,False,True,False,3,True,True
+s05_051120m,s50_080725n,log reaction,False,True,False,1,True,False
+s05_051120m,s50_080725n,90 s average,False,True,False,3,True,True
+s06_051119m,s50_080725n,log reaction,False,True,False,3,True,False
+s06_051119m,s50_080725n,90 s average,False,True,False,4,False,False
+s09_060313n,s50_080725n,log reaction,False,True,True,2,False,False
+s09_060313n,s50_080725n,90 s average,False,True,False,3,True,False
+s11_060920_1n,s50_080725n,log reaction,False,False,False,,,
+s11_060920_1n,s50_080725n,90 s average,False,True,False,5,True,True
+s12_060710_1m,s50_080725n,log reaction,False,False,False,,,
+s12_060710_1m,s50_080725n,90 s average,False,True,True,5,True,True
+s13_060213m,s50_080725n,log reaction,False,True,False,5,True,False
+s13_060213m,s50_080725n,90 s average,False,True,True,5,True,False
+s14_060319m,s50_080725n,log reaction,False,False,False,,,
+s14_060319m,s50_080725n,90 s average,False,False,False,,,
+s22_080513m,s50_080725n,log reaction,False,True,False,3,False,False
+s22_080513m,s50_080725n,90 s average,False,True,False,2,True,False
+s23_060711_1m,s50_080725n,log reaction,False,False,False,,,
+s23_060711_1m,s50_080725n,90 s average,False,False,False,,,
+s31_061020m,s50_080725n,log reaction,False,False,False,,,
+s31_061020m,s50_080725n,90 s average,False,False,False,,,
+s35_070115m,s50_080725n,log reaction,False,True,False,1,False,False
+s35_070115m,s50_080725n,90 s average,False,True,False,5,True,False
+s40_070124n,s50_080725n,log reaction,False,True,False,3,True,False
+s40_070124n,s50_080725n,90 s average,False,True,True,5,True,False
+s41_061225n,s50_080725n,log reaction,False,False,False,,,
+s41_061225n,s50_080725n,90 s average,False,True,False,5,True,False
+s42_061229n,s50_080725n,log reaction,False,False,False,,,
+s42_061229n,s50_080725n,90 s average,False,True,False,5,False,False
+s43_070202m,s50_080725n,log reaction,False,True,False,3,True,False
+s43_070202m,s50_080725n,90 s average,False,True,False,5,True,False
+s44_070126m,s50_080725n,log reaction,False,False,False,,,
+s44_070126m,s50_080725n,90 s average,False,True,True,5,True,False
+s45_070307n,s50_080725n,log reaction,False,True,False,3,True,False
+s45_070307n,s50_080725n,90 s average,False,True,False,5,True,False
+s48_080501n,s50_080725n,log reaction,False,True,False,2,True,False
+s48_080501n,s50_080725n,90 s average,False,True,False,4,True,False
+s49_080522n,s50_080725n,log reaction,False,False,False,,,
+s49_080522n,s50_080725n,90 s average,False,True,False,4,True,True
+s50_080725n,s50_080725n,log reaction,True,True,False,3,True,True
+s50_080725n,s50_080725n,90 s average,True,True,True,5,True,True
+s52_081017n,s50_080725n,log reaction,False,True,False,4,False,False
+s52_081017n,s50_080725n,90 s average,False,False,False,,,
+s53_081018n,s50_080725n,log reaction,False,True,False,1,True,False
+s53_081018n,s50_080725n,90 s average,False,True,False,4,True,True
+s54_081226m,s50_080725n,log reaction,False,True,False,2,False,False
+s54_081226m,s50_080725n,90 s average,False,True,False,5,True,False
+s55_090930n,s50_080725n,log reaction,False,True,False,1,False,False
+s55_090930n,s50_080725n,90 s average,False,True,False,4,True,False
+s01_051017m,s52_081017n,log reaction,False,False,False,,,
+s01_051017m,s52_081017n,90 s average,False,False,False,,,
+s02_050921m,s52_081017n,log reaction,False,False,False,,,
+s02_050921m,s52_081017n,90 s average,False,True,False,3,True,False
+s04_051130m,s52_081017n,log reaction,False,False,False,,,
+s04_051130m,s52_081017n,90 s average,False,True,False,4,True,False
+s05_051120m,s52_081017n,log reaction,False,False,False,,,
+s05_051120m,s52_081017n,90 s average,False,False,False,,,
+s06_051119m,s52_081017n,log reaction,False,False,False,,,
+s06_051119m,s52_081017n,90 s average,False,False,False,,,
+s09_060313n,s52_081017n,log reaction,False,True,False,0,False,False
+s09_060313n,s52_081017n,90 s average,False,False,False,,,
+s11_060920_1n,s52_081017n,log reaction,False,False,False,,,
+s11_060920_1n,s52_081017n,90 s average,False,True,False,3,True,False
+s12_060710_1m,s52_081017n,log reaction,False,True,False,0,False,False
+s12_060710_1m,s52_081017n,90 s average,False,True,False,4,True,False
+s13_060213m,s52_081017n,log reaction,False,True,False,1,False,False
+s13_060213m,s52_081017n,90 s average,False,False,False,,,
+s14_060319m,s52_081017n,log reaction,False,False,False,,,
+s14_060319m,s52_081017n,90 s average,False,True,False,3,False,False
+s22_080513m,s52_081017n,log reaction,False,False,False,,,
+s22_080513m,s52_081017n,90 s average,False,True,False,3,True,False
+s23_060711_1m,s52_081017n,log reaction,False,False,False,,,
+s23_060711_1m,s52_081017n,90 s average,False,True,False,2,False,False
+s31_061020m,s52_081017n,log reaction,False,False,False,,,
+s31_061020m,s52_081017n,90 s average,False,False,False,,,
+s35_070115m,s52_081017n,log reaction,False,False,False,,,
+s35_070115m,s52_081017n,90 s average,False,False,False,,,
+s40_070124n,s52_081017n,log reaction,False,False,False,,,
+s40_070124n,s52_081017n,90 s average,False,True,False,3,True,False
+s41_061225n,s52_081017n,log reaction,False,False,False,,,
+s41_061225n,s52_081017n,90 s average,False,True,False,3,True,False
+s42_061229n,s52_081017n,log reaction,False,False,False,,,
+s42_061229n,s52_081017n,90 s average,False,True,False,2,True,True
+s43_070202m,s52_081017n,log reaction,False,True,False,1,True,True
+s43_070202m,s52_081017n,90 s average,False,True,False,5,True,False
+s44_070126m,s52_081017n,log reaction,False,False,False,,,
+s44_070126m,s52_081017n,90 s average,False,False,False,,,
+s45_070307n,s52_081017n,log reaction,False,False,False,,,
+s45_070307n,s52_081017n,90 s average,False,True,False,3,True,False
+s48_080501n,s52_081017n,log reaction,False,False,False,,,
+s48_080501n,s52_081017n,90 s average,False,False,False,,,
+s49_080522n,s52_081017n,log reaction,False,False,True,,,
+s49_080522n,s52_081017n,90 s average,False,True,False,3,False,False
+s50_080725n,s52_081017n,log reaction,False,False,False,,,
+s50_080725n,s52_081017n,90 s average,False,False,False,,,
+s52_081017n,s52_081017n,log reaction,True,True,False,0,True,True
+s52_081017n,s52_081017n,90 s average,True,True,False,3,True,True
+s53_081018n,s52_081017n,log reaction,False,False,False,,,
+s53_081018n,s52_081017n,90 s average,False,True,False,3,True,False
+s54_081226m,s52_081017n,log reaction,False,False,False,,,
+s54_081226m,s52_081017n,90 s average,False,True,False,3,True,False
+s55_090930n,s52_081017n,log reaction,False,False,False,,,
+s55_090930n,s52_081017n,90 s average,False,True,False,3,False,False
+s01_051017m,s53_081018n,log reaction,False,False,False,,,
+s01_051017m,s53_081018n,90 s average,False,False,False,,,
+s02_050921m,s53_081018n,log reaction,False,False,False,,,
+s02_050921m,s53_081018n,90 s average,False,False,False,,,
+s04_051130m,s53_081018n,log reaction,False,True,False,2,False,False
+s04_051130m,s53_081018n,90 s average,False,True,False,0,False,False
+s05_051120m,s53_081018n,log reaction,False,False,False,,,
+s05_051120m,s53_081018n,90 s average,False,True,False,2,True,False
+s06_051119m,s53_081018n,log reaction,False,False,False,,,
+s06_051119m,s53_081018n,90 s average,False,True,False,3,False,False
+s09_060313n,s53_081018n,log reaction,False,True,False,5,True,False
+s09_060313n,s53_081018n,90 s average,False,True,False,2,True,False
+s11_060920_1n,s53_081018n,log reaction,False,False,False,,,
+s11_060920_1n,s53_081018n,90 s average,False,False,False,,,
+s12_060710_1m,s53_081018n,log reaction,False,False,False,,,
+s12_060710_1m,s53_081018n,90 s average,False,True,False,3,True,False
+s13_060213m,s53_081018n,log reaction,False,True,True,2,False,False
+s13_060213m,s53_081018n,90 s average,False,True,False,4,True,False
+s14_060319m,s53_081018n,log reaction,False,False,False,,,
+s14_060319m,s53_081018n,90 s average,False,False,True,,,
+s22_080513m,s53_081018n,log reaction,False,True,False,3,False,True
+s22_080513m,s53_081018n,90 s average,False,True,False,3,True,False
+s23_060711_1m,s53_081018n,log reaction,False,False,False,,,
+s23_060711_1m,s53_081018n,90 s average,False,False,False,,,
+s31_061020m,s53_081018n,log reaction,False,False,False,,,
+s31_061020m,s53_081018n,90 s average,False,False,False,,,
+s35_070115m,s53_081018n,log reaction,False,True,False,1,False,False
+s35_070115m,s53_081018n,90 s average,False,True,False,4,True,False
+s40_070124n,s53_081018n,log reaction,False,True,False,1,True,False
+s40_070124n,s53_081018n,90 s average,False,True,False,2,True,False
+s41_061225n,s53_081018n,log reaction,False,False,False,,,
+s41_061225n,s53_081018n,90 s average,False,False,False,,,
+s42_061229n,s53_081018n,log reaction,False,False,False,,,
+s42_061229n,s53_081018n,90 s average,False,False,False,,,
+s43_070202m,s53_081018n,log reaction,False,True,False,0,False,False
+s43_070202m,s53_081018n,90 s average,False,True,False,3,True,False
+s44_070126m,s53_081018n,log reaction,False,False,False,,,
+s44_070126m,s53_081018n,90 s average,False,True,False,2,True,False
+s45_070307n,s53_081018n,log reaction,False,False,False,,,
+s45_070307n,s53_081018n,90 s average,False,True,False,2,False,False
+s48_080501n,s53_081018n,log reaction,False,True,False,0,True,False
+s48_080501n,s53_081018n,90 s average,False,True,False,5,True,True
+s49_080522n,s53_081018n,log reaction,False,True,False,1,True,True
+s49_080522n,s53_081018n,90 s average,False,True,False,5,True,True
+s50_080725n,s53_081018n,log reaction,False,True,False,3,False,False
+s50_080725n,s53_081018n,90 s average,False,True,False,4,True,False
+s52_081017n,s53_081018n,log reaction,False,True,True,2,False,False
+s52_081017n,s53_081018n,90 s average,False,False,False,,,
+s53_081018n,s53_081018n,log reaction,True,True,False,2,True,True
+s53_081018n,s53_081018n,90 s average,True,True,False,3,True,True
+s54_081226m,s53_081018n,log reaction,False,False,False,,,
+s54_081226m,s53_081018n,90 s average,False,True,False,2,False,False
+s55_090930n,s53_081018n,log reaction,False,False,False,,,
+s55_090930n,s53_081018n,90 s average,False,True,False,3,True,False
+s01_051017m,s54_081226m,log reaction,False,False,False,,,
+s01_051017m,s54_081226m,90 s average,False,True,False,5,True,False
+s02_050921m,s54_081226m,log reaction,False,False,False,,,
+s02_050921m,s54_081226m,90 s average,False,True,False,5,True,False
+s04_051130m,s54_081226m,log reaction,False,False,False,,,
+s04_051130m,s54_081226m,90 s average,False,True,False,3,True,False
+s05_051120m,s54_081226m,log reaction,False,False,False,,,
+s05_051120m,s54_081226m,90 s average,False,True,False,2,True,False
+s06_051119m,s54_081226m,log reaction,False,False,False,,,
+s06_051119m,s54_081226m,90 s average,False,True,False,3,True,False
+s09_060313n,s54_081226m,log reaction,False,True,False,2,True,False
+s09_060313n,s54_081226m,90 s average,False,True,False,5,True,False
+s11_060920_1n,s54_081226m,log reaction,False,False,False,,,
+s11_060920_1n,s54_081226m,90 s average,False,True,False,1,True,False
+s12_060710_1m,s54_081226m,log reaction,False,False,False,,,
+s12_060710_1m,s54_081226m,90 s average,False,True,False,4,True,False
+s13_060213m,s54_081226m,log reaction,False,True,False,1,True,False
+s13_060213m,s54_081226m,90 s average,False,True,False,4,True,False
+s14_060319m,s54_081226m,log reaction,False,True,False,0,False,False
+s14_060319m,s54_081226m,90 s average,False,True,False,5,True,False
+s22_080513m,s54_081226m,log reaction,False,False,False,,,
+s22_080513m,s54_081226m,90 s average,False,True,False,4,True,False
+s23_060711_1m,s54_081226m,log reaction,False,False,False,,,
+s23_060711_1m,s54_081226m,90 s average,False,False,False,,,
+s31_061020m,s54_081226m,log reaction,False,True,False,1,True,False
+s31_061020m,s54_081226m,90 s average,False,True,False,0,True,False
+s35_070115m,s54_081226m,log reaction,False,False,False,,,
+s35_070115m,s54_081226m,90 s average,False,True,False,4,True,False
+s40_070124n,s54_081226m,log reaction,False,False,False,,,
+s40_070124n,s54_081226m,90 s average,False,True,False,5,True,False
+s41_061225n,s54_081226m,log reaction,False,True,False,0,True,False
+s41_061225n,s54_081226m,90 s average,False,True,False,4,True,False
+s42_061229n,s54_081226m,log reaction,False,True,False,1,False,False
+s42_061229n,s54_081226m,90 s average,False,True,False,4,True,False
+s43_070202m,s54_081226m,log reaction,False,True,False,0,True,False
+s43_070202m,s54_081226m,90 s average,False,True,False,2,True,False
+s44_070126m,s54_081226m,log reaction,False,False,False,,,
+s44_070126m,s54_081226m,90 s average,False,True,False,4,True,False
+s45_070307n,s54_081226m,log reaction,False,False,False,,,
+s45_070307n,s54_081226m,90 s average,False,True,False,2,True,False
+s48_080501n,s54_081226m,log reaction,False,False,False,,,
+s48_080501n,s54_081226m,90 s average,False,True,False,5,True,False
+s49_080522n,s54_081226m,log reaction,False,True,True,1,True,True
+s49_080522n,s54_081226m,90 s average,False,True,False,3,True,False
+s50_080725n,s54_081226m,log reaction,False,False,False,,,
+s50_080725n,s54_081226m,90 s average,False,True,False,4,True,False
+s52_081017n,s54_081226m,log reaction,False,False,False,,,
+s52_081017n,s54_081226m,90 s average,False,True,False,3,True,True
+s53_081018n,s54_081226m,log reaction,False,False,False,,,
+s53_081018n,s54_081226m,90 s average,False,True,False,3,True,False
+s54_081226m,s54_081226m,log reaction,True,True,False,1,True,False
+s54_081226m,s54_081226m,90 s average,True,True,False,4,True,False
+s55_090930n,s54_081226m,log reaction,False,True,False,0,True,False
+s55_090930n,s54_081226m,90 s average,False,True,False,4,True,False
+s01_051017m,s55_090930n,log reaction,False,False,False,,,
+s01_051017m,s55_090930n,90 s average,False,False,False,,,
+s02_050921m,s55_090930n,log reaction,False,False,False,,,
+s02_050921m,s55_090930n,90 s average,False,True,False,5,True,False
+s04_051130m,s55_090930n,log reaction,False,False,False,,,
+s04_051130m,s55_090930n,90 s average,False,True,False,4,False,False
+s05_051120m,s55_090930n,log reaction,False,False,False,,,
+s05_051120m,s55_090930n,90 s average,False,True,False,5,True,False
+s06_051119m,s55_090930n,log reaction,False,True,False,1,True,False
+s06_051119m,s55_090930n,90 s average,False,True,False,5,True,False
+s09_060313n,s55_090930n,log reaction,False,False,False,,,
+s09_060313n,s55_090930n,90 s average,False,False,False,,,
+s11_060920_1n,s55_090930n,log reaction,False,False,False,,,
+s11_060920_1n,s55_090930n,90 s average,False,True,False,3,True,False
+s12_060710_1m,s55_090930n,log reaction,False,False,False,,,
+s12_060710_1m,s55_090930n,90 s average,False,True,False,5,True,False
+s13_060213m,s55_090930n,log reaction,False,True,False,3,True,True
+s13_060213m,s55_090930n,90 s average,False,True,False,4,True,False
+s14_060319m,s55_090930n,log reaction,False,False,False,,,
+s14_060319m,s55_090930n,90 s average,False,True,False,5,True,True
+s22_080513m,s55_090930n,log reaction,False,True,False,3,True,False
+s22_080513m,s55_090930n,90 s average,False,True,False,4,True,False
+s23_060711_1m,s55_090930n,log reaction,False,True,False,1,False,False
+s23_060711_1m,s55_090930n,90 s average,False,True,False,3,False,False
+s31_061020m,s55_090930n,log reaction,False,False,False,,,
+s31_061020m,s55_090930n,90 s average,False,False,False,,,
+s35_070115m,s55_090930n,log reaction,False,False,False,,,
+s35_070115m,s55_090930n,90 s average,False,False,False,,,
+s40_070124n,s55_090930n,log reaction,False,False,False,,,
+s40_070124n,s55_090930n,90 s average,False,True,False,4,True,False
+s41_061225n,s55_090930n,log reaction,False,True,False,2,True,False
+s41_061225n,s55_090930n,90 s average,False,True,False,4,True,False
+s42_061229n,s55_090930n,log reaction,False,False,False,,,
+s42_061229n,s55_090930n,90 s average,False,True,False,3,True,False
+s43_070202m,s55_090930n,log reaction,False,True,False,0,False,False
+s43_070202m,s55_090930n,90 s average,False,True,False,2,True,False
+s44_070126m,s55_090930n,log reaction,False,True,False,2,False,False
+s44_070126m,s55_090930n,90 s average,False,False,False,,,
+s45_070307n,s55_090930n,log reaction,False,False,False,,,
+s45_070307n,s55_090930n,90 s average,False,True,False,4,False,False
+s48_080501n,s55_090930n,log reaction,False,False,False,,,
+s48_080501n,s55_090930n,90 s average,False,True,False,5,True,True
+s49_080522n,s55_090930n,log reaction,False,True,False,1,True,False
+s49_080522n,s55_090930n,90 s average,False,True,False,4,True,True
+s50_080725n,s55_090930n,log reaction,False,True,False,0,True,True
+s50_080725n,s55_090930n,90 s average,False,True,True,5,True,False
+s52_081017n,s55_090930n,log reaction,False,True,False,1,False,False
+s52_081017n,s55_090930n,90 s average,False,True,False,4,True,False
+s53_081018n,s55_090930n,log reaction,False,False,False,,,
+s53_081018n,s55_090930n,90 s average,False,True,False,3,False,False
+s54_081226m,s55_090930n,log reaction,False,True,False,1,True,False
+s54_081226m,s55_090930n,90 s average,False,True,False,3,True,False
+s55_090930n,s55_090930n,log reaction,True,True,True,1,True,True
+s55_090930n,s55_090930n,90 s average,True,True,False,4,True,False
