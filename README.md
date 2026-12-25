@@ -111,7 +111,7 @@ agy plugin install https://github.com/switchrao777/test-the-test
 
 Then ask, for example: "Does heart, skin or motion predict the outcome in my_table.csv?" The skill tells the agent to ask you before the table leaves your computer. The agent can also run the check on your computer, and then nothing goes to the service. Its own model still sees the rows that it opens, so run the check yourself if the data must not leave.
 
-New here? Start with the [one-page quickstart](docs/quickstart.md), and [say where you got stuck](docs/feedback.md).
+New here? Start with the [one-page quickstart](docs/quickstart.md), and [say where you got stuck](docs/feedback.md). There is also [a demo with and without the plugin](docs/demo.md), one run each: both ways found the right main answers, and without the plugin the agent added one false finding.
 
 ## The problem
 
