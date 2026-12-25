@@ -1,5 +1,6 @@
 """python -m pytest -q      (no API key needed: a scripted stand-in plays the model)"""
 import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -198,3 +199,38 @@ def test_passages_keep_every_word_and_stay_short():
     t = " ".join(f"Sentence number {k} has exactly eight words here." for k in range(100))
     P = ask.passages(t)
     assert " ".join(P) == t and max(len(p.split()) for p in P) <= 120 and len(P) > 5
+
+
+def drifting(real, people=14, n=240, seed=0):
+    """Signals and outcomes that both drift. If real, the outcome also follows the person's own signal."""
+    import pandas as pd
+    rng, parts = np.random.default_rng(seed), []
+    slow = lambda: np.convolve(rng.normal(size=n + 60), np.ones(61) / 61 ** 0.5, "valid")
+    for k in range(people):
+        x = np.column_stack([slow() + 0.5 * rng.normal(size=n) for _ in range(3)])
+        y = slow() + 0.5 * rng.normal(size=n) + (1.0 * x[:, 0] if real else 0)
+        parts.append(pd.DataFrame({"individual": k, "time": np.arange(n) * 10.0, "outcome": y, "s1": x[:, 0], "s2": x[:, 1], "s3": x[:, 2]}))
+    return pd.concat(parts, ignore_index=True)
+
+
+def test_the_impossible_pair_tool_tells_drift_from_a_real_effect():
+    import impossible
+    drift, real = impossible.check(drifting(False)), impossible.check(drifting(True))
+    assert drift["usual_test_false_alarms"] > 0.5 and not drift["supported"]        # the usual test is fooled, the fix is not
+    assert real["supported"] and real["p_value"] < 0.001
+    with pytest.raises(ValueError):
+        impossible.check(drifting(False, people=3))
+
+
+def test_an_agent_can_call_it_over_mcp(tmp_path):
+    from mcp import ClientSession, StdioServerParameters, stdio_client
+    drifting(True).to_csv(tmp_path / "t.csv", index=False)
+
+    async def go():
+        async with stdio_client(StdioServerParameters(command=sys.executable, args=["mcp_server.py"])) as (r, w):
+            async with ClientSession(r, w) as s:
+                await s.initialize()
+                names = [t.name for t in (await s.list_tools()).tools]
+                return names, await s.call_tool("check_claim", {"csv_path": str(tmp_path / "t.csv")})
+    names, out = asyncio.run(go())
+    assert names == ["check_claim"] and json.loads(out.content[0].text)["supported"] is True

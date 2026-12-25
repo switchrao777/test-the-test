@@ -4,3 +4,6 @@ scipy
 pandas
 matplotlib
 pytest
+mcp
+fastembed        # only for literature/ask.py
+duckdb           # only for bigquery/try_here.py
