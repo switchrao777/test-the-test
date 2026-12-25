@@ -1,0 +1,6 @@
+mcp==2.4.1
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+starlette==1.11.2
+uvicorn==0.58.0

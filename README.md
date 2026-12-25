@@ -1,8 +1,78 @@
-# Test the test
+# Test the Test
 
-Ask your analysis a question whose answer must be no. If it says yes, the analysis is broken, not the world.
+**Evals and guardrails for AI data agents. Ask an analysis a question whose answer must be no. If it says yes, the analysis is broken, not the world.**
 
-![How often each test says yes to impossible pairs](figures/fig1_impossible_pairs.png)
+[![tests](https://github.com/switchrao777/test-the-test/actions/workflows/tests.yml/badge.svg)](https://github.com/switchrao777/test-the-test/actions/workflows/tests.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini-API-8E75B2?logo=googlegemini&logoColor=white)
+![BigQuery](https://img.shields.io/badge/Google%20Cloud-BigQuery-669DF6?logo=googlebigquery&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-server-1c1c1a)
+![PyTorch](https://img.shields.io/badge/PyTorch-3%20foundation%20models-EE4C2C?logo=pytorch&logoColor=white)
+
+AI agents now analyse data on their own. On anything that drifts over time (brain waves, blood sugar, traffic, power use) the standard test says yes even when the signal belongs to **the wrong person**. A published check for data agents does not catch it. This repo measures how often that happens, provides a check that does catch it, and puts that check around Gemini agents as a guardrail.
+
+![False claims that get past each check](figures/fig4_checks.png)
+
+## Results
+
+| | |
+|---|---|
+| **93 to 96%** | of 5,853 false claims get past a published shuffled-data check, in all 12 settings |
+| **2 to 7%** | false alarms with the replacement, across 25 settings that include three pretrained EEG foundation models |
+| **20 of 20** | settings with people and mice where the real effect is still found, so the check does not just say no |
+| **726,098 rows** | joined into 86,096 correlations by one BigQuery query in 5.8 seconds, with the same numbers as DuckDB |
+| **26 of 30** | papers where hybrid retrieval puts the right passage in the top 5 (vectors alone 21, keywords alone 22) |
+| **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34% |
+
+## How it works
+
+```mermaid
+flowchart LR
+    C["Cases with a known answer<br/>own signal or a stranger's"] --> A["Analyst agent<br/>Google ADK + Gemini<br/>writes and runs its own Python"]
+    A --> G{"Guardrail<br/>one at a time"}
+    G --> G1["none"]
+    G --> G2["reviewer agent<br/>may reject a yes"]
+    G --> G3["agent checks itself<br/>on shuffled data or a stranger"]
+    G --> G4["outside check<br/>its code runs in our sandbox<br/>on strangers it never sees"]
+    G1 & G2 & G3 & G4 --> S["Scored against the truth"]
+    S --> T["Trace: tokens,<br/>cost, latency"]
+```
+
+| Part | How it is built | Where |
+|---|---|---|
+| **Multi-agent evals** | Google ADK agents on the Gemini API: an analyst and a reviewer, six set-ups, every case used twice so the right answer is known | [`open_agent.py`](open_agent.py) |
+| **Guardrail callback** | ADK `before_tool_callback` blocks the final claim until the agent's own test has been shown able to say no | [`brain_agent.py`](brain_agent.py), [`agent.py`](agent.py) |
+| **Sandboxed code execution** | Code an agent hands in runs with no network, no access to your files and a time limit (macOS) | [`outside.py`](outside.py) |
+| **MCP server** | The check as a tool any agent can call, on your computer or over HTTP | [`mcp_server.py`](mcp_server.py), [`cloud_run/`](cloud_run/app.py) |
+| **RAG with a citation gate** | Embeddings and BM25 merged by reciprocal rank fusion over 2,541 passages. An ADK agent answers from them, and an answer is blocked if its quote is not in the paper word for word | [`literature/ask.py`](literature/ask.py) |
+| **BigQuery** | The false alarm rate as one SQL query, checked against DuckDB | [`bigquery/`](bigquery/README.md) |
+| **Container** | Web page, JSON API and MCP endpoint in one image, built and tested on every push | [`Dockerfile`](Dockerfile) |
+| **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
+| **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
+| **Tests** | 20 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
+
+The rules of each experiment were committed before its first run (see the commit history), so results could not move the goal.
+
+## Try it in a minute
+
+```bash
+git clone https://github.com/switchrao777/test-the-test && cd test-the-test
+python3.12 -m venv .venv && ./.venv/bin/pip install numpy pandas scipy
+./.venv/bin/python impossible.py examples/drift.csv     # everything only drifts
+./.venv/bin/python impossible.py examples/real.csv      # one signal really matters
+```
+
+On `drift.csv` the usual test says yes to 92% of the impossible pairs, and the check answers `"supported": false`. On `real.csv` it answers `"supported": true`.
+
+Your own table needs the columns `individual`, `time`, `outcome` and one or more signals. On 200 made-up tables with drift and no real effect the check wrongly supported 8 (4%), while the usual test said yes to 89% of the impossible pairs. The table stays on your computer.
+
+As a web service: `docker build -t test-the-test . && docker run -p 8080:8080 test-the-test`, then open `localhost:8080`. A Google ADK agent connects to it like this:
+
+```python
+from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
+tools = [McpToolset(connection_params=StreamableHTTPConnectionParams(url="http://localhost:8080/mcp"))]
+```
 
 ## The problem
 
@@ -18,13 +88,15 @@ Here the signal comes from one individual and the outcome from another. The sign
 | Mouse neurons to response time (10 mice) | 31% | |
 | Mouse neurons to pupil size (10 mice) | 34%, or 50% with nearest neighbours | |
 
-Bigger models do not fix it. Three pretrained EEG models (CBraMod, LaBraM, BIOT) say yes to 50 to 80% of impossible pairs on the 90 s average, and a small network trained from scratch to 78 to 91%. Random numbers in place of the signal give 4 to 6%, so the code is sound.
+Bigger models do not fix it. Three pretrained EEG models say yes to 50 to 80% of impossible pairs on the 90 s average, and a small network trained from scratch to 78 to 91%. Random numbers in place of the signal give 4 to 6%, so the code is sound.
 
 The cause is slow drift: both individuals change over the session, and shuffling destroys that. The time alone, with no signal at all, gets a yes more often than the real signal does.
 
-## It is not only brains
+![How often each test says yes to impossible pairs](figures/fig1_impossible_pairs.png)
 
-`wrong_weeks/` repeats this on five everyday tables from the UCI repository, picked by a fixed rule. The signal is the weather, or the sensors in a house. The "stranger" is the same place in other weeks.
+### It is not only brains
+
+[`wrong_weeks/`](wrong_weeks) repeats this on five everyday tables from the UCI repository, picked by a fixed rule. The signal is the weather, or the sensors in a house. The "stranger" is the same place in other weeks.
 
 | | Usual test says yes, right weeks | Usual test says yes, wrong weeks | Do the right weeks beat other weeks? |
 |---|---|---|---|
@@ -34,72 +106,56 @@ The cause is slow drift: both individuals change over the session, and shuffling
 | Weather to highway traffic | 27 of 30 | 83% | **No**, p = 0.55 |
 | Weather to city power use | 16 of 17 | 94% | **No**, p = 0.61 |
 
-A second look with separate code, after taking out the usual daily and weekly rhythm, gives the same answers (`wrong_weeks/second_look.py`).
+A second look with separate code, after taking out the usual daily and weekly rhythm, gives the same answers.
 
-## A shuffled check does not catch it
+### A shuffled check does not catch it
 
-A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 5,853 false claims, in all 12 settings, because shuffling also removes the drift and the daily rhythm that caused them. The same signal rolled in time lets through 0 to 73%, so even a single recording allows a far better check. One stranger's signal lets through 0 to 59%, less than a shift in 10 of the 12, and five strangers 0 to 17% (`what_gets_past.py`).
-
-![What gets past each check](figures/fig4_checks.png)
+A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 5,853 false claims, because shuffling also removes the drift and the daily rhythm that caused them. The same signal rolled in time lets through 0 to 73%, one stranger's signal 0 to 59%, and five strangers 0 to 17% ([`what_gets_past.py`](what_gets_past.py)).
 
 ## The fix
 
-Ask "better than strangers?" instead of "better than shuffled?". Each person's own signal is ranked against strangers' signals on the same outcomes, then tested across people. This gives 3 to 7% false alarms in 20 settings with people and mice, and still finds the real effect in all 20 (`own_vs_stranger.py`). In the everyday tables it gives 2 to 6%, and confirms three of the five links.
+Ask "better than strangers?" instead of "better than shuffled?". Each person's own signal is ranked against strangers' signals on the same outcomes, then tested across people. This gives 3 to 7% false alarms in 20 settings with people and mice, and still finds the real effect in all 20 ([`own_vs_stranger.py`](own_vs_stranger.py)). In the five everyday tables it gives 2 to 6%, and confirms three of the five links.
 
-## Use it on your own data
+## The agents
 
-A table with the columns `individual`, `time`, `outcome` and one or more signals is enough:
+[`open_agent.py`](open_agent.py) gives a Gemini agent one driver's table and an open question. It writes and runs its own Python. In half the tables the brain is a stranger's, and the agent is not told that this can happen. Six set-ups are compared:
 
-```bash
-python impossible.py my_table.csv
-```
+1. **alone:** the open question
+2. **reviewed:** a second agent reads the code, output and conclusion, and may reject a yes
+3. **shuffled:** the agent checks itself on shuffled data
+4. **stranger:** the agent checks itself on a stranger's signal
+5. **outside:** the agent hands in its analysis as a function, which is run on up to 20 strangers it never sees
+6. **on shuffled only:** what it says about shuffled data alone
 
-It reports how often the usual test is fooled on your data, and whether people's own signals beat strangers'. On 200 made-up tables with drift and no real effect it wrongly supported 8 (4%), while the usual test said yes to 89% of the impossible pairs. AI agents can call the same check through `mcp_server.py` (Model Context Protocol). The table stays on your computer.
+The fifth one exists because of what the first tables showed: an agent that runs the check itself sometimes searches for an analysis that passes it. The Gemini runs are still going, and their numbers will be added here when all tables are done.
 
-## AI agents
+[`brain_agent.py`](brain_agent.py) and [`agent.py`](agent.py) are earlier versions with fixed tools and the guardrail callback. With simple scripted workers, claims about a stranger's brain fall from 82% to 7% on the 90 s average. True claims also fall, from 100% to 34%, because the stricter test has less power.
 
-`open_agent.py` gives a Gemini agent (Google ADK) one driver's table and an open question. It writes and runs its own Python. In half the tables the brain is a stranger's. Five set-ups are compared: alone, reviewed by a second agent, checking itself on shuffled data, checking itself on a stranger, and looking at shuffled data only. These runs are not finished.
+## Retrieval over papers
 
-`brain_agent.py` and `agent.py` are earlier versions with fixed tools, where a `before_tool_callback` blocks the final claim until the agent's own test has been shown able to say no. With simple scripted workers, claims about a stranger's brain fall from 82% to 7% on the 90 s average. True claims also fall, from 100% to 34%, because the stricter test has less power.
+[`literature/ask.py`](literature/ask.py) asks a paper how its model was tested, and answers only from passages found in that paper. On 30 papers chosen by fixed searches and rules, the right passage is in the first five results for 21 with embeddings (bge-small), 22 with keywords (BM25) and 26 with both. The answering agent has to give a quote, and a gate blocks any answer whose quote is not in the paper. Its answers are being scored now. The readings they are compared with are left out of this repo until they have been checked by hand.
 
-## How recent papers test
-
-`literature/` holds 30 papers chosen by fixed searches and rules. 16 test only on individuals the model never saw. 14 test, at least once, on individuals it was trained on. None compares the signal with another individual's, or with a model that knows only the time. The readings still have to be checked by hand (`literature/table.csv`).
-
-`literature/ask.py` is a small retrieval system that will count more papers. On these 30, the right passage is in the first five results for 21 papers with embeddings, 22 with keywords and 26 with both. An agent answers from the passages it finds, and a gate blocks any answer whose quote is not in the paper.
-
-## When the usual setup is fine
-
-Training on other drivers and testing on a new one holds up. The right brain scores 71% on alert or drowsy, and a stranger's brain 52 to 56%, where chance is 50%. But a clock with no brain data scores 58 to 68%, and the brain does not reliably beat it (`results/new_driver_*.txt`).
-
-## Run it
+## Run everything
 
 ```bash
-python3.12 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
-./.venv/bin/python wrong_brain/fetch.py
-./.venv/bin/python wrong_wristband/fetch.py
-./.venv/bin/python wrong_mouse/fetch.py
-./.venv/bin/python wrong_weeks/fetch.py
 ./.venv/bin/python -m pytest -q
+./.venv/bin/python wrong_brain/fetch.py          # public data, also in wrong_wristband/, wrong_mouse/ and wrong_weeks/
 ./.venv/bin/python wrong_brain/stress.py
-./.venv/bin/python wrong_wristband/wrong_wristband.py
-./.venv/bin/python wrong_mouse/wrong_mouse.py
 ./.venv/bin/python what_gets_past.py drivers data
-./.venv/bin/python what_gets_past.py weeks traffic
 ./.venv/bin/python own_vs_stranger.py mouse ridge
-./.venv/bin/python own_vs_stranger.py weeks traffic
+./run_gemini.sh                                  # asks for your own Gemini key and does not save it
 ```
 
-`run_gemini.sh` runs the agents on Gemini and asks for your key. `foundation.py`, `more_models.py` and `network.py` also need PyTorch. `bigquery/` holds the same idea as one SQL query.
+`foundation.py`, `more_models.py` and `network.py` in `wrong_brain/` also need PyTorch.
 
-## What this does not show yet
+## Limits
 
 - Three kinds of recording and five tables. The driving study's later sessions come from 19 of the same 27 drivers.
 - The rank version of the fix was chosen after seeing false alarm rates on the driving and wristband data. The mouse data, LaBraM and BIOT came after it was fixed.
 - The check needs recordings from several individuals over a comparable stretch of time. It finds only what is specific to an individual.
-- The gate knows which faults to look for. On faults it was not told about, a worker holding all nine checks still signed off 13% of broken files (`surprise.py`).
-- The recordings in `agent.py` are simulated.
+- Training on other drivers and testing on a new one holds up: a stranger's brain scores 52 to 56% there, where chance is 50%.
+- The guardrail in `agent.py` knows which faults to look for. On faults it was not told about, a worker holding all nine checks still signed off 13% of broken files ([`surprise.py`](surprise.py)). Those recordings are simulated.
 
 ## Earlier work this builds on
 

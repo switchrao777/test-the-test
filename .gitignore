@@ -12,3 +12,8 @@ wrong_mouse/data/
 /paper/
 /bigquery/events.csv
 wrong_weeks/data/
+
+.DS_Store
+/literature/table.csv
+/literature/read.py
+/literature/candidates.json

@@ -255,8 +255,31 @@ def test_the_impossible_pair_tool_tells_drift_from_a_real_effect():
         impossible.check(drifting(False, people=3))
 
 
-def test_everyday_tables_share_the_outcome_but_not_the_weather():
+def test_the_examples_give_the_right_answers():
+    import impossible
+    import pandas as pd
+    drift, real = (impossible.check(pd.read_csv(f"examples/{name}.csv")) for name in ("drift", "real"))
+    assert not drift["supported"] and real["supported"] and min(drift["usual_test_false_alarms"], real["usual_test_false_alarms"]) > 0.5
+
+
+def test_the_web_service_checks_a_table_and_refuses_bad_ones():
+    from starlette.testclient import TestClient
+    sys.path.insert(0, "cloud_run")
+    import app
+    ask = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "check_claim", "arguments": {"csv_text": Path("examples/drift.csv").read_text()}}}
+    with TestClient(app.app) as web:
+        assert web.get("/").status_code == 200 and web.get("/examples/other.csv").status_code == 404
+        assert web.post("/check", content=Path("examples/real.csv").read_bytes()).json()["supported"] is True
+        for bad in (b"", b"hello", b"individual,time,outcome,s\na,1,x,2\n", b"0" * (app.MOST["bytes"] + 1)):
+            reply = web.post("/check", content=bad)
+            assert reply.status_code == 400 and reply.json()["error"]
+        reply = web.post("/mcp", json=ask, headers={"accept": "application/json, text/event-stream"})
+        assert json.loads(reply.json()["result"]["content"][0]["text"])["supported"] is False
+
+
+def test_everyday_tables_share_the_outcome_but_not_the_weather(monkeypatch):
     import open_agent as o
+    monkeypatch.setattr(o.np, "load", lambda path: {"names": ["a", "b", "c", "d"]})      # the tables themselves are not needed here
     hours = np.arange(336)
     pieces = {str(k): (str(k), hours, np.random.default_rng(k).normal(size=(336, 4)), {"cnt": np.sin(hours / 24 * 2 * np.pi) + k}) for k in range(5)}
     D = {n: pieces for n in o.WEEKS}
@@ -267,7 +290,6 @@ def test_everyday_tables_share_the_outcome_but_not_the_weather():
     assert [(r[0], r[-1]) for r in a] == [(r[0], r[-1]) for r in b] and [r[1:-1] for r in a[1:]] != [r[1:-1] for r in b[1:]]
     assert sorted(r[1] for r in a[1:]) == sorted(r[1] for r in cut(own[0]["shuffled"])[1:])
     assert "come from other weeks" in own[4][0].replace("{why}", own[5]["stranger"])
-
 
 
 def test_an_agent_can_call_it_over_mcp(tmp_path):

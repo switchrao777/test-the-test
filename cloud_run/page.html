@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test the test</title>
+<meta name="description" content="Checks whether a signal really predicts an outcome, or whether both just drift.">
+<style>
+:root { color-scheme: light dark; --ink: #1c1c1a; --soft: #5d5d58; --line: #d9d8d2; --page: #fbfaf7; --card: #ffffff; --blue: #1f6fd6; --bad: #b3400f; --good: #0b7a57 }
+@media (prefers-color-scheme: dark) { :root { --ink: #f1f0ec; --soft: #a9a8a1; --line: #3a3a37; --page: #191918; --card: #232321; --blue: #6aa8f7; --bad: #ff9a6b; --good: #4fd0a2 } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, sans-serif }
+main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px }
+h1 { font-size: 40px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em }
+p { margin: 0 0 16px } .soft { color: var(--soft); font-size: 15px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 }
+button, .file { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer }
+button:hover, .file:hover { border-color: var(--blue) }
+button:focus-visible, .file:focus-within { outline: 3px solid var(--blue); outline-offset: 2px }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px }
+#out { min-height: 210px }
+.verdict { font-size: 26px; font-weight: 700; margin: 0 0 14px } .no { color: var(--bad) } .yes { color: var(--good) }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px }
+.tile b { display: block; font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums }
+.tile span { color: var(--soft); font-size: 15px }
+code { font: 14px/1.5 ui-monospace, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere }
+h2 { font-size: 20px; margin: 40px 0 10px } a { color: var(--blue) }
+</style>
+</head>
+<body>
+<main>
+<h1>Test the test</h1>
+<p>Does this signal really predict this outcome, or do both just drift over time? The check pairs each person's signal with <em>other people's</em> outcomes, where the answer must be no. If the usual test still says yes, its yes means little.</p>
+<div class="row">
+  <button data-example="drift">Try: only drift</button>
+  <button data-example="real">Try: a real effect</button>
+  <label class="file">Check your own CSV<input type="file" accept=".csv,text/csv"></label>
+</div>
+<div id="out" aria-live="polite"><p class="soft">Pick an example to see the result here.</p></div>
+<h2>Your own table</h2>
+<p class="soft">Columns: <code>individual</code>, <code>time</code>, <code>outcome</code>, and one or more signals. At least 6 people with 50 rows each, up to 2 MB. The table is checked in memory and not kept.</p>
+<h2>For AI agents</h2>
+<p class="soft">The same check is an MCP tool named <code>check_claim</code> at <code id="mcp">/mcp</code>. An agent calls it before it reports a finding.</p>
+<p class="soft"><a href="https://github.com/switchrao777/test-the-test">Code, evals and results on GitHub</a></p>
+</main>
+<script>
+const out = document.getElementById("out");
+document.getElementById("mcp").textContent = location.origin + "/mcp";
+const add = (parent, tag, text, cls) => { const e = parent.appendChild(document.createElement(tag)); e.textContent = text; if (cls) e.className = cls; return e };
+async function check(table, name) {
+  out.replaceChildren(); add(out, "p", "Checking " + name + " …", "soft");
+  let r;
+  try { r = await (await fetch("/check", { method: "POST", body: table })).json() } catch { r = { error: "The check could not be reached. Please try again." } }
+  out.replaceChildren();
+  if (r.error) return void add(out, "p", r.error, "no");
+  add(out, "p", r.supported ? "Supported: people's own signals beat strangers' signals." : "Not supported: strangers' signals do as well.", "verdict " + (r.supported ? "yes" : "no"));
+  const tiles = add(out, "div", "", "tiles");
+  for (const [big, small] of [[Math.round(100 * r.usual_test_false_alarms) + "%", "of impossible pairs fool the usual test. About 5% is sound."],
+                              [r.own_beats_strangers.replace(" individuals", ""), "people whose own signal beats strangers' signals."],
+                              [r.p_value < 0.001 ? "< 0.001" : r.p_value.toFixed(3), "p value of the rank test over people."]]) {
+    const t = add(tiles, "div", "", "tile"); add(t, "b", big); add(t, "span", small);
+  }
+}
+for (const b of document.querySelectorAll("[data-example]")) b.onclick = async () => check(await (await fetch(`/examples/${b.dataset.example}.csv`)).blob(), b.textContent.replace("Try: ", "the example with "));
+document.querySelector("input[type=file]").onchange = e => { const f = e.target.files[0]; if (f) check(f, f.name); e.target.value = "" };
+</script>
+</body>
+</html>

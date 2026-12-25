@@ -7,6 +7,7 @@
 import csv
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -67,6 +68,7 @@ def stop(e, where):
     """Says why a run stopped. Exit code 1 means it is worth trying again later."""
     lines = [s.strip() for s in str(e).split("\n") if s.strip()] or [type(e).__name__]
     why = " | ".join([lines[0][:160]] + [s[:160] for s in lines[1:] if "limit" in s.lower() or "retry in" in s.lower()][:3])
+    why += "".join(f" | {s}" for s in sorted(set(re.findall(r"quotaId': '([^']+)|quotaValue': '([^']+)|retryDelay': '([^']+)", str(e)))) for s in s if s)   # which limit, and for how long
     busy = getattr(e, "code", None) in (429, 500, 502, 503, 504)
     if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
         why = "Google did not accept that API key. Check it and try again."

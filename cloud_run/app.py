@@ -1,0 +1,83 @@
+"""The impossible-pair check as a small web service: a page, a JSON endpoint and a tool for AI agents.
+
+    uvicorn --app-dir cloud_run app:app --port 8080
+
+    GET  /         a page to try it on
+    POST /check    a CSV as the body, the result as JSON
+         /mcp      the same check over the Model Context Protocol
+
+Tables are read in memory and not kept.
+"""
+import asyncio
+import io
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from mcp.server import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
+from starlette.responses import FileResponse, JSONResponse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import impossible  # noqa: E402
+
+MOST = {"bytes": 2_000_000, "rows": 20_000, "individuals": 40, "signals": 16}      # keeps one request to a few seconds
+one_at_a_time = asyncio.Lock()                                                     # check() sets a module-wide value
+server = MCPServer("impossible-pairs", instructions="Before you claim that a signal predicts an outcome within individuals, check the claim with check_claim.")
+
+
+async def judge(text, gap=None):
+    """The result of impossible.check, or {"error": why}."""
+    if len(text) > MOST["bytes"]:
+        return {"error": f"The table is too large. The limit here is {MOST['bytes'] // 1_000_000} MB. Run impossible.py on your computer for more."}
+    try:
+        table = pd.read_csv(io.BytesIO(text)).replace([np.inf, -np.inf], np.nan)
+        size = {"rows": len(table), "individuals": table["individual"].nunique() if "individual" in table else 0, "signals": len(table.columns) - 3}
+        if over := [f"{n} {k} (at most {MOST[k]})" for k, n in size.items() if n > MOST[k]]:
+            return {"error": "The table has too many " + " and ".join(over) + ". Run impossible.py on your computer for more."}
+        async with one_at_a_time:
+            return await asyncio.to_thread(impossible.check, table, gap)
+    except (ValueError, TypeError) as e:                                           # includes unreadable files and text where numbers belong
+        return {"error": str(e)[:300]}
+
+
+@server.tool()
+async def check_claim(csv_text: str, gap: float | None = None) -> dict:
+    """Tests a claim of the form "this signal predicts this outcome" on a CSV with the columns individual, time,
+    outcome and one or more signals. Pairs each signal with other individuals' outcomes, where a yes must be false.
+    Report the claim only if "supported" is true. gap: the largest time difference for matching two individuals."""
+    return await judge(csv_text.encode(), gap)
+
+
+@server.custom_route("/check", methods=["POST"])
+async def check(request):
+    body = b""
+    async for part in request.stream():
+        body += part
+        if len(body) > MOST["bytes"]:
+            break
+    result = await judge(body)
+    return JSONResponse(result, status_code=400 if "error" in result else 200)
+
+
+@server.custom_route("/", methods=["GET"])
+async def page(request):
+    return FileResponse(ROOT / "cloud_run" / "page.html")
+
+
+@server.custom_route("/examples/{name}.csv", methods=["GET"])
+async def example(request):
+    name = request.path_params["name"]
+    return FileResponse(ROOT / "examples" / f"{name}.csv") if name in ("drift", "real") else JSONResponse({"error": "no such example"}, status_code=404)
+
+
+# The service has no login and no cookies, so there is nothing for a rebinding attack to reach. Cloud Run checks the host itself.
+app = server.streamable_http_app(stateless_http=True, json_response=True, max_request_body_size=MOST["bytes"] + 100_000,
+                                 transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))

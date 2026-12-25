@@ -1,7 +1,9 @@
 """The impossible-pair check as a tool that any AI agent can call (Model Context Protocol).
 
     pip install mcp
-    claude mcp add impossible-pairs -- python /path/to/mcp_server.py       # or any other MCP client
+    python /path/to/mcp_server.py                   # the command to give to your MCP client, for example Gemini CLI or Google ADK
+
+cloud_run/app.py offers the same tool over HTTP.
 
 The table is read on this computer. Only the summary numbers go back to the agent.
 """

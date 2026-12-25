@@ -1,0 +1,26 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t test-the-test .
+      - name: The container gives the right answers
+        run: |
+          docker run -d -p 8080:8080 test-the-test
+          for i in $(seq 30); do curl -sf localhost:8080/ > /dev/null && break; sleep 1; done
+          curl -sf --data-binary @examples/drift.csv localhost:8080/check | tee /dev/stderr | grep -q '"supported":false'
+          curl -sf --data-binary @examples/real.csv localhost:8080/check | tee /dev/stderr | grep -q '"supported":true'
