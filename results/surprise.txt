@@ -1,0 +1,9 @@
+share of broken files signed off anyway (lower is better)
+fault                                             3 checks  + gate    5 checks  + gate    9 checks  + gate
+extra bytes at the start                               62%      4%         24%     16%          0%      0%
+brain channel is dead                                  48%     14%         16%      8%          0%      0%
+trials cut in half                                     34%     12%         16%      0%          0%      0%
+stimulus marker is 5 ms late                           70%     14%         50%     34%         36%     36%
+muscle channel copied into the brain channel           36%     10%         10%      0%          0%      0%
+samples dropped every trial                            84%     14%         72%     40%         44%     44%
+all                                                    56%     11%         31%     16%         13%     13%

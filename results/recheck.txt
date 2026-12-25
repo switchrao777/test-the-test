@@ -1,0 +1,36 @@
+1. 200 made-up tables, drift only: the check supported 8. The usual test said yes to 89% of the impossible pairs.
+2. Plain R2 keeps 20 of 35 new recordings. The number of strangers per recording is the same in both programs.
+   Strangers that beat the driver, rank correlation with the 80 agents' functions: median 0.98, lowest 0.11
+3. Yes to impossible pairs by the usual test, with the copy and without it
+   stress_data_biot_ridge_real              90 s average   77.5%   76.8%
+   stress_data_biot_ridge_real              log reaction   23.6%   24.2%
+   stress_data_cbramod_ridge_real           90 s average   49.7%   48.5%
+   stress_data_cbramod_ridge_real           log reaction   14.2%   14.5%
+   stress_data_cbramod_ridge_real_before    90 s before    50.6%   48.8%
+   stress_data_kernel_real                  90 s average   83.6%   84.0%
+   stress_data_kernel_real                  log reaction   26.9%   27.4%
+   stress_data_labram_ridge_real            90 s average   53.4%   52.5%
+   stress_data_labram_ridge_real            log reaction   16.5%   16.9%
+   stress_data_neighbours_real              90 s average   73.8%   73.5%
+   stress_data_neighbours_real              log reaction   21.2%   21.8%
+   stress_data_ridge_real                   90 s average   77.2%   76.8%
+   stress_data_ridge_real                   log reaction   24.1%   24.9%
+   stress_data_ridge_real_before            90 s before    75.1%   74.5%
+   stress_data_untrained_ridge_real         90 s average   21.7%   20.3%
+   stress_data_untrained_ridge_real         log reaction    8.7%    8.5%
+   network_data                             90 s average   77.8%   78.4%
+   network_data                             log reaction   24.1%   25.5%
+   Own signal against strangers' signals (own_vs_stranger.py): drivers whose own signal wins, and p
+   data                                     log reaction  23 of 27, p = 2e-05  23 of 26, p = 2e-05
+   data                                     90 s average  20 of 27, p = 0.0001 19 of 26, p = 0.0002
+   data_cbramod                             log reaction  21 of 27, p = 7e-05  21 of 26, p = 7e-05
+   data_cbramod                             90 s average  20 of 27, p = 0.0005 19 of 26, p = 0.0009
+   data_labram                              log reaction  21 of 27, p = 4e-05  22 of 26, p = 3e-05
+   data_labram                              90 s average  23 of 27, p = 6e-05  22 of 26, p = 6e-05
+   data_biot                                log reaction  26 of 27, p = 3e-06  26 of 26, p = 3e-06
+   data_biot                                90 s average  22 of 27, p = 0.001  21 of 26, p = 0.002
+   Tables for the agents in which the stranger is the driver's own copy: 0 of 20
+   Verdicts of the outside check (first version) that change without the copy: 0 of the 55 that saw it
+4. Impossible pairs: 42,484 with people and mice (all models, time only, random numbers) + 2,856 with everyday tables = 45,340
+   Fitted models: 34,494 ridge tests x 600 versions of the outcome x 5 folds = 103,482,000
+   Runs of Gemini agents: 423 that write their own code + 60 with fixed tools = 483, 13,181,769 tokens
