@@ -51,3 +51,9 @@ def test_the_skill_never_lets_a_failed_check_pass():
     for rule in ("Never hide, soften or postpone a failed check", "Is the data private?** Then do not open the table", "the claim is unchecked, and why", "wait for the answer",
                  "I can run the same check on this computer, and nothing goes to that > service"):
         assert rule in text, rule
+
+
+def test_the_page_says_where_a_table_goes():
+    page, guide = (HERE / "cloud_run" / "page.html").read_text(), (HERE / "docs" / "quickstart.md").read_text()
+    assert page.index("Your own CSV") < page.index("goes to this site's server") < page.index("</form>")
+    assert "quickstart.md#run-the-check" in page and "## Run the check" in guide and "on your own computer" in guide

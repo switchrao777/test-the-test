@@ -41,6 +41,7 @@ legend { padding: 0; margin-bottom: .6rem; font-weight: 650 }
 .tables label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px }
 .tables input { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer }
 .busy .tables { opacity: .6; pointer-events: none }
+.where { margin-top: .75rem; max-width: 34rem; font-size: .9375rem; color: var(--field-tint) }
 
 .picture { padding: 1.5rem clamp(1.25rem, 3vw, 2.75rem) 2rem; display: flex; flex-direction: column; min-width: 0 }
 .picture svg { display: block; width: 100%; height: auto; margin: auto 0; padding: 1.75rem 0 .5rem; overflow: visible }
@@ -81,6 +82,7 @@ footer { border-top: 1px solid var(--line); padding: 1.25rem clamp(1.25rem, 3vw,
           <label><input type="radio" name="t" value="real">A real effect</label>
           <label><input type="file" id="file" accept=".csv,text/csv">Your own CSV</label>
         </div>
+        <p class="where">Your CSV goes to this site's server, is checked in memory and not kept. Private or lab data? <a href="https://github.com/switchrao777/test-the-test/blob/main/docs/quickstart.md#run-the-check">Check it on your own computer</a>.</p>
       </fieldset>
     </form>
   </section>
@@ -101,11 +103,12 @@ footer { border-top: 1px solid var(--line); padding: 1.25rem clamp(1.25rem, 3vw,
   </div>
   <div class="b">
     <h3>Your own table</h3>
-    <p>One row per person and time. At least 6 people with 50 rows each, up to 2 MB. It is checked in memory and not kept.</p>
+    <p>One row per person and time. At least 6 people with 50 rows each, up to 2 MB.</p>
     <table>
       <thead><tr><th>individual</th><th class="n">time</th><th class="n">outcome</th><th class="n">any signals</th></tr></thead>
       <tbody><tr><td>p01</td><td class="n">0</td><td class="n">5.4</td><td class="n">0.31</td></tr><tr><td>p01</td><td class="n">10</td><td class="n">5.6</td><td class="n">0.28</td></tr><tr><td>p02</td><td class="n">0</td><td class="n">4.9</td><td class="n">0.44</td></tr></tbody>
     </table>
+    <p class="after">Tried it? <a href="https://github.com/switchrao777/test-the-test/blob/main/docs/feedback.md">Eight short questions</a> help us fix what confused you.</p>
   </div>
   <div class="c">
     <h3>Give it to an AI agent</h3>

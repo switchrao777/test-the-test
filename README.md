@@ -65,7 +65,7 @@ flowchart LR
 | **Kubernetes** | Two copies behind a service, health checks, autoscaling, no root and a read-only disk. On every push GitHub Actions starts a fresh cluster, checks the answers, and kills a copy to see it replaced | [`k8s/app.yaml`](k8s/app.yaml) |
 | **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
 | **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
-| **Tests** | 55 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py), [`test_errors.py`](test_errors.py), [`test_plugin.py`](test_plugin.py) |
+| **Tests** | 56 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py), [`test_errors.py`](test_errors.py), [`test_plugin.py`](test_plugin.py) |
 
 The rules of each experiment were committed before its first run (see the commit history), so results could not move the goal.
 
