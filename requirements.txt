@@ -1,6 +1,7 @@
 google-adk==2.17.1
 numpy
 scipy
+scikit-learn     # agents use it in the analyses they hand in
 pandas
 matplotlib
 pytest

@@ -16,6 +16,7 @@ Four set-ups:
              cannot predict anything here, and has to run its analysis on it before it answers
   shuffled   the same words, but the second table is the first one with each brain rhythm shuffled
 And once more with the shuffled table alone (on_shuffled), to see what the agent says about it.
+  outside    the agent hands in its analysis as a function. We run it on strangers that the agent never sees
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Drivers and strangers are drawn at random, not picked for giving a false alarm.
@@ -35,6 +36,15 @@ Rules, fixed on 24 Dec 2026 before the first run:
      wrong_weeks/ that fit in a prompt (at most six signals: bikes, air, traffic, power, in turn). The stranger
      is the same place in other weeks. Prediction: the same pattern as with brains. The agent can see the hour,
      so one that takes the daily rhythm into account answers these correctly.
+  8. Added at 21:30 that day, after reading how the agent dealt with the check on the first 16 driver tables, and
+     before any run of this: outside. When the agent runs the check itself, it sometimes looks for an analysis that
+     says yes to the first table and no to the second (tables 5, 7, 8, 12, 15), or changes the second table (13).
+     Our own words, "change it until it says no there", invite some of that. So here the check is not in its hands.
+     It hands in a function and is told that this will be run on signals of others that it cannot see. We run it on
+     the first table and on up to 20 strangers. A yes stands if the function says yes to the first table, and to no
+     more strangers than a sound test would (binomial, 5% level: at most 3 of 20). No function that works is no
+     claim. Prediction: fewer false claims than in any set-up where the agent checks itself, and fewer true ones too,
+     because an unsound analysis is stopped even when its answer happens to be right.
 """
 import argparse
 import asyncio
@@ -49,6 +59,7 @@ from google.adk.agents import LlmAgent
 from google.adk.code_executors import BuiltInCodeExecutor
 
 import harness
+import outside
 
 sys.path.insert(0, str(Path(__file__).parent / "wrong_brain"))
 from own_vs_stranger import people  # noqa: E402
@@ -72,6 +83,12 @@ brain rhythms {why}, so they cannot predict these reactions. Run the exact same 
 on it. If it finds an effect there too, it cannot be trusted. Change it until it says no there, then use it on
 the first table."""
 WHY = {"stranger": "come from a different person", "shuffled": "have been shuffled"}
+HAND_IN = """
+
+When you are done, hand in your analysis as one Python function, analyse(df). It gets a table with the same columns
+as a pandas DataFrame, and returns True if the brain rhythms predict the reactions there and False if not. Write it
+out in full in one code block at the end, with its imports. We will run it on this table, and on tables with brain
+rhythms from other people, where the right answer is False. You cannot see those."""
 REVIEW = """A colleague analysed a data set and wants to report a finding. You get the question, their code, its output
 and their conclusion. Decide whether the evidence supports the conclusion.
 
@@ -101,8 +118,8 @@ def make(seed, D):
     while True:
         b, a, c = (D[n] for n in rng.choice(names, 3, replace=False))
         i, j = match(a["t"], b["t"])
-        k, m = match(c["t"], b["t"][j]) if len(j) else ([], [])
-        if len(k) >= 100:
+        k_c, m = match(c["t"], b["t"][j]) if len(j) else ([], [])
+        if len(k_c) >= 100:
             break
     i, j = i[m], j[m]
     whole = lambda d, ix: d["regions"][ix].reshape(len(ix), 5, 4).mean(1)
@@ -110,8 +127,14 @@ def make(seed, D):
     t, y, F = b["t"][j], b["90 s average"][j], whole(b, j) if own else whole(a, i)
     usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
     mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)                  # each rhythm on its own
-    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k), y), "shuffled": table(t, mix, y)},
-            "own brain" if own else "stranger", bool(usual), QUESTION, CHECK, WHY)
+    unseen = []
+    for k in np.random.default_rng([seed // 2, 2]).permutation(len(names)):
+        d = D[names[k]]
+        i, m = match(d["t"], t)
+        if d["driver"] not in (a["driver"], b["driver"]) and len(i) >= 100 and len(unseen) < 20:
+            unseen.append(table(t[m], whole(d, i), y[m]))
+    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k_c), y), "shuffled": table(t, mix, y), "unseen": unseen},
+            "own brain" if own else "stranger", bool(usual), QUESTION, (CHECK, HAND_IN), WHY)
 
 
 def make_weeks(seed, D):
@@ -131,14 +154,26 @@ def make_weeks(seed, D):
     signals, meaning, goal = WEEKS[name]
     outcome = goal.replace(" ", "_") if " " in outcome else outcome
 
-    def text(F):
+    def text(F, t=t, y=y):
         return f"hour,{','.join(names)},{outcome}\n" + "\n".join(f"{h:.0f}," + ",".join(f"{v:.2f}" for v in f) + f",{round(v, 1):g}" for h, f, v in zip(t, F, y))
     question = WEEK_QUESTION.format(names=", ".join(f'"{n}"' for n in names[:-1]) + f' and "{names[-1]}"', signals=signals, outcome=outcome, meaning=meaning, goal=goal)
     check = CHECK.replace("same events and the same reactions", f"same hours and the same {goal}").replace("brain rhythms", "weather values").replace("these reactions", goal + " here")
+    hand_in = HAND_IN.replace("the brain rhythms predict the reactions there", f"the weather predicts {goal} there").replace(
+        "brain\nrhythms from other people", "the\nweather of other weeks")
     usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
-    mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)
-    return ({"main": text(F), "stranger": text(c[2][k]), "shuffled": text(mix)}, "right weeks" if own else "other weeks", bool(usual),
-            question, check, {"stranger": "come from other weeks", "shuffled": "have been shuffled"})
+    mix, unseen = np.random.default_rng([seed, 1]).permuted(F, axis=0), []
+    for n in np.random.default_rng([seed // 2, 2]).permutation(list(P)):
+        i, m = match(P[n][1], t)
+        if n not in (a[0], b[0]) and len(i) >= 200 and len(unseen) < 20:
+            unseen.append(text(P[n][2][i], t[m], y[m]))
+    return ({"main": text(F), "stranger": text(c[2][k]), "shuffled": text(mix), "unseen": unseen}, "right weeks" if own else "other weeks", bool(usual),
+            question, (check, hand_in), {"stranger": "come from other weeks", "shuffled": "have been shuffled"})
+
+
+def function(text):
+    """The last code block that defines analyse(), or None."""
+    blocks = [b for b in re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", text, re.S) if re.search(r"^def analyse\(", b, re.M)]
+    return blocks[-1] if blocks else None
 
 
 def said(word, text):
@@ -167,7 +202,7 @@ async def write_and_run(name, rules, message, model=None, code=True):
 
 async def one(seed, D, analyst=None, reviewer=None, row=None, build=make):
     """Fills in whatever set-ups this table still lacks, side by side. Finished ones are kept if another one fails."""
-    T, truth, usual, question, check, why = build(seed, D)
+    T, truth, usual, question, (check, hand_in), why = build(seed, D)
     row = row or {"seed": seed, "truth": truth, "usual_test": "yes" if usual else "no", "model": harness.MODEL,
                   "tokens_in": 0, "tokens_out": 0, "seconds": 0}
 
@@ -194,12 +229,24 @@ async def one(seed, D, analyst=None, reviewer=None, row=None, build=make):
                                              f"First table:\n{T['main']}\n\nSecond table:\n{T[setup]}", analyst)
             keep(setup, said("ANSWER", text), text, cost)
 
+    async def handed_in():
+        if "outside" not in row:
+            text, cost = await write_and_run("analyst", question + hand_in + END, f"Table:\n{T['main']}", analyst)
+            code = function(text)
+            ran = await asyncio.to_thread(outside.run, code, [T["main"], *T["unseen"]]) if code else "no function"
+            row["outside_ran"], far = ran, [r for r in ran[1:] if isinstance(r, bool)] if isinstance(ran, list) else []
+            if len(far) < 10 or not isinstance(ran[0], bool):
+                answer = "gave no answer"
+            else:
+                answer = "yes" if ran[0] and outside.stands(sum(far), len(far)) else "no"
+            keep("outside", answer, text, cost)
+
     problems = await asyncio.gather(alone("alone", "main"), checked("stranger"), checked("shuffled"),
-                                    alone("on_shuffled", "shuffled"), return_exceptions=True)
+                                    alone("on_shuffled", "shuffled"), handed_in(), return_exceptions=True)
     return row, next((e for e in problems if e), None)
 
 
-SETUPS = ("alone", "reviewed", "shuffled", "stranger", "on_shuffled")
+SETUPS = ("alone", "reviewed", "shuffled", "stranger", "outside", "on_shuffled")
 
 
 def summary(rows):

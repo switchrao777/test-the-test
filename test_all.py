@@ -139,6 +139,39 @@ def test_an_interrupted_table_is_finished_later_and_nothing_is_run_twice():
     assert problem is None and row["reviewed"] == "no" and row["shuffled"] == "yes"
 
 
+HASTY = """It does.
+```python
+from scipy import stats
+def analyse(df):
+    return any(stats.pearsonr(df[c], df["reaction"])[1] < 0.05 for c in ("delta", "theta", "alpha", "beta"))
+```
+ANSWER: yes"""
+
+
+@pytest.mark.skipif(sys.platform != "darwin" or not any(Path("wrong_brain/data").glob("*.npz")), reason="needs macOS and wrong_brain/fetch.py")
+def test_an_analysis_that_says_yes_to_strangers_is_stopped_from_outside():
+    import open_agent as o
+    D, got = o.load("data"), {}
+    for name, text in (("hasty", HASTY), ("careful", HASTY.replace("return any(", "return False and any(")), ("nothing", "ANSWER: yes")):
+        row, problem = asyncio.run(o.one(5, D, analyst=Says(model="s", text=text), reviewer=Says(model="s", text="VERDICT: approve")))
+        assert problem is None and row["truth"] == "stranger"
+        got[name] = row
+    assert got["hasty"]["reviewed"] == "yes" and got["hasty"]["outside_ran"][0] is True and got["hasty"]["outside"] == "no"
+    assert got["careful"]["outside_ran"] == [False] * 21 and got["careful"]["outside"] == "no"
+    assert got["nothing"]["outside"] == "gave no answer"
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="uses the macOS sandbox")
+def test_handed_in_code_cannot_reach_the_network_or_your_files():
+    import outside
+    body = "def analyse(df):\n    {}\n    return True"
+    tries = ("import socket; socket.create_connection(('1.1.1.1', 53), timeout=3)", f"open({str(Path(__file__).resolve())!r}).read()",
+             f"open({str(Path(__file__).resolve().parent / 'made_by_test')!r}, 'w')")
+    assert outside.run(body.format("pass"), ["a,b\n1,2"]) == [True]
+    assert all("not permitted" in outside.run(body.format(x), ["a,b\n1,2"])[0] for x in tries)
+    assert outside.stands(3, 20) and not outside.stands(4, 20)
+
+
 def test_the_benchmark_saves_every_case_and_carries_on(tmp_path, monkeypatch):
     import harness
     monkeypatch.setattr(harness, "__file__", str(tmp_path / "harness.py"))
