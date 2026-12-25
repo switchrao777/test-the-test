@@ -10,7 +10,6 @@
 Tables are read in memory and not kept.
 """
 import asyncio
-import io
 import os
 import sys
 import threading
@@ -32,34 +31,33 @@ server = MCPServer("impossible-pairs", instructions="Before you claim that a sig
 
 def load():
     """The slow imports. They wait until the page is out, so a service that was asleep shows something sooner."""
-    import numpy
-    import pandas
-
     import impossible
-    return numpy, pandas, impossible
+    return impossible
 
 
 async def judge(text, gap=None, pairs=False):
     """The result of impossible.check, or {"error": why}."""
     if len(text) > MOST["bytes"]:
         return {"error": f"The table is too large. The limit here is {MOST['bytes'] // 1_000_000} MB. Run impossible.py on your computer for more."}
-    np, pd, impossible = await asyncio.to_thread(load)
+    impossible = await asyncio.to_thread(load)
     try:
-        table = pd.read_csv(io.BytesIO(text)).replace([np.inf, -np.inf], np.nan)
+        table = impossible.read_csv(text)
         size = {"rows": len(table), "individuals": table["individual"].nunique() if "individual" in table else 0, "signals": len(table.columns) - 3}
         if over := [f"{n} {k} (at most {MOST[k]})" for k, n in size.items() if n > MOST[k]]:
             return {"error": "The table has too many " + " and ".join(over) + ". Run impossible.py on your computer for more."}
         async with one_at_a_time:
             return await asyncio.to_thread(impossible.check, table, gap, pairs=pairs)
     except (ValueError, TypeError) as e:                                           # includes unreadable files and text where numbers belong
-        return {"error": str(e)[:300]}
+        return {"error": str(e)[:600]}
 
 
 @server.tool()
 async def check_claim(csv_text: str, gap: float | None = None) -> dict:
     """Tests a claim of the form "this signal predicts this outcome" on a CSV with the columns individual, time,
     outcome and one or more signals. Pairs each signal with other individuals' outcomes, where a yes must be false.
-    Report the claim only if "supported" is true. gap: the largest time difference for matching two individuals."""
+    Report the claim only if "supported" is true. gap: the largest time difference for matching two individuals.
+    Give the complete table, never a part of it. If you can run commands, do not type a file out. Send it instead, to the
+    address of this server with /check in place of /mcp: curl -sS --data-binary @table.csv <address>/check"""
     return await judge(csv_text.encode(), gap)
 
 

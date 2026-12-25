@@ -7,7 +7,6 @@ cloud_run/app.py offers the same tool over HTTP.
 
 The table is read on this computer. Only the summary numbers go back to the agent.
 """
-import pandas as pd
 from mcp.server import MCPServer
 
 import impossible
@@ -21,9 +20,9 @@ def check_claim(csv_path: str, gap: float | None = None) -> dict:
     outcome and one or more signals. Pairs each signal with other individuals' outcomes, where a yes must be false.
     Report the claim only if "supported" is true. gap: the largest time difference for matching two individuals."""
     try:
-        return impossible.check(pd.read_csv(csv_path), gap)
+        return impossible.check(impossible.read_csv(csv_path), gap)
     except (OSError, ValueError) as e:
-        return {"error": str(e)}
+        return {"error": str(e)[:600]}
 
 
 if __name__ == "__main__":

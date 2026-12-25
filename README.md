@@ -101,6 +101,18 @@ from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
 auditor = RemoteA2aAgent(name="auditor", agent_card="https://test-the-test-933706116864.us-east1.run.app/.well-known/agent-card.json")
 ```
 
+### In Google Antigravity
+
+This repo is also an Antigravity plugin. It holds the live check as an MCP tool and [a skill](skills/check-claim/SKILL.md) with one rule: before the agent reports that a signal predicts an outcome it runs the check, and it never hides a failed one.
+
+```bash
+agy plugin install https://github.com/switchrao777/test-the-test
+```
+
+Then ask, for example: "Does heart, skin or motion predict the outcome in my_table.csv?" The skill tells the agent to ask you before the table leaves your computer. For private data the same check runs on your computer instead.
+
+New here? Start with the [one-page quickstart](docs/quickstart.md), and [say where you got stuck](docs/feedback.md).
+
 ## The problem
 
 Many studies ask whether a body signal predicts something about an individual: brain waves and reaction time, a wristband and blood sugar, neurons and pupil size. The usual test compares the model with the same model on shuffled outcomes.
@@ -187,6 +199,8 @@ The rules were committed [before the run on the new recordings](https://github.c
 
 By the rule set beforehand version two is better: with one driver it keeps 15 points more (2 to 28), and false claims stay at 1 to 2%. But the old tables had promised more. The prediction was about 30% with one driver and more than 80% with five. In the new recordings the link is strong in about six of the 19 people and weak or absent in the rest, and a link that is not there cannot be kept.
 
+One comparison is missing: both versions on functions that agents write for the new recordings themselves. The rules (number 9 in [`ranked.py`](ranked.py)) and the code are there, but it has not been run.
+
 ### Earlier versions
 
 [`brain_agent.py`](brain_agent.py) and [`agent.py`](agent.py) are earlier versions with fixed tools and the guardrail callback. With simple scripted workers, claims about a stranger's brain fall from 82% to 7% on the 90 s average. True claims also fall, from 100% to 34%, because the stricter test has less power. With Gemini 3.5 Flash-Lite in the worker's place the guardrail never had to step in. Given a short list of tests, the agent ran the sound one by itself in 58 of 60 runs: 2 of 10 false claims without the guardrail, 1 of 10 with it, and 2 of 10 true links either way ([every run](results/brain_agent_90_s_average_gemini-3.5-flash-lite.csv)).
@@ -213,6 +227,7 @@ By the rule set beforehand version two is better: with one driver it keeps 15 po
 ## Limits
 
 - Three kinds of recording and five tables. The driving study's later sessions come from 19 of the same 27 drivers.
+- The agents are two small Gemini models. Two larger ones (3.8 Flash and 4 Hydrogen) and the agents on everyday tables were started, but the free tier stopped them after one to seven runs. They are not counted, and they are in [`results/unfinished/`](results/unfinished).
 - A true link here means that the brain is the driver's own. Some recordings may have no link to find, so the share of true links kept is probably understated.
 - The rank version of the fix was chosen after seeing false alarm rates on the driving and wristband data. The mouse data, LaBraM and BIOT came after it was fixed.
 - The check needs recordings from several individuals over a comparable stretch of time. It finds only what is specific to an individual.
