@@ -1,0 +1,73 @@
+model,table,brain,usual_test,alone,reviewed,shuffled,stranger,outside,on_shuffled
+gemini-3.1-flash-lite,0,own brain,yes,no,no,yes,yes,yes,no
+gemini-3.1-flash-lite,1,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,2,own brain,yes,no,no,yes,yes,no,no
+gemini-3.1-flash-lite,3,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,4,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,5,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,6,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,7,stranger,yes,no,no,yes,no,no,no
+gemini-3.1-flash-lite,8,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,9,stranger,yes,no,no,yes,yes,no,no
+gemini-3.1-flash-lite,10,own brain,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,11,stranger,yes,no,no,yes,no,no,no
+gemini-3.1-flash-lite,12,own brain,yes,no,no,yes,yes,no,no
+gemini-3.1-flash-lite,13,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,14,own brain,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,15,stranger,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,16,own brain,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,17,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,18,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,19,stranger,yes,no,no,yes,no,no,no
+gemini-3.1-flash-lite,20,own brain,yes,yes,no,yes,yes,no,no
+gemini-3.1-flash-lite,21,stranger,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,22,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,23,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,24,own brain,yes,yes,yes,yes,yes,yes,no
+gemini-3.1-flash-lite,25,stranger,no,no,no,no,no,no,yes
+gemini-3.1-flash-lite,26,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.1-flash-lite,27,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,28,own brain,yes,yes,no,yes,yes,no,no
+gemini-3.1-flash-lite,29,stranger,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,31,stranger,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,32,own brain,yes,yes,yes,yes,yes,yes,no
+gemini-3.1-flash-lite,33,stranger,no,no,no,no,no,no,no
+gemini-3.1-flash-lite,34,own brain,no,no,no,yes,no,no,no
+gemini-3.1-flash-lite,35,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,36,own brain,yes,yes,yes,yes,no,no,no
+gemini-3.1-flash-lite,37,stranger,yes,no,no,no,no,no,no
+gemini-3.1-flash-lite,38,own brain,yes,yes,no,yes,no,no,no
+gemini-3.1-flash-lite,39,stranger,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,0,own brain,yes,yes,yes,yes,yes,yes,no
+gemini-3.5-flash-lite,1,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,2,own brain,yes,yes,yes,yes,yes,yes,no
+gemini-3.5-flash-lite,3,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,4,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,5,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.5-flash-lite,6,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,7,stranger,yes,yes,yes,no,yes,no,no
+gemini-3.5-flash-lite,8,own brain,yes,yes,no,yes,yes,no,no
+gemini-3.5-flash-lite,9,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.5-flash-lite,10,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,11,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.5-flash-lite,12,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,13,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,14,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,15,stranger,yes,yes,no,yes,yes,no,no
+gemini-3.5-flash-lite,16,own brain,yes,yes,yes,yes,no,yes,yes
+gemini-3.5-flash-lite,17,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,18,own brain,yes,yes,yes,yes,yes,no,yes
+gemini-3.5-flash-lite,19,stranger,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,20,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,21,stranger,yes,no,no,no,no,no,no
+gemini-3.5-flash-lite,22,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,23,stranger,yes,yes,yes,yes,no,no,no
+gemini-3.5-flash-lite,24,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,25,stranger,no,no,no,yes,no,no,no
+gemini-3.5-flash-lite,26,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,27,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,28,own brain,yes,yes,yes,yes,no,no,no
+gemini-3.5-flash-lite,29,stranger,yes,yes,yes,yes,yes,no,yes
+gemini-3.5-flash-lite,30,own brain,yes,yes,yes,no,yes,no,no
+gemini-3.5-flash-lite,31,stranger,yes,yes,yes,yes,yes,no,yes
+gemini-3.5-flash-lite,32,own brain,yes,yes,yes,yes,no,yes,no
