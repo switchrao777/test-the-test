@@ -34,6 +34,7 @@ python3.12 -m venv .venv && ./.venv/bin/pip install numpy pandas scipy
 
 Ways 1 and 2 send your table to our server on Google Cloud. The server reads it in memory and does not keep it.
 Way 3 keeps your table on your computer.
+An Antigravity agent can also run the check on your computer. But its model sees whatever the agent reads, so for data that must not leave, use way 3 yourself.
 
 ## Read the answer
 
@@ -48,4 +49,4 @@ Way 3 keeps your table on your computer.
 
 Skip this check if you have fewer than 6 people or only one measurement per person.
 Use a different method to compare groups or to establish cause. Do not use this check to make medical or safety decisions.
-If you cannot send the data to a server, use way 3, or tell the Antigravity agent to run the check on your computer.
+If you cannot send the data to a server, use way 3.

@@ -39,7 +39,10 @@ where it may go:
 > nothing is sent. Which one do you want?
 
 Recommend this computer if the table is about health, customers or employees, or has names in it. If nobody can answer, use this
-computer.
+computer. If sending is refused, do not look for another way to send it.
+
+If the data is private, do not print any rows, because everything you read goes to the model that you run on. Look only at the header
+with `head -n 1`, count rows with `wc -l`, and let the check read the rest. Its error messages say what is wrong with a table.
 
 ## 2. Prepare the table
 
