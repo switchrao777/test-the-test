@@ -11,9 +11,11 @@ answer is known to be no. If it says yes there too, the claim is withdrawn.
   shifted    the known no is the same signal rolled in time by at least 10% of the session, the usual
              way to keep a signal's drift when there is no second person
   audit      not a known no, but a second look: the model is fitted on half of the rows, and its predictions are
-             tested once on the other half, against 200 permutations of the outcomes (Spearman, p < 0.05). This is
-             a version for one claim of the audit for scientific agents by Liu et al. (2026, "Controlling False
-             Discoveries via Auditing Scientific Agents"). The claim stands if the audit says yes as well
+             tested once on the other half, against 200 permutations of the outcomes (Spearman, p < 0.05). The claim
+             stands if the audit says yes as well. This is what the audit for scientific agents by Liu et al. (2026,
+             "Controlling False Discoveries via Auditing Scientific Agents") does when rows count as independent. For
+             claims about time their audit permutes whole panels, which is a swap of strangers, and it needs 25 of
+             them. So this shows what happens without that step. It is not a test of their full method
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Sessions, matching, folds, ridge regression and the 5% level are those of stress.py.
