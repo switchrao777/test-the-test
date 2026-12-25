@@ -38,7 +38,8 @@ Rules, fixed on 24 Dec 2026 before the first run:
      so one that takes the daily rhythm into account answers these correctly.
   8. Added at 21:30 that day, after reading how the agent dealt with the check on the first 16 driver tables, and
      before any run of this: outside. When the agent runs the check itself, it sometimes looks for an analysis that
-     says yes to the first table and no to the second (tables 5, 7, 8, 12, 15), or changes the second table (13).
+     says yes to the first table and no to the second (tables 5, 7, 12, 15), or shuffles the second table itself so
+     that it says no (13).
      Our own words, "change it until it says no there", invite some of that. So here the check is not in its hands.
      It hands in a function and is told that this will be run on signals of others that it cannot see. We run it on
      the first table and on up to 20 strangers. A yes stands if the function says yes to the first table, and to no
