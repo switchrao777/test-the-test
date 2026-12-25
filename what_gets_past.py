@@ -8,6 +8,8 @@ answer is known to be no. If it says yes there too, the claim is withdrawn.
   shuffled   the known no is the same signal with every column shuffled on its own, the check proposed
              for data-analysis agents by Rewolinski et al. (2026, "Sanity Checks for Agentic Data Science")
   stranger   the known no is one more stranger's signal, left in its own order
+  shifted    the known no is the same signal rolled in time by at least 10% of the session, the usual
+             way to keep a signal's drift when there is no second person
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Sessions, matching, folds, ridge regression and the 5% level are those of stress.py.
@@ -18,6 +20,11 @@ Rules, fixed on 24 Dec 2026 before the first run:
   4. Prediction: shuffling lets through about 95% of the false claims everywhere, because the usual test is
      built to say no to shuffled data 95% of the time. One stranger stops at least twice as many as
      shuffling in every setting, and most where the usual test is worst.
+  5. Added later that day, after rules 1 to 4 had been run and before the first run of this one: shifted.
+     Every claim is checked with five random shifts, and the share that pass is averaged over every choice
+     of 1, 3 or 5 of them. Prediction: a shift keeps most of the drift, so it stops at least twice as many
+     false claims as shuffling in every setting. It breaks the drift where the end meets the beginning, so it
+     stops fewer than the same number of strangers in at least five of the seven settings.
 
     python what_gets_past.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge
 """
@@ -31,7 +38,7 @@ import numpy as np
 from own_vs_stranger import people, r2, wrong_driver
 
 HERE = Path(__file__).resolve().parent
-DRAWS, STRANGERS = 200, (1, 3, 5)
+DRAWS, STRANGERS, SHIFTS = 200, (1, 3, 5), 5
 
 
 def yes(model, Z, v, seed):
@@ -42,8 +49,14 @@ def yes(model, Z, v, seed):
     return bool((1 + (R[1:] >= R[0]).sum()) / (1 + DRAWS) < 0.05)
 
 
+def shifts(model, Z, v, seed):
+    """How many of five shifted copies of the signal get a yes."""
+    n, rng = len(v), np.random.default_rng(seed)
+    return sum(yes(model, np.roll(Z, by, axis=0), v, [*seed, s]) for s, by in enumerate(rng.integers(n // 10, n - n // 10, SHIFTS)))
+
+
 def passes(others, k):
-    """Chance that k strangers drawn from these all say no."""
+    """Chance that k controls drawn from these all say no."""
     m, no = len(others), len(others) - sum(others)
     return comb(no, k) / comb(m, k)
 
@@ -62,8 +75,9 @@ def main(kind, which):
             Z = D[a][2][i]
             mixed = np.random.default_rng([k, q, 1]).permuted(Z, axis=0)
             for g, (target, y) in enumerate(D[b][3].items()):
-                rows.append({"a": a, "b": b, "target": target, "own": own, "claim": yes(model, Z, y[j], [k, q, g]),
-                             "on_shuffled": yes(model, mixed, y[j], [k, q, g, 1])})
+                claim = yes(model, Z, y[j], [k, q, g])
+                rows.append({"a": a, "b": b, "target": target, "own": own, "claim": claim, "on_shuffled": yes(model, mixed, y[j], [k, q, g, 1]),
+                             "yes_to_shifts": shifts(model, Z, y[j], [k, q, g, 2]) if claim else ""})
     out = HERE / "results" / f"checks_{kind}_{which}"
     with open(f"{out}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0])
@@ -85,6 +99,8 @@ def main(kind, which):
                         S[k].append(passes(others, k))
             L.append(f"    {what:18s} that pass: shuffled {100 * np.mean([not r['on_shuffled'] for r in claims]):3.0f}%   " +
                      "   ".join(f"{k} stranger{'s' * (k > 1)} {100 * np.mean(S[k]):3.0f}%" for k in STRANGERS) + f"   (of {len(claims)})")
+            P = {k: 100 * np.mean([passes([1] * r["yes_to_shifts"] + [0] * (SHIFTS - r["yes_to_shifts"]), k) for r in claims]) for k in STRANGERS}
+            L.append(f"    {'':18s}                          " + "   ".join(f"{k} shift{'s' * (k > 1)}    {P[k]:3.0f}%" for k in STRANGERS))
     Path(f"{out}.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L), flush=True)
 
