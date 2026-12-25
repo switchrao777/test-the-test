@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "test-the-test",
   "displayName": "Test the Test",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Checks whether a signal really predicts an outcome for individuals, by comparing it with strangers' signals, before your agent reports it.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Do the signals in my_table.csv really predict the outcome? Check it before you answer.",
     "Check the claims in this report against the table they come from.",
-    "My data is private. Check on this computer whether the signal in my_table.csv predicts the outcome."
+    "Without sending my_table.csv to a server, check on this computer whether the signal predicts the outcome."
   ],
   "author": { "name": "Suchith Rao", "url": "https://github.com/switchrao777" },
   "homepage": "https://test-the-test-933706116864.us-east1.run.app",

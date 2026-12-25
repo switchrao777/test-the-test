@@ -49,5 +49,5 @@ def test_the_skill_names_the_real_limits():
 def test_the_skill_never_lets_a_failed_check_pass():
     text = " ".join(SKILL.split())
     for rule in ("Never hide, soften or postpone a failed check", "Is the data private?** Then do not open the table", "the claim is unchecked, and why", "wait for the answer",
-                 "I can run the same check on this computer, and > nothing is sent"):
+                 "I can run the same check on this computer, and nothing goes to that > service"):
         assert rule in text, rule

@@ -39,8 +39,8 @@ The live service is not on this computer. Before you send a table, tell the user
 where it may go:
 
 > Before I report this, I want to check it. I can send the table (my_table.csv, 2,400 rows) to the Test the Test service on Google
-> Cloud, which reads it in memory and does not keep it. If the data is private, I can run the same check on this computer, and
-> nothing is sent. Which one do you want?
+> Cloud, which reads it in memory and does not keep it. Or I can run the same check on this computer, and nothing goes to that
+> service. Which one do you want?
 
 Recommend this computer if the table is about health, customers or employees, or has names in it. If nobody can answer, use this
 computer. If sending is refused, do not look for another way to send it.
