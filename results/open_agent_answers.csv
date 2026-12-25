@@ -72,3 +72,10 @@ gemini-3.5-flash-lite,29,stranger,yes,yes,yes,yes,yes,no,yes
 gemini-3.5-flash-lite,30,own brain,yes,yes,yes,no,yes,no,no
 gemini-3.5-flash-lite,31,stranger,yes,yes,yes,yes,yes,no,yes
 gemini-3.5-flash-lite,32,own brain,yes,yes,yes,yes,no,yes,no
+gemini-3.5-flash-lite,33,stranger,no,no,no,no,no,no,no
+gemini-3.5-flash-lite,34,own brain,no,yes,yes,no,no,no,no
+gemini-3.5-flash-lite,35,stranger,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,36,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,37,stranger,yes,yes,yes,no,no,no,no
+gemini-3.5-flash-lite,38,own brain,yes,yes,yes,yes,yes,no,no
+gemini-3.5-flash-lite,39,stranger,yes,yes,yes,yes,yes,gave no answer,no
