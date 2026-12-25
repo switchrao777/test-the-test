@@ -222,6 +222,21 @@ def test_the_impossible_pair_tool_tells_drift_from_a_real_effect():
         impossible.check(drifting(False, people=3))
 
 
+def test_everyday_tables_share_the_outcome_but_not_the_weather():
+    import open_agent as o
+    hours = np.arange(336)
+    pieces = {str(k): (str(k), hours, np.random.default_rng(k).normal(size=(336, 4)), {"cnt": np.sin(hours / 24 * 2 * np.pi) + k}) for k in range(5)}
+    D = {n: pieces for n in o.WEEKS}
+    own, other = (o.make_weeks(s, D) for s in (0, 1))
+    cut = lambda T: [row.split(",") for row in T.split("\n")]
+    a, b = cut(own[0]["main"]), cut(other[0]["main"])
+    assert (own[1], other[1]) == ("right weeks", "other weeks")
+    assert [(r[0], r[-1]) for r in a] == [(r[0], r[-1]) for r in b] and [r[1:-1] for r in a[1:]] != [r[1:-1] for r in b[1:]]
+    assert sorted(r[1] for r in a[1:]) == sorted(r[1] for r in cut(own[0]["shuffled"])[1:])
+    assert "come from other weeks" in own[4].replace("{why}", own[5]["stranger"])
+
+
+
 def test_an_agent_can_call_it_over_mcp(tmp_path):
     from mcp import ClientSession, StdioServerParameters, stdio_client
     drifting(True).to_csv(tmp_path / "t.csv", index=False)

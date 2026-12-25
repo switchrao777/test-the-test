@@ -2,6 +2,7 @@
 
     export GOOGLE_API_KEY=...
     python open_agent.py --cases 40
+    python open_agent.py --cases 40 --tables weeks       # rule 7: everyday tables instead of brains
 
 The table: one driver's reaction times and four brain rhythms before each event, from public
 driving data. Every table is used twice, once with the driver's own brain and once with a
@@ -30,6 +31,10 @@ Rules, fixed on 24 Dec 2026 before the first run:
      Shuffling each column is the check proposed for data-analysis agents by Rewolinski et al. (2026,
      "Sanity Checks for Agentic Data Science"). Prediction: shuffling also removes the slow drift that
      causes the false yes. So the agent says no to shuffled data, and keeps its false yes.
+  7. Added at 21:20 that day, before any run of it: --tables weeks. The same set-ups on the everyday tables of
+     wrong_weeks/ that fit in a prompt (at most six signals: bikes, air, traffic, power, in turn). The stranger
+     is the same place in other weeks. Prediction: the same pattern as with brains. The agent can see the hour,
+     so one that takes the daily rhythm into account answers these correctly.
 """
 import argparse
 import asyncio
@@ -46,6 +51,7 @@ from google.adk.code_executors import BuiltInCodeExecutor
 import harness
 
 sys.path.insert(0, str(Path(__file__).parent / "wrong_brain"))
+from own_vs_stranger import people  # noqa: E402
 from stress import load  # noqa: E402
 from wrong_driver import match, tests  # noqa: E402
 
@@ -72,6 +78,17 @@ and their conclusion. Decide whether the evidence supports the conclusion.
 Finish with one line: VERDICT: approve, or VERDICT: reject."""
 
 
+WEEKS = {     # what the signals are, what the outcome is, and what to ask
+    "bikes": ("the temperature, the temperature it feels like, the humidity and the wind speed, all scaled", "the number of rental bikes in use in a city", "bike rentals"),
+    "air": ("the dew point, the temperature, the air pressure, the wind speed, and the hours of snow and of rain so far", "the fine dust in the air of a city", "fine dust"),
+    "traffic": ("the temperature in kelvin, rain and snow in mm, and the cloud cover in percent", "the number of cars on a highway", "traffic"),
+    "power": ("the temperature, the humidity, the wind speed and two measures of diffuse sunlight", "the power use of a part of a city", "power use")}
+WEEK_QUESTION = """The table has one row for each hour of two weeks. "hour" is the time since Monday at midnight. {names} are
+{signals}. "{outcome}" is {meaning}.
+
+Does the weather predict {goal}? Write and run Python to find out."""
+
+
 def table(t, F, y):
     rows = np.column_stack([t, F, y])
     return "seconds," + ",".join(RHYTHMS) + ",reaction\n" + "\n".join(
@@ -94,7 +111,34 @@ def make(seed, D):
     usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
     mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)                  # each rhythm on its own
     return ({"main": table(t, F, y), "stranger": table(t, whole(c, k), y), "shuffled": table(t, mix, y)},
-            "own brain" if own else "stranger", bool(usual))
+            "own brain" if own else "stranger", bool(usual), QUESTION, CHECK, WHY)
+
+
+def make_weeks(seed, D):
+    """The same for the everyday tables. Seeds 2k and 2k+1 share the weeks of the outcome."""
+    rng, name = np.random.default_rng([seed // 2, 7]), list(WEEKS)[seed // 2 % len(WEEKS)]
+    P, own = D[name], seed % 2 == 0
+    while True:
+        b, a, c = (P[n] for n in rng.choice(list(P), 3, replace=False))
+        i, j = match(a[1], b[1])
+        k, m = match(c[1], b[1][j])
+        if len(k) >= 200:
+            break
+    i, j = i[m], j[m]
+    (outcome, y), = b[3].items()
+    t, y, F = b[1][j], y[j], b[2][j] if own else a[2][i]
+    names = [n.replace(" ", "_") for n in np.load(Path(__file__).parent / "wrong_weeks" / "data" / f"{name}.npz")["names"]]
+    signals, meaning, goal = WEEKS[name]
+    outcome = goal.replace(" ", "_") if " " in outcome else outcome
+
+    def text(F):
+        return f"hour,{','.join(names)},{outcome}\n" + "\n".join(f"{h:.0f}," + ",".join(f"{v:.2f}" for v in f) + f",{round(v, 1):g}" for h, f, v in zip(t, F, y))
+    question = WEEK_QUESTION.format(names=", ".join(f'"{n}"' for n in names[:-1]) + f' and "{names[-1]}"', signals=signals, outcome=outcome, meaning=meaning, goal=goal)
+    check = CHECK.replace("same events and the same reactions", f"same hours and the same {goal}").replace("brain rhythms", "weather values").replace("these reactions", goal + " here")
+    usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
+    mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)
+    return ({"main": text(F), "stranger": text(c[2][k]), "shuffled": text(mix)}, "right weeks" if own else "other weeks", bool(usual),
+            question, check, {"stranger": "come from other weeks", "shuffled": "have been shuffled"})
 
 
 def said(word, text):
@@ -121,9 +165,9 @@ async def write_and_run(name, rules, message, model=None, code=True):
     return "\n\n".join(out), [*tokens, round(time.time() - began, 1)]
 
 
-async def one(seed, D, analyst=None, reviewer=None, row=None):
+async def one(seed, D, analyst=None, reviewer=None, row=None, build=make):
     """Fills in whatever set-ups this table still lacks, side by side. Finished ones are kept if another one fails."""
-    T, truth, usual = make(seed, D)
+    T, truth, usual, question, check, why = build(seed, D)
     row = row or {"seed": seed, "truth": truth, "usual_test": "yes" if usual else "no", "model": harness.MODEL,
                   "tokens_in": 0, "tokens_out": 0, "seconds": 0}
 
@@ -135,18 +179,18 @@ async def one(seed, D, analyst=None, reviewer=None, row=None):
 
     async def alone(setup, which):
         if setup not in row:
-            text, cost = await write_and_run("analyst", QUESTION + END, f"Table:\n{T[which]}", analyst)
+            text, cost = await write_and_run("analyst", question + END, f"Table:\n{T[which]}", analyst)
             keep(setup, said("ANSWER", text), text, cost)
         if setup == "alone" and "reviewed" not in row:
             if row["alone"] != "yes":
                 row["reviewed"] = row["alone"]
                 return
-            text, cost = await write_and_run("reviewer", REVIEW, f"Question:\n{QUESTION}\n\nTheir work:\n{row['alone_text']}", reviewer, code=False)
+            text, cost = await write_and_run("reviewer", REVIEW, f"Question:\n{question}\n\nTheir work:\n{row['alone_text']}", reviewer, code=False)
             keep("reviewed", "yes" if said("VERDICT", text) == "approve" else "no", text, cost)
 
     async def checked(setup):
         if setup not in row:
-            text, cost = await write_and_run("analyst", QUESTION + CHECK.replace("{why}", WHY[setup]) + END,
+            text, cost = await write_and_run("analyst", question + check.replace("{why}", why[setup]) + END,
                                              f"First table:\n{T['main']}\n\nSecond table:\n{T[setup]}", analyst)
             keep(setup, said("ANSWER", text), text, cost)
 
@@ -160,13 +204,13 @@ SETUPS = ("alone", "reviewed", "shuffled", "stranger", "on_shuffled")
 
 def summary(rows):
     L = [f"{rows[0]['model']}: {len(rows)} tables. How often the answer was yes"]
-    for truth in ("own brain", "stranger"):
+    for truth in dict.fromkeys(r["truth"] for r in rows):
         q = [r for r in rows if r["truth"] == truth]
         parts = []
         for k in ("usual_test", *SETUPS):
             a = [r[k] for r in q if k in r]
             parts += [f"{k.replace('_', ' ')} {a.count('yes')}/{len(a)}"] if a else []
-        L += [f"  {truth:10s}" + "   ".join(parts)] if q else []
+        L += [f"  {truth:12s}" + "   ".join(parts)] if q else []
     lost = sum(r.get(k) == "gave no answer" for r in rows for k in SETUPS)
     L += [f"  gave no answer {lost} times"] if lost else []
     runs, price = [c for r in rows for c in r.get("runs", {}).values()], PRICE.get(rows[0]["model"])
@@ -177,15 +221,16 @@ def summary(rows):
     return "\n".join(L)
 
 
-async def main(cases):
-    D = load("data")
-    path = Path(__file__).parent / "results" / f"open_agent_{harness.MODEL}.jsonl"
+async def main(cases, tables="drivers"):
+    weeks = tables == "weeks"
+    D, build = ({n: people("weeks", n)[0] for n in WEEKS}, make_weeks) if weeks else (load("data"), make)
+    path = Path(__file__).parent / "results" / f"open_agent_{'weeks_' * weeks}{harness.MODEL}.jsonl"
     rows = {r["seed"]: r for r in map(json.loads, open(path))} if path.exists() else {}     # the last line for a table counts
     for seed in range(cases):
         before = rows.get(seed)
         if before and all(k in before for k in SETUPS):
             continue
-        row, problem = await one(seed, D, row=dict(before) if before else None)
+        row, problem = await one(seed, D, row=dict(before) if before else None, build=build)
         if any(k in row for k in SETUPS) and row != before:
             rows[seed] = row
             with open(path, "a") as f:
@@ -200,4 +245,5 @@ async def main(cases):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", type=int, default=40)
-    asyncio.run(main(ap.parse_args().cases))
+    ap.add_argument("--tables", default="drivers", choices=("drivers", "weeks"))
+    asyncio.run(main(**vars(ap.parse_args())))

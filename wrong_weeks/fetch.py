@@ -60,7 +60,8 @@ def pieces(name):
     keep = [keep[i] for i in np.unique(np.linspace(0, len(keep) - 1, min(MOST, len(keep))).round().astype(int))]
     m = np.isin(piece, keep) & (t < LENGTH)
     F = d.drop(columns=outcome)
-    np.savez(HERE / "data" / f"{name}.npz", piece=piece[m], t=t[m], F=F.to_numpy(float)[m], y=d[outcome].to_numpy(float)[m], outcome=outcome)
+    np.savez(HERE / "data" / f"{name}.npz", piece=piece[m], t=t[m], F=F.to_numpy(float)[m], y=d[outcome].to_numpy(float)[m], outcome=outcome,
+             names=np.array(list(F.columns)))
     print(f"{name:8s} {len(keep):2d} pieces, {m.sum()} hours, {F.shape[1]} signals: {', '.join(F.columns[:6])}{' ...' if F.shape[1] > 6 else ''}; "
           f"outcome {outcome}; {d.index[0]:%d %b %Y} to {d.index[-1]:%d %b %Y}; first piece starts {first:%A %d %b %Y}")
 
