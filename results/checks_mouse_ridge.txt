@@ -1,0 +1,7 @@
+[mouse ridge]
+  response      false claims: 417 of 1346 impossible pairs (31%), yes to shuffled data 6%
+    false claims       that pass: shuffled  94%   1 stranger  59%   3 strangers  26%   5 strangers  14%   (of 417)
+    own-signal claims  that pass: shuffled  85%   1 stranger  69%   3 strangers  38%   5 strangers  23%   (of 34)
+  pupil         false claims: 447 of 1346 impossible pairs (33%), yes to shuffled data 5%
+    false claims       that pass: shuffled  95%   1 stranger  45%   3 strangers  19%   5 strangers  11%   (of 447)
+    own-signal claims  that pass: shuffled 100%   1 stranger  60%   3 strangers  33%   5 strangers  22%   (of 29)

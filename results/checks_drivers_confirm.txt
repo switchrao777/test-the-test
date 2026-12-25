@@ -1,0 +1,7 @@
+[drivers confirm]
+  log reaction  false claims: 479 of 1140 impossible pairs (42%), yes to shuffled data 4%
+    false claims       that pass: shuffled  96%   1 stranger  42%   3 strangers  15%   5 strangers   8%   (of 479)
+    own-signal claims  that pass: shuffled  96%   1 stranger  51%   3 strangers  24%   5 strangers  15%   (of 28)
+  90 s average  false claims: 948 of 1140 impossible pairs (83%), yes to shuffled data 6%
+    false claims       that pass: shuffled  94%   1 stranger  14%   3 strangers   1%   5 strangers   0%   (of 948)
+    own-signal claims  that pass: shuffled  94%   1 stranger  15%   3 strangers   2%   5 strangers   0%   (of 32)
