@@ -1,0 +1,7 @@
+[drivers confirm_labram]
+  log reaction  R2: own  0.039, strangers -0.071
+    mean: own signal wins for 18 of 19 people, p = 0.00002, false alarms 7%
+    rank: own signal wins for 17 of 19 people, p = 0.00015, false alarms 4%
+  90 s average  R2: own  0.096, strangers -0.003
+    mean: own signal wins for 16 of 19 people, p = 0.00196, false alarms 3%
+    rank: own signal wins for 16 of 19 people, p = 0.00227, false alarms 4%

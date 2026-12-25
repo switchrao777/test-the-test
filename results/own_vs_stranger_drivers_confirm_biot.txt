@@ -1,0 +1,7 @@
+[drivers confirm_biot]
+  log reaction  R2: own  0.103, strangers -0.066
+    mean: own signal wins for 16 of 19 people, p = 0.00005, false alarms 10%
+    rank: own signal wins for 16 of 19 people, p = 0.00027, false alarms 6%
+  90 s average  R2: own  0.216, strangers  0.048
+    mean: own signal wins for 16 of 19 people, p = 0.00048, false alarms 3%
+    rank: own signal wins for 16 of 19 people, p = 0.00048, false alarms 5%
