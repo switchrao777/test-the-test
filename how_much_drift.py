@@ -17,6 +17,9 @@ Rules, fixed on 24 Dec 2026 before the first run:
   3. Main result: predicted against measured false alarm rate in the seven settings.
   4. Prediction: within 15 percentage points in at least five of the seven. The formula ignores ridge
      shrinkage, the folds and heavy tails, so it can be off. It is reported either way.
+Result: within 15 points in four of the seven, so prediction 4 failed. The order of the settings is nearly
+right, but every rate is too low (by 4 to 21 points). One likely reason is that the autocorrelation of a
+finished recording understates its slowest changes. An improved formula would need new data to test it on.
 
     python how_much_drift.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge
 """
