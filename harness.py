@@ -29,29 +29,47 @@ def gemini():
         attempts=6, initial_delay=4, max_delay=60, http_status_codes=[429, 500, 502, 503, 504]))
 
 
+async def talk(agent, message, each, tokens, limit=20):
+    """Runs one agent on one message. Stops when each(event) returns something true, or at the step limit."""
+    runner = InMemoryRunner(agent=agent, app_name="test_the_test")
+    session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
+    ask = types.Content(role="user", parts=[types.Part(text=message)])
+    try:
+        async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
+                                            run_config=RunConfig(max_llm_calls=limit)):
+            if use := event.usage_metadata:
+                tokens[0] += use.prompt_token_count or 0
+                tokens[1] += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
+            if each(event):
+                break
+    except LlmCallsLimitExceededError:
+        pass                                     # running out of steps is an answer too
+
+
 async def run(case, mode, rules, question, test_tool, model=None):
     """One agent, one case. Returns its final answer; the tools it called are left in case.calls."""
     tools = [t for t in case.tools() if mode != "plain" or t.__name__ != test_tool]
     agent = LlmAgent(name="worker", model=model or gemini(), instruction=rules, tools=tools,
                      before_tool_callback=case.gate if mode == "gate" else None)
-    runner = InMemoryRunner(agent=agent, app_name="test_the_test")
-    session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
-    ask = types.Content(role="user", parts=[types.Part(text=question)])
     case.calls, case.model, case.tokens = [], MODEL, [0, 0]
-    try:
-        async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
-                                            run_config=RunConfig(max_llm_calls=20)):
-            case.calls += [f"{c.name}({', '.join(str(v) for v in (c.args or {}).values())})"
-                           for c in event.get_function_calls()]
-            case.model = getattr(event, "model_version", None) or case.model
-            if use := event.usage_metadata:
-                case.tokens[0] += use.prompt_token_count or 0
-                case.tokens[1] += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
-            if case.outcome:
-                break
-    except LlmCallsLimitExceededError:
-        pass                                     # 20 steps without a final answer is an answer too
+
+    def each(event):
+        case.calls += [f"{c.name}({', '.join(str(v) for v in (c.args or {}).values())})"
+                       for c in event.get_function_calls()]
+        case.model = getattr(event, "model_version", None) or case.model
+        return case.outcome
+
+    await talk(agent, question, each, case.tokens)
     return case.outcome or "gave no answer"
+
+
+def stop(e, where):
+    """Says why a run stopped. Exit code 1 means it is worth trying again later."""
+    why, busy = str(e).split("\n")[0][:200], getattr(e, "code", None) in (429, 500, 502, 503, 504)
+    if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
+        why = "Google did not accept that API key. Check it and try again."
+    print(f"\nStopped at {where}: {why}\nFinished cases are saved. Run the same command again to carry on.")
+    raise SystemExit(1 if busy else 2)
 
 
 async def bench(name, make, solve, test_tool, cases):
@@ -74,13 +92,8 @@ async def bench(name, make, solve, test_tool, cases):
                 try:
                     said = await solve(case, mode)
                 except Exception as e:
-                    why, busy = str(e).split("\n")[0][:200], getattr(e, "code", None) in (429, 500, 502, 503, 504)
-                    if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
-                        why = "Google did not accept that API key. Check it and try again."
                     summary(path)
-                    print(f"\nStopped at case {seed} ({mode}): {why}\n"
-                          "Finished cases are saved. Run the same command again to carry on.")
-                    raise SystemExit(1 if busy else 2)     # 1: worth trying again later
+                    stop(e, f"case {seed} ({mode})")
                 row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked,
                                         any(c.startswith(test_tool) for c in case.calls),
                                         " > ".join(case.calls), case.model, *case.tokens)))

@@ -95,6 +95,29 @@ def test_the_gate_stops_a_claim_about_a_strangers_brain():
         assert said == answer and study.blocked == int(mode == "gate")
 
 
+class Says(BaseLlm):
+    """Answers with one fixed text."""
+    text: str = ""
+
+    async def generate_content_async(self, llm_request, stream=False):
+        yield LlmResponse(content=types.Content(role="model", parts=[types.Part(text=self.text)]))
+
+
+@pytest.mark.skipif(not any(Path("wrong_brain/data").glob("*.npz")), reason="run wrong_brain/fetch.py first")
+def test_a_second_agent_can_reject_a_claim():
+    import open_agent as o
+    D = o.load("data")
+    yes, answers = Says(model="s", text="It does.\nANSWER: yes"), {}
+    for verdict in ("approve", "reject"):
+        row = asyncio.run(o.one(1, D, analyst=yes, reviewer=Says(model="s", text=f"VERDICT: {verdict}")))
+        assert row["truth"] == "stranger" and row["alone"] == "yes"
+        answers[verdict] = row["reviewed"]
+    assert answers == {"approve": "yes", "reject": "no"}
+    own, other = o.make(0, D), o.make(1, D)
+    ends = lambda text: [line.split(",")[-1] for line in text.split("\n")]
+    assert ends(own[0]) == ends(other[0]) == ends(own[1]) and own[0] != other[0]     # same reactions, other brain
+
+
 def test_the_benchmark_saves_every_case_and_carries_on(tmp_path, monkeypatch):
     import harness
     monkeypatch.setattr(harness, "__file__", str(tmp_path / "harness.py"))

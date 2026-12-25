@@ -54,9 +54,14 @@ def group_p(score, who):
     return wilcoxon(x, alternative="greater").pvalue, int((x > 0).sum()), len(x)
 
 
-def main(kind, which):
+def pairs(kind, which):
+    """R2 of person b's own signal and of every stranger a's, on the same outcomes and folds. Kept in cache/."""
+    f = HERE / "cache" / f"{kind}_{which}.npz"
+    if f.exists():
+        z = np.load(f)
+        return z["who"], {t: (z["own " + t], z["far " + t]) for t in z["targets"]}
     D, model, least = people(kind, which)
-    names, L = list(D), [f"[{kind} {which}]"]
+    names, out = list(D), {}
     for target in next(iter(D.values()))[3]:
         own, far = np.full((len(names),) * 2, np.nan), np.full((len(names),) * 2, np.nan)
         for q, b in enumerate(names):
@@ -71,14 +76,24 @@ def main(kind, which):
                 folds = np.array_split(rng.permutation(len(i)), wrong_driver.FOLDS)
                 v = Yb[target][j][:, None]
                 own[k, q], far[k, q] = r2(model, Fb[j], v, folds)[0], r2(model, D[a][2][i], v, folds)[0]
-        use = np.isfinite(far).sum(0) >= 5
-        who = np.array([D[b][0] for b in names])
+        out[target] = own, far
+    f.parent.mkdir(exist_ok=True)
+    who = np.array([D[b][0] for b in names])
+    np.savez(f, who=who, names=names, targets=list(out), **{f"{n} {t}": m for t, v in out.items() for n, m in zip(("own", "far"), v)})
+    return who, out
+
+
+def main(kind, which):
+    who, R = pairs(kind, which)
+    N, L = len(who), [f"[{kind} {which}]"]
+    for target, (own, far) in R.items():
         ok = np.isfinite(far)
-        real = {"mean": np.array([np.mean((own - far)[ok[:, q], q]) if use[q] else np.nan for q in range(len(names))]),
-                "rank": np.array([np.mean((own > far)[ok[:, q], q]) - 0.5 if use[q] else np.nan for q in range(len(names))])}
+        use = ok.sum(0) >= 5
+        real = {"mean": np.array([np.mean((own - far)[ok[:, q], q]) if use[q] else np.nan for q in range(N)]),
+                "rank": np.array([np.mean((own > far)[ok[:, q], q]) - 0.5 if use[q] else np.nan for q in range(N)])}
         rng, alarms = np.random.default_rng(0), []
         for _ in range(1000):                    # a stranger stands in for the person's own signal
-            s = np.full((2, len(names)), np.nan)
+            s = np.full((2, N), np.nan)
             for q in np.where(use)[0]:
                 k = rng.choice(np.where(ok[:, q])[0])
                 rest = np.delete(far[:, q], k)
