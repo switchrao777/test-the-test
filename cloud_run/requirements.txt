@@ -1,3 +1,4 @@
+a2a-sdk[http-server]==1.4.1
 mcp==2.4.1
 numpy==2.5.5
 pandas==3.1.2

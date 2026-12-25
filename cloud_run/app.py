@@ -1,10 +1,11 @@
-"""The impossible-pair check as a small web service: a page, a JSON endpoint and a tool for AI agents.
+"""The impossible-pair check as a small web service: a page, a JSON endpoint, a tool for AI agents, and an agent itself.
 
     uvicorn --app-dir cloud_run app:app --port 8080
 
     GET  /         a page to try it on
     POST /check    a CSV as the body, the result as JSON (with ?pairs=1 also every single pair)
-         /mcp      the same check over the Model Context Protocol
+         /mcp      the same check as a tool, over the Model Context Protocol
+         /a2a      the same check as an agent, over the Agent2Agent protocol (its card: /.well-known/agent-card.json)
 
 Tables are read in memory and not kept.
 """
@@ -13,10 +14,12 @@ import io
 import os
 import sys
 import threading
+from functools import cache
 from pathlib import Path
 
 from mcp.server import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
+from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,15 +63,46 @@ async def check_claim(csv_text: str, gap: float | None = None) -> dict:
     return await judge(csv_text.encode(), gap)
 
 
-@server.custom_route("/check", methods=["POST"])
-async def check(request):
+async def read(request, most):
+    """The body, cut off soon after the limit."""
     body = b""
     async for part in request.stream():
         body += part
-        if len(body) > MOST["bytes"]:
+        if len(body) > most:
             break
-    result = await judge(body, pairs="pairs" in request.query_params)
+    return body
+
+
+@server.custom_route("/check", methods=["POST"])
+async def check(request):
+    result = await judge(await read(request, MOST["bytes"]), pairs="pairs" in request.query_params)
     return JSONResponse(result, status_code=400 if "error" in result else 200)
+
+
+@cache
+def auditor():
+    """The A2A agent, loaded when the first agent asks for it."""
+    import a2a_agent
+    return a2a_agent, a2a_agent.answer(judge)
+
+
+@server.custom_route("/.well-known/agent-card.json", methods=["GET"])
+async def agent_card(request):
+    agent, _ = await asyncio.to_thread(auditor)
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)          # Cloud Run ends the encryption before this service
+    return JSONResponse(agent.agent_card_to_dict(agent.card(f"{scheme}://{request.url.netloc}")))
+
+
+@server.custom_route("/a2a", methods=["POST"])
+async def ask_auditor(request):
+    _, answer = await asyncio.to_thread(auditor)
+    body = await read(request, MOST["bytes"] + 100_000)
+    if len(body) > MOST["bytes"] + 100_000:
+        return JSONResponse({"error": "The table is too large."}, status_code=413)
+
+    async def whole():
+        return {"type": "http.request", "body": body}
+    return await answer(Request(request.scope, whole))
 
 
 @server.custom_route("/", methods=["GET"])

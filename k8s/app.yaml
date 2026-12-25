@@ -1,0 +1,68 @@
+# The same container on Kubernetes: two copies, more when they are busy, and new ones for any that die.
+#
+#   docker build -t test-the-test . && kind create cluster && kind load docker-image test-the-test
+#   kubectl apply -f k8s/app.yaml && kubectl port-forward service/test-the-test 8080:80
+#
+# GitHub Actions does this in a fresh cluster on every push (.github/workflows/tests.yml).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-the-test
+  labels: {app: test-the-test}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: test-the-test}
+  template:
+    metadata:
+      labels: {app: test-the-test}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: web
+          image: test-the-test
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 20
+            timeoutSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-the-test
+spec:
+  selector: {app: test-the-test}
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: test-the-test
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: test-the-test}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

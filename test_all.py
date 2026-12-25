@@ -1,7 +1,12 @@
 """python -m pytest -q      (no API key needed: a scripted stand-in plays the model)"""
 import asyncio
 import json
+import os
+import socket
+import subprocess
 import sys
+import time
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -280,6 +285,35 @@ def test_the_web_service_checks_a_table_and_refuses_bad_ones():
             assert reply.status_code == 400 and reply.json()["error"]
         reply = web.post("/mcp", json=ask, headers={"accept": "application/json, text/event-stream"})
         assert json.loads(reply.json()["result"]["content"][0]["text"])["supported"] is False
+
+
+def test_another_agent_hands_its_claim_to_the_auditor_over_a2a():
+    pytest.importorskip("a2a", reason="needs google-adk[a2a]")
+    from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+
+    import harness
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    card, web = f"http://127.0.0.1:{port}/.well-known/agent-card.json", subprocess.Popen([sys.executable, "cloud_run/app.py"], env={**os.environ, "PORT": str(port)}, stderr=subprocess.DEVNULL)
+
+    def ask(message):
+        said = []
+        asyncio.run(harness.talk(RemoteA2aAgent(name="auditor", agent_card=card), message,
+                                 lambda e: said.extend(p.text for p in (e.content.parts if e.content else []) if p.text), [0, 0]))
+        return said[0]
+    try:
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(card)
+                break
+            except OSError:
+                time.sleep(0.1)
+        for name, start in (("drift", "Not supported."), ("real", "Supported.")):
+            assert ask("Does the heart signal predict the outcome? My table:\n\n" + Path(f"examples/{name}.csv").read_text() + "\nThanks!").startswith(start)
+        assert ask("Trust me, my signal works.").startswith("Send the table as CSV")
+    finally:
+        web.terminate()
 
 
 def test_everyday_tables_share_the_outcome_but_not_the_weather(monkeypatch):
