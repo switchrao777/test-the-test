@@ -1,0 +1,2 @@
+home     as it is                 median R2 own  0.321, other weeks  0.204; the right weeks win in 6 of 6 pieces, p = 0.0156
+home     without the usual week   median R2 own  0.178, other weeks  0.094; the right weeks win in 6 of 6 pieces, p = 0.0156

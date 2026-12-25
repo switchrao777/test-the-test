@@ -1,0 +1,2 @@
+traffic  as it is                 median R2 own  0.066, other weeks  0.064; the right weeks win in 15 of 30 pieces, p = 0.4754
+traffic  without the usual week   median R2 own  0.011, other weeks  0.006; the right weeks win in 16 of 30 pieces, p = 0.2584

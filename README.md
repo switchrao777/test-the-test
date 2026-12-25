@@ -34,6 +34,8 @@ The cause is slow drift: both individuals change over the session, and shuffling
 | Weather to highway traffic | 27 of 30 | 83% | **No**, p = 0.55 |
 | Weather to city power use | 16 of 17 | 94% | **No**, p = 0.61 |
 
+A second look with separate code, after taking out the usual daily and weekly rhythm, gives the same answers (`wrong_weeks/second_look.py`).
+
 ## A shuffled check does not catch it
 
 A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 5,853 false claims, in all 12 settings, because shuffling also removes the drift and the daily rhythm that caused them. The same signal rolled in time lets through 0 to 73%, so even a single recording allows a far better check. One stranger's signal lets through 0 to 59%, less than a shift in 10 of the 12, and five strangers 0 to 17% (`what_gets_past.py`).

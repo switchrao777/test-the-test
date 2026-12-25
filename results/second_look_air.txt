@@ -1,0 +1,2 @@
+air      as it is                 median R2 own  0.571, other weeks  0.147; the right weeks win in 30 of 30 pieces, p = 0.0000
+air      without the usual week   median R2 own  0.492, other weeks  0.177; the right weeks win in 30 of 30 pieces, p = 0.0000

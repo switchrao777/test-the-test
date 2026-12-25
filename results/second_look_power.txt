@@ -1,0 +1,2 @@
+power    as it is                 median R2 own  0.202, other weeks  0.206; the right weeks win in 6 of 17 pieces, p = 0.6549
+power    without the usual week   median R2 own  0.082, other weeks  0.058; the right weeks win in 11 of 17 pieces, p = 0.1622

@@ -1,0 +1,2 @@
+bikes    as it is                 median R2 own  0.262, other weeks  0.144; the right weeks win in 25 of 30 pieces, p = 0.0000
+bikes    without the usual week   median R2 own  0.179, other weeks  0.029; the right weeks win in 29 of 30 pieces, p = 0.0000
