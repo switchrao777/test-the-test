@@ -1,0 +1,4 @@
+30 papers, 2541 passages (median 78 per paper). How often the right passage is found
+  vectors  in the first 1: 10 of 30   in the first 3: 18 of 30   in the first 5: 21 of 30
+  keywords in the first 1: 14 of 30   in the first 3: 19 of 30   in the first 5: 22 of 30
+  both     in the first 1: 12 of 30   in the first 3: 19 of 30   in the first 5: 26 of 30

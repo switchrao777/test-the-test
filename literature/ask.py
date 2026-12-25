@@ -3,6 +3,8 @@
 Finding passages: the text is cut into passages of up to 120 words, at sentence ends. A small open
 embedding model that runs on this computer (bge-small-en-v1.5, MIT licence) turns the passages and the
 question into vectors, and the closest passages are returned. Plain keyword search (BM25) is the one to beat.
+Result of the first run (results/literature_find.txt): vectors alone did not beat keywords, both together did.
+So the agent searches with both.
 
 Answering: a Gemini agent on Google ADK searches the paper with a tool and files a report with a quote.
 A gate blocks any report whose quote is not in the paper word for word.
@@ -100,6 +102,19 @@ class Keywords:
         return s
 
 
+def place(score):
+    return np.argsort(np.argsort(-score))
+
+
+class Both:
+    """Merges the two rankings in the usual way (reciprocal rank fusion)."""
+    def __init__(self, P):
+        self.parts = Vectors(P), Keywords(P)
+
+    def score(self, q):
+        return sum(1 / (60 + place(s.score(q))) for s in self.parts)
+
+
 def find():
     gold, rank, sizes = json.loads((HERE / "gold.json").read_text()), {"vectors": [], "keywords": [], "both": []}, []
     for k, phrase in gold.items():
@@ -107,11 +122,9 @@ def find():
         right = [i for i, p in enumerate(P) if phrase in p]
         assert right, k
         sizes.append(len(P))
-        place = lambda s: np.argsort(np.argsort(-s))
-        v, w = place(Vectors(P).score(QUERY)), place(Keywords(P).score(QUERY))
-        both = place(1 / (60 + v) + 1 / (60 + w))                      # the usual way to merge two rankings
-        for name, r in zip(rank, (v, w, both)):
-            rank[name].append(int(min(r[right])) + 1)
+        both = Both(P)
+        for name, s in zip(rank, (*both.parts, both)):
+            rank[name].append(int(min(place(s.score(QUERY))[right])) + 1)
     L = [f"{len(gold)} papers, {sum(sizes)} passages (median {np.median(sizes):.0f} per paper). How often the right passage is found"]
     for name, r in rank.items():
         L.append(f"  {name:9s}" + "   ".join(f"in the first {k}: {sum(x <= k for x in r):2d} of {len(r)}" for k in (1, 3, 5)))
@@ -123,7 +136,7 @@ class Paper:
     """The tools and the gate for one paper."""
     def __init__(self, pmcid, most=5):
         self.P, self.answer, self.blocked = passages(text(pmcid)), None, 0
-        self.flat, self.index, self.most = self.plain(" ".join(self.P)), Vectors(self.P), most
+        self.flat, self.index, self.most = self.plain(" ".join(self.P)), Both(self.P), most
 
     @staticmethod
     def plain(s):
@@ -131,7 +144,7 @@ class Paper:
 
     def tools(self):
         def search_paper(query: str) -> list[str]:
-            """Returns the passages of the paper that are closest in meaning to the query."""
+            """Returns the passages of the paper that fit the query best, by meaning and by words."""
             return [self.P[i] for i in np.argsort(-self.index.score(query))[:self.most]]
 
         def report(tested_on_training_individuals: str, quote: str) -> str:

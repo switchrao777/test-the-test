@@ -173,3 +173,28 @@ def test_slow_drift_fools_the_usual_test_and_noise_does_not():
             p.append(tests(Z, y, rng)["standard"] < 0.05)
         yes[kind] = np.mean(p)
     assert yes["drift"] > 0.9 and yes["noise"] < 0.2
+
+
+def test_the_paper_reader_finds_passages_and_blocks_made_up_quotes(monkeypatch):
+    sys.path.insert(0, "literature")
+    import ask
+    body = ["The mice ran on a wheel for one hour each day.", "Pupil size was measured with a camera at thirty frames per second.",
+            "We trained the model on random folds of trials from the same mice.", "The authors thank the animal care staff for their help."]
+    monkeypatch.setattr(ask, "text", lambda k: " ".join(body))
+    monkeypatch.setattr(ask, "passages", lambda t, most=120: body)
+    monkeypatch.setattr(ask, "Both", ask.Keywords)                              # no model download in the tests
+    paper = ask.Paper("x", most=1)
+    search_paper, report = paper.tools()
+    assert search_paper("random folds of trials") == [body[2]]
+    tool = lambda f: type("Tool", (), {"name": f.__name__})
+    assert "error" in paper.gate(tool(report), {"quote": "We tested the model only on new mice."}, None)
+    assert "error" in paper.gate(tool(report), {"quote": "random folds"}, None)                            # too short to prove anything
+    assert paper.gate(tool(report), {"quote": "We trained the model on random folds of trials"}, None) is None and paper.blocked == 2
+
+
+def test_passages_keep_every_word_and_stay_short():
+    sys.path.insert(0, "literature")
+    import ask
+    t = " ".join(f"Sentence number {k} has exactly eight words here." for k in range(100))
+    P = ask.passages(t)
+    assert " ".join(P) == t and max(len(p.split()) for p in P) <= 120 and len(P) > 5

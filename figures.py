@@ -189,7 +189,7 @@ def drift_figure():
 
 
 def checks_figure():
-    """What gets past each check, from the .txt files of checks.py."""
+    """What gets past each check, from the .txt files of what_gets_past.py."""
     rows = [("Brain waves to each reaction", "drivers_data", "log reaction"), ("  35 sessions kept aside", "drivers_confirm", "log reaction"),
             ("Brain waves to 90 s average", "drivers_data", "90 s average"), ("  35 sessions kept aside", "drivers_confirm", "90 s average"),
             ("Wristband to blood sugar", "wristband_ridge", "log glucose"), ("Mouse neurons to response time", "mouse_ridge", "response"),
