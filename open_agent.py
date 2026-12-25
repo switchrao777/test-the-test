@@ -46,6 +46,8 @@ Rules, fixed on 24 Dec 2026 before the first run:
      more strangers than a sound test would (binomial, 5% level: at most 3 of 20). No function that works is no
      claim. Prediction: fewer false claims than in any set-up where the agent checks itself, and fewer true ones too,
      because an unsound analysis is stopped even when its answer happens to be right.
+  9. Added at 23:35 that day, before any run of it: a fourth model, Gemini 3.1 Flash-Lite, on the same 40 tables. The day's
+     free requests for 3.5 Flash-Lite ran out at table 32. That run is finished the next day. Both are reported in full.
 """
 import argparse
 import asyncio
@@ -68,7 +70,7 @@ from stress import load  # noqa: E402
 from wrong_driver import match, tests  # noqa: E402
 
 RHYTHMS = ("delta", "theta", "alpha", "beta")
-PRICE = {"gemini-4-hydrogen": (1.50, 7.50), "gemini-3.8-flash": (0.75, 3.75), "gemini-3.5-flash-lite": (0.30, 2.50)}
+PRICE = {"gemini-4-hydrogen": (1.50, 7.50), "gemini-3.8-flash": (0.75, 3.75), "gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.1-flash-lite": (0.25, 1.50)}
 # dollars per million tokens in and out on Google's paid tier, 24 Dec 2026. The runs here used the free tier.
 QUESTION = """The table has one row for each event in about an hour of simulated driving. "seconds" is the time since
 the start. "delta", "theta", "alpha" and "beta" are the strength of this driver's brain rhythms in the 3 seconds
@@ -286,12 +288,13 @@ def summary(rows):
     return "\n".join(L)
 
 
-async def main(cases, tables="drivers"):
+async def main(cases, tables="drivers", share="0/1"):
     weeks = tables == "weeks"
     D, build = ({n: people("weeks", n)[0] for n in WEEKS}, make_weeks) if weeks else (load("data"), make)
-    path = Path(__file__).parent / "results" / f"open_agent_{'weeks_' * weeks}{harness.MODEL}.jsonl"
+    part, of = map(int, share.split("/"))                                                   # workers side by side each keep their own file
+    path = Path(__file__).parent / "results" / f"open_agent_{'weeks_' * weeks}{harness.MODEL}{f'_part{part}' * (of > 1)}.jsonl"
     rows = {r["seed"]: r for r in map(json.loads, open(path))} if path.exists() else {}     # the last line for a table counts
-    for seed in range(cases):
+    for seed in range(part, cases, of):
         before = rows.get(seed)
         if before and all(k in before for k in SETUPS):
             continue
@@ -311,4 +314,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", type=int, default=40)
     ap.add_argument("--tables", default="drivers", choices=("drivers", "weeks"))
+    ap.add_argument("--share", default="0/1", help="only every n-th table: 0/4, 1/4, 2/4 and 3/4 split the work over four workers")
     asyncio.run(main(**vars(ap.parse_args())))

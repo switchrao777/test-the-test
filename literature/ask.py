@@ -16,6 +16,8 @@ Rules, fixed on 24 Dec 2026 before the first run:
      written once and not tuned: QUERY below.
   3. Answering is scored against the "same individuals" column of table.csv.
   4. Only if the answers agree with at least 27 of the 30 is the agent used to count more papers.
+  5. Added at 23:35 that day: the day's free requests for Gemini 3.5 Flash-Lite ran out after 7 papers (6 agreed). All 30 are
+     also answered by Gemini 3.1 Flash-Lite. Both scores are reported, whichever is better.
 
     python literature/ask.py find          # no key needed
     python literature/ask.py answer        # needs GOOGLE_API_KEY
