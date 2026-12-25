@@ -2,17 +2,22 @@
 
 **Evals and guardrails for AI data agents. Ask an analysis a question whose answer must be no. If it says yes, the analysis is broken, not the world.**
 
+### [Try it live](https://test-the-test-933706116864.us-east1.run.app)
+
 [![tests](https://github.com/switchrao777/test-the-test/actions/workflows/tests.yml/badge.svg)](https://github.com/switchrao777/test-the-test/actions/workflows/tests.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)
 ![Gemini API](https://img.shields.io/badge/Gemini-API-8E75B2?logo=googlegemini&logoColor=white)
 ![BigQuery](https://img.shields.io/badge/Google%20Cloud-BigQuery-669DF6?logo=googlebigquery&logoColor=white)
+![Cloud Run](https://img.shields.io/badge/Cloud%20Run-live-4285F4?logo=googlecloud&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-server-1c1c1a)
 ![PyTorch](https://img.shields.io/badge/PyTorch-3%20foundation%20models-EE4C2C?logo=pytorch&logoColor=white)
 
 AI agents now analyse data on their own. On anything that drifts over time (brain waves, blood sugar, traffic, power use) the standard test says yes even when the signal belongs to **the wrong person**. A published check for data agents does not catch it. This repo measures how often that happens, provides a check that does catch it, and puts that check around Gemini agents as a guardrail.
 
 ![False claims that get past each check](figures/fig4_checks.png)
+
+This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/hroc-ncan) at the National Center for Adaptive Neurotechnologies, where brain recordings run for weeks and drift the whole time. Everything here uses public or made-up data and no lab code.
 
 ## Results
 
@@ -47,7 +52,7 @@ flowchart LR
 | **MCP server** | The check as a tool any agent can call, on your computer or over HTTP | [`mcp_server.py`](mcp_server.py), [`cloud_run/`](cloud_run/app.py) |
 | **RAG with a citation gate** | Embeddings and BM25 merged by reciprocal rank fusion over 2,541 passages. An ADK agent answers from them, and an answer is blocked if its quote is not in the paper word for word | [`literature/ask.py`](literature/ask.py) |
 | **BigQuery** | The false alarm rate as one SQL query, checked against DuckDB | [`bigquery/`](bigquery/README.md) |
-| **Container** | Web page, JSON API and MCP endpoint in one image, built and tested on every push | [`Dockerfile`](Dockerfile) |
+| **Cloud Run service** | Web page, JSON API and MCP endpoint in one container, built and tested on every push. [Live here](https://test-the-test-933706116864.us-east1.run.app) | [`Dockerfile`](Dockerfile) |
 | **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
 | **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
 | **Tests** | 20 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
@@ -69,15 +74,15 @@ Your own table needs the columns `individual`, `time`, `outcome` and one or more
 
 ### As a web service
 
-`docker build -t test-the-test . && docker run -p 8080:8080 test-the-test`, then open `localhost:8080`. Every square is one person's signal tested on one person's outcome. In both examples the usual test says yes almost everywhere. Only the comparison with strangers, on the right, tells them apart.
+It runs on Cloud Run: **[open the live page](https://test-the-test-933706116864.us-east1.run.app)**. Or on your own computer: `docker build -t test-the-test . && docker run -p 8080:8080 test-the-test`, then open `localhost:8080`. Every square is one person's signal tested on one person's outcome. In both examples the usual test says yes almost everywhere. Only the comparison with strangers, on the right, tells them apart.
 
 ![The web page: "No. A stranger's signal does just as well." for the drift example, and "Yes. People's own signals do better." for the real one](figures/web.png)
 
-A Google ADK agent connects to it like this:
+Any Google ADK agent can use the live check as a tool:
 
 ```python
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
-tools = [McpToolset(connection_params=StreamableHTTPConnectionParams(url="http://localhost:8080/mcp"))]
+tools = [McpToolset(connection_params=StreamableHTTPConnectionParams(url="https://test-the-test-933706116864.us-east1.run.app/mcp"))]
 ```
 
 ## The problem
