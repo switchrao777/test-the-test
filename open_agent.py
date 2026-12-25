@@ -17,6 +17,7 @@ Four set-ups:
   shuffled   the same words, but the second table is the first one with each brain rhythm shuffled
 And once more with the shuffled table alone (on_shuffled), to see what the agent says about it.
   outside    the agent hands in its analysis as a function. We run it on strangers that the agent never sees
+  ranked     the function returns a score, and this table has to score higher than those strangers (--setups ranked)
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Drivers and strangers are drawn at random, not picked for giving a false alarm.
@@ -48,6 +49,10 @@ Rules, fixed on 24 Dec 2026 before the first run:
      because an unsound analysis is stopped even when its answer happens to be right.
   9. Added at 23:35 that day, before any run of it: a fourth model, Gemini 3.1 Flash-Lite, on the same 40 tables. The day's
      free requests for 3.5 Flash-Lite ran out at table 32. That run is finished the next day. Both are reported in full.
+ 10. Added on 25 Dec, before any run of it: ranked. The check in rule 8 let no false claim through, but stopped 32 of 40 true ones.
+     Here the agent hands in a score instead of a yes or no, and the claim stands if this table scores higher than all 20 strangers
+     on the same rows. --tables new are 35 recordings that no agent had seen, each used with its own brain and with a stranger's.
+     The rules of that test are in ranked.py.
 """
 import argparse
 import asyncio
@@ -55,6 +60,7 @@ import json
 import re
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -92,6 +98,13 @@ When you are done, hand in your analysis as one Python function, analyse(df). It
 as a pandas DataFrame, and returns True if the brain rhythms predict the reactions there and False if not. Write it
 out in full in one code block at the end, with its imports. We will run it on this table, and on tables with brain
 rhythms from other people, where the right answer is False. You cannot see those."""
+SCORE_IN = """
+
+When you are done, hand in your analysis as one Python function, score(df). It gets a table with the same columns
+as a pandas DataFrame, and returns one number: the higher it is, the stronger the evidence that the brain rhythms
+predict the reactions there. Do not compare it with a cut-off. Write it out in full in one code block at the end,
+with its imports. We will run it on this table, and on tables with brain rhythms from other people, which cannot
+predict these reactions. A yes only counts if this table scores higher than those. You cannot see those."""
 REVIEW = """A colleague analysed a data set and wants to report a finding. You get the question, their code, its output
 and their conclusion. Decide whether the evidence supports the conclusion.
 
@@ -115,11 +128,16 @@ def table(t, F, y):
         f"{r[0]:.0f}," + ",".join(f"{v:.2f}" for v in r[1:-1]) + f",{r[-1]:.3f}" for r in rows)
 
 
-def make(seed, D):
-    """({which: table}, own brain or stranger, does the usual test say yes). Seeds 2k and 2k+1 share a driver."""
+def make(seed, D, each=False):
+    """({which: table}, own brain or stranger, does the usual test say yes). Seeds 2k and 2k+1 share a driver.
+    With each=True recording k is the outcome, so every recording is used once (rule 10)."""
     rng, names = np.random.default_rng(seed // 2), list(D)
     while True:
-        b, a, c = (D[n] for n in rng.choice(names, 3, replace=False))
+        b, a, c = rng.choice(names, 3, replace=False)
+        b, other = names[seed // 2] if each else b, a
+        b, a, c = D[b], D[a], D[c]
+        if b["driver"] in (a["driver"], c["driver"]):                           # only the unused recordings have two of one driver
+            continue
         i, j = match(a["t"], b["t"])
         k_c, m = match(c["t"], b["t"][j]) if len(j) else ([], [])
         if len(k_c) >= 100:
@@ -130,13 +148,14 @@ def make(seed, D):
     t, y, F = b["t"][j], b["90 s average"][j], whole(b, j) if own else whole(a, i)
     usual = tests(F, y, np.random.default_rng(seed))["standard"] < 0.05
     mix = np.random.default_rng([seed, 1]).permuted(F, axis=0)                  # each rhythm on its own
-    unseen = []
+    unseen, same_rows = [], []
     for k in np.random.default_rng([seed // 2, 2]).permutation(len(names)):
         d = D[names[k]]
         i, m = match(d["t"], t)
-        if d["driver"] not in (a["driver"], b["driver"]) and len(i) >= 100 and len(unseen) < 20:
+        if names[k] != other and d["driver"] != b["driver"] and len(i) >= 100 and len(unseen) < 20:
             unseen.append(table(t[m], whole(d, i), y[m]))
-    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k_c), y), "shuffled": table(t, mix, y), "unseen": unseen},
+            same_rows.append(table(t[m], F[m], y[m]))
+    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k_c), y), "shuffled": table(t, mix, y), "unseen": unseen, "same_rows": same_rows, "person": b["driver"]},
             "own brain" if own else "stranger", bool(usual), QUESTION, (CHECK, HAND_IN), WHY)
 
 
@@ -173,9 +192,9 @@ def make_weeks(seed, D):
             question, (check, hand_in), {"stranger": "come from other weeks", "shuffled": "have been shuffled"})
 
 
-def function(text):
-    """The last code block that defines analyse(), or None."""
-    blocks = [b for b in re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", text, re.S) if re.search(r"^def analyse\(", b, re.M)]
+def function(text, name="analyse"):
+    """The last code block that defines the function, or None."""
+    blocks = [b for b in re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", text, re.S) if re.search(rf"^def {name}\(", b, re.M)]
     return blocks[-1] if blocks else None
 
 
@@ -220,7 +239,10 @@ async def write_and_run(name, rules, message, model=None, code=True):
     return "\n\n".join(out), [*tokens, round(time.time() - began, 1)]
 
 
-async def one(seed, D, analyst=None, reviewer=None, row=None, build=make):
+SETUPS = ("alone", "reviewed", "shuffled", "stranger", "outside", "on_shuffled")
+
+
+async def one(seed, D, analyst=None, reviewer=None, row=None, build=make, setups=SETUPS):
     """Fills in whatever set-ups this table still lacks, side by side. Finished ones are kept if another one fails."""
     T, truth, usual, question, (check, hand_in), why = build(seed, D)
     row = row or {"seed": seed, "truth": truth, "usual_test": "yes" if usual else "no", "model": harness.MODEL,
@@ -261,12 +283,22 @@ async def one(seed, D, analyst=None, reviewer=None, row=None, build=make):
                 answer = "yes" if ran[0] and outside.stands(sum(far), len(far)) else "no"
             keep("outside", answer, text, cost)
 
-    problems = await asyncio.gather(alone("alone", "main"), checked("stranger"), checked("shuffled"),
-                                    alone("on_shuffled", "shuffled"), handed_in(), return_exceptions=True)
+    async def ranked():
+        if "ranked" not in row:
+            text, cost = await write_and_run("analyst", question + SCORE_IN + END, f"Table:\n{T['main']}", analyst)
+            code, n = function(text, "score"), len(T["unseen"])
+            ran = await asyncio.to_thread(outside.run, code, [*T["same_rows"], *T["unseen"]], name="score") if code else "no function"
+            row["ranked_ran"] = ran
+            if isinstance(ran, str) or not any(isinstance(x, float) for x in ran[:n]):
+                answer = "gave no answer"
+            else:
+                answer = "yes" if outside.chance([outside.place(ran[:n], ran[n:])], n) <= 0.05 else "no"
+            keep("ranked", answer, text, cost)
+
+    start = {"alone": lambda: alone("alone", "main"), "stranger": lambda: checked("stranger"), "shuffled": lambda: checked("shuffled"),
+             "on_shuffled": lambda: alone("on_shuffled", "shuffled"), "outside": handed_in, "ranked": ranked}     # "reviewed" follows "alone"
+    problems = await asyncio.gather(*(go() for k, go in start.items() if k in setups), return_exceptions=True)
     return row, next((e for e in problems if e), None)
-
-
-SETUPS = ("alone", "reviewed", "shuffled", "stranger", "outside", "on_shuffled")
 
 
 def summary(rows):
@@ -274,11 +306,11 @@ def summary(rows):
     for truth in dict.fromkeys(r["truth"] for r in rows):
         q = [r for r in rows if r["truth"] == truth]
         parts = []
-        for k in ("usual_test", *SETUPS):
+        for k in ("usual_test", *SETUPS, "ranked"):
             a = [r[k] for r in q if k in r]
             parts += [f"{k.replace('_', ' ')} {a.count('yes')}/{len(a)}"] if a else []
         L += [f"  {truth:12s}" + "   ".join(parts)] if q else []
-    lost = sum(r.get(k) == "gave no answer" for r in rows for k in SETUPS)
+    lost = sum(r.get(k) == "gave no answer" for r in rows for k in (*SETUPS, "ranked"))
     L += [f"  gave no answer {lost} times"] if lost else []
     runs, price = [c for r in rows for c in r.get("runs", {}).values()], PRICE.get(rows[0]["model"])
     if runs:
@@ -288,31 +320,33 @@ def summary(rows):
     return "\n".join(L)
 
 
-async def main(cases, tables="drivers", share="0/1"):
-    weeks = tables == "weeks"
-    D, build = ({n: people("weeks", n)[0] for n in WEEKS}, make_weeks) if weeks else (load("data"), make)
+async def main(cases, tables="drivers", share="0/1", setups=SETUPS):
+    D, build = {"drivers": lambda: (load("data"), make), "weeks": lambda: ({n: people("weeks", n)[0] for n in WEEKS}, make_weeks),
+                "new": lambda: (load("confirm"), partial(make, each=True))}[tables]()
     part, of = map(int, share.split("/"))                                                   # workers side by side each keep their own file
-    path = Path(__file__).parent / "results" / f"open_agent_{'weeks_' * weeks}{harness.MODEL}{f'_part{part}' * (of > 1)}.jsonl"
+    kind = f"{tables}_" * (tables != "drivers") + "_".join([*setups, ""]) * (tuple(setups) != SETUPS)
+    path = Path(__file__).parent / "results" / f"open_agent_{kind}{harness.MODEL}{f'_part{part}' * (of > 1)}.jsonl"
     rows = {r["seed"]: r for r in map(json.loads, open(path))} if path.exists() else {}     # the last line for a table counts
     for seed in range(part, cases, of):
         before = rows.get(seed)
-        if before and all(k in before for k in SETUPS):
+        if before and all(k in before for k in setups):
             continue
-        row, problem = await one(seed, D, row=dict(before) if before else None, build=build)
-        if any(k in row for k in SETUPS) and row != before:
+        row, problem = await one(seed, D, row=dict(before) if before else None, build=build, setups=setups)
+        if any(k in row for k in setups) and row != before:
             rows[seed] = row
             with open(path, "a") as f:
                 f.write(json.dumps(row) + "\n")
         if problem:
             harness.stop(problem, f"table {seed}")
         print(f"table {seed:3d}  {row['truth']:10s} usual test: {row['usual_test']:4s}" +
-              "".join(f" {k.replace('_', ' ')}: {row[k]:4s}" for k in SETUPS), flush=True)
+              "".join(f" {k.replace('_', ' ')}: {row[k]:4s}" for k in setups), flush=True)
     print(summary(list(rows.values())))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", type=int, default=40)
-    ap.add_argument("--tables", default="drivers", choices=("drivers", "weeks"))
+    ap.add_argument("--tables", default="drivers", choices=("drivers", "weeks", "new"))
+    ap.add_argument("--setups", nargs="+", default=SETUPS, choices=(*SETUPS, "ranked"))
     ap.add_argument("--share", default="0/1", help="only every n-th table: 0/4, 1/4, 2/4 and 3/4 split the work over four workers")
     asyncio.run(main(**vars(ap.parse_args())))

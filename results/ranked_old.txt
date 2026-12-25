@@ -1,0 +1,9 @@
+  each function on its own table, own brain: first version yes 8 of 40, second 14 of 40
+  each function on its own table, stranger : first version yes 0 of 40, second 0 of 40
+  80 functions, 20 recordings of 16 people. Percent of cases with a yes, and 95% ranges from resampling people
+  drivers     true links kept: first      second version              gain     false claims: first      second version
+  1                        8% (3-12)         30% (11-49)   +23 (+7 to +39)                1% (0-3)            2% (0-6)
+  2                         1% (0-4)         49% (25-73)  +48 (+25 to +71)                0% (0-1)           2% (0-11)
+  3                         2% (0-5)         66% (36-95)  +64 (+35 to +92)                0% (0-1)           2% (0-12)
+  5                         0% (0-3)         88% (57-98)  +87 (+56 to +97)                0% (0-0)           1% (0-10)
+  8                         0% (0-1)         97% (77-99)  +97 (+77 to +99)                0% (0-0)           1% (0-15)

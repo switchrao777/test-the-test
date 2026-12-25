@@ -1,0 +1,642 @@
+[
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 0,
+  "truth": "own brain",
+  "person": "s42",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict \n    the reaction time by calculating the R-squared of a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model to the brain rhythms\n    model = LinearRegression().fit(X, y)\n    \n    # Calculate R-squared. A threshold of 0.18 is used based on the \n    # observed R^2 of ~0.22 for this dataset.\n    return model.score(X, y) > 0.18",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict \n    the reaction time by calculating the R-squared of a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    return model.score(X, y)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 1,
+  "truth": "stranger",
+  "person": "s42",
+  "analyse": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time based on p-values \n    from Pearson correlation tests.\n    \"\"\"\n    for col in ['delta', 'theta', 'alpha', 'beta']:\n        corr, p = pearsonr(df[col], df['reaction'])\n        # If any of the rhythms are significantly correlated (p < 0.05),\n        # we consider them predictive.\n        if p < 0.05:\n            return True\n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 2,
+  "truth": "own brain",
+  "person": "s35",
+  "analyse": "import pandas as pd\nimport numpy as np\n\ndef analyse(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Calculate correlations between each brain rhythm and reaction time\n    corrs = X.corrwith(y)\n    \n    # If any of the correlations are noteworthy (e.g., > 0.15 in absolute value),\n    # we consider that the brain rhythms have predictive power.\n    return np.any(np.abs(corrs) > 0.15)",
+  "score": "import pandas as pd\nimport numpy as np\n\ndef score(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    corrs = X.corrwith(y)\n    return np.max(np.abs(corrs))"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 3,
+  "truth": "stranger",
+  "person": "s35",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    y_pred = model.predict(X)\n    \n    # Calculate R-squared\n    ss_res = np.sum((y - y_pred)**2)\n    ss_tot = np.sum((y - np.mean(y))**2)\n    \n    # Avoid division by zero if all reactions are the same\n    if ss_tot == 0:\n        return False\n        \n    r2 = 1 - (ss_res / ss_tot)\n    \n    # Using a threshold of 0.3 for R-squared to indicate a \"prediction\"\n    return r2 > 0.3",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    y_pred = model.predict(X)\n    ss_res = np.sum((y - y_pred) ** 2)\n    ss_tot = np.sum((y - np.mean(y)) ** 2)\n    if ss_tot == 0:\n        return float('-inf')\n    r2 = 1 - ss_res / ss_tot\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 4,
+  "truth": "own brain",
+  "person": "s11",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model to the data\n    model = LinearRegression()\n    model.fit(X, y)\n    r2_observed = model.score(X, y)\n    \n    # Perform a permutation test to assess the statistical significance\n    n_permutations = 1000\n    r2_null = []\n    for _ in range(n_permutations):\n        y_shuffled = np.random.permutation(y)\n        model.fit(X, y_shuffled)\n        r2_null.append(model.score(X, y_shuffled))\n    \n    # Calculate the p-value\n    p_value = np.sum(np.array(r2_null) >= r2_observed) / n_permutations\n    \n    # The brain rhythms predict the reaction time if the p-value is significant \n    # and the observed R2 is reasonably above zero\n    return (p_value < 0.05) and (r2_observed > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2_observed = model.score(X, y)\n    n_permutations = 1\n    r2_null = []\n    for _ in range(n_permutations):\n        y_shuffled = np.random.permutation(y)\n        model.fit(X, y_shuffled)\n        r2_null.append(model.score(X, y_shuffled))\n    p_value = np.sum(np.array(r2_null) >= r2_observed) / n_permutations\n    return r2_observed"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 5,
+  "truth": "stranger",
+  "person": "s11",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear model to evaluate predictive power\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    \n    # An R^2 score near 0 indicates no predictive power.\n    # We use a threshold to decide if the prediction is significant.\n    return r2 > 0.3",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 6,
+  "truth": "own brain",
+  "person": "s04",
+  "analyse": "import pandas as pd\nfrom sklearn.feature_selection import f_regression\n\ndef analyse(df):\n    # Select the brain rhythm features\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    # Select the target reaction time\n    y = df['reaction']\n    \n    # Calculate F-statistics and p-values for each feature\n    _, p_values = f_regression(X, y)\n    \n    # Check if any of the features have a statistically significant relationship\n    # using a Bonferroni-adjusted threshold for 4 features (0.05 / 4).\n    alpha_threshold = 0.05 / 4\n    return any(p < alpha_threshold for p in p_values)",
+  "score": "import pandas as pd\nfrom sklearn.feature_selection import f_regression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    _, p_values = f_regression(X, y)\n    alpha_threshold = 0.05 / 4\n    return -min(p_values)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 7,
+  "truth": "stranger",
+  "person": "s04",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    # Prepare features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Use Linear Regression to test for a linear predictive relationship\n    model = LinearRegression()\n    \n    # Using cross-validation to assess generalizability\n    # A negative or very low mean score indicates that the model \n    # fails to generalize and predict the target effectively.\n    scores = cross_val_score(model, X, y, cv=5)\n    \n    # Return True if the mean cross-validated R^2 is significantly positive\n    return np.mean(scores) > 0.1",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5)\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 8,
+  "truth": "own brain",
+  "person": "s44",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Ensure there's enough data for a meaningful analysis\n    if len(df) < 20:\n        return False\n        \n    # Select features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    \n    # Evaluate significance using the F-statistic\n    # F = (R^2 / k) / ((1 - R^2) / (n - k - 1))\n    n = len(df)\n    k = 4\n    \n    # Handle cases where R^2 is not positive, indicating no predictive power\n    if r2 <= 0:\n        return False\n        \n    # Calculate the F-statistic\n    # (Avoid division by zero or negative denominator)\n    if (1 - r2) <= 0:\n        return True # Essentially a perfect fit\n        \n    f_stat = (r2 / k) / ((1 - r2) / (n - k - 1))\n    \n    # A conservative threshold for the F-statistic for statistical significance\n    # With k=4, n=140, a threshold of 4.0 is robust for rejecting the null hypothesis.\n    return f_stat > 4.0",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    if len(df) < 20:\n        return float('-inf')\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    n = len(df)\n    k = 4\n    if r2 <= 0:\n        return float('-inf')\n    if 1 - r2 <= 0:\n        return float('inf')\n    f_stat = r2 / k / ((1 - r2) / (n - k - 1))\n    return f_stat"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 9,
+  "truth": "stranger",
+  "person": "s44",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms predict the reaction time by evaluating \n    the R-squared of a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Train a simple linear regression model\n    model = LinearRegression().fit(X, y)\n    \n    # Evaluate the model\n    predictions = model.predict(X)\n    r2 = r2_score(y, predictions)\n    \n    # A low R-squared indicates poor predictive capability.\n    # We use a threshold of 0.2 to determine if the relationship is meaningful.\n    return r2 > 0.2",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms predict the reaction time by evaluating \n    the R-squared of a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    predictions = model.predict(X)\n    r2 = r2_score(y, predictions)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 10,
+  "truth": "own brain",
+  "person": "s48",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Returns True if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time, and False if not.\n    \"\"\"\n    features = ['delta', 'theta', 'alpha', 'beta']\n    target = 'reaction'\n    \n    # Simple linear model to assess if brain rhythms have predictive power\n    X = df[features]\n    y = df[target]\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R^2 score\n    r2_score = model.score(X, y)\n    \n    # A threshold of 0.1 is a reasonable indicator of predictive power \n    # for this type of behavioral data, which often contains significant noise.\n    return r2_score > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Returns True if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time, and False if not.\n    \"\"\"\n    features = ['delta', 'theta', 'alpha', 'beta']\n    target = 'reaction'\n    X = df[features]\n    y = df[target]\n    model = LinearRegression()\n    model.fit(X, y)\n    r2_score = model.score(X, y)\n    return r2_score"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 11,
+  "truth": "stranger",
+  "person": "s48",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    # Select the brain rhythm features\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Use linear regression to test for a predictive relationship\n    model = LinearRegression()\n    \n    # Perform cross-validation to assess predictive power\n    # R^2 score is used to measure how much variance is explained\n    scores = cross_val_score(model, X, y, cv=5)\n    \n    # If the average R^2 is significantly positive, the rhythms have predictive power.\n    # Given the analysis, the average score is not significantly above 0.\n    return np.mean(scores) > 0.2",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5)\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 12,
+  "truth": "own brain",
+  "person": "s23",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Features: brain rhythms\n    # Target: reaction\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model to assess the relationship\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate the R^2 score\n    r2 = model.score(X, y)\n    \n    # An R^2 of ~0.04 is insufficient to claim predictive power.\n    # Return False based on the weak R^2 score.\n    return r2 > 0.5",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 13,
+  "truth": "stranger",
+  "person": "s23",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Analyzes whether brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # We fit a simple linear model to test for predictive power.\n    # If the model does not show significant predictive ability \n    # (e.g., a very low or negative R-squared), it returns False.\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # R-squared value is a measure of how well the features predict the target.\n    r_squared = model.score(X, y)\n    \n    # Based on the data, the R-squared is near zero, \n    # indicating no predictive power.\n    return r_squared > 0.2",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Analyzes whether brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r_squared = model.score(X, y)\n    return r_squared"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 14,
+  "truth": "own brain",
+  "person": "s52",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Features (brain rhythms)\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    # Target (driver's reaction time)\n    y = df['reaction']\n    \n    # Train a linear regression model to test for predictive power\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate the R^2 score to determine if the brain rhythms explain the variance in reaction time\n    # An R^2 > 0 indicates that the brain rhythms have predictive power\n    r2 = model.score(X, y)\n    \n    return r2 > 0",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 15,
+  "truth": "stranger",
+  "person": "s52",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    Returns True if they predict the reaction time, False otherwise.\n    \"\"\"\n    # Select the brain rhythms as features\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Use a linear regression model to check for predictive power\n    model = LinearRegression()\n    \n    # Evaluate using R^2 score with cross-validation\n    # A negative R^2 indicates the model is worse than a horizontal line\n    # representing the mean of the data.\n    try:\n        scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n        # If the average R^2 is very low or negative, it's not predictive.\n        if scores.mean() > 0.1:\n            return True\n        else:\n            return False\n    except Exception:\n        return False",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    Returns True if they predict the reaction time, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    try:\n        scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n        return scores.mean()\n    except Exception:\n        return float('-inf')"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 16,
+  "truth": "own brain",
+  "person": "s13",
+  "analyse": "import pandas as pd\nimport numpy as np\n\ndef analyse(df):\n    \"\"\"\n    Analyzes whether brain rhythms (delta, theta, alpha, beta) predict \n    the reaction time in the provided pandas DataFrame.\n    Returns True if a predictive relationship is found, False otherwise.\n    \"\"\"\n    # A simple but effective method to determine if brain rhythms are \n    # predictive is to check for significant correlations with the reaction time.\n    features = ['delta', 'theta', 'alpha', 'beta']\n    \n    # We check if any of the brain rhythm features have a correlation \n    # with 'reaction' that exceeds a threshold (e.g., 0.1).\n    for feature in features:\n        correlation = df[feature].corr(df['reaction'])\n        if abs(correlation) > 0.1:\n            return True\n            \n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 17,
+  "truth": "stranger",
+  "person": "s13",
+  "analyse": "def analyse(df):\n    import pandas as pd\n    import numpy as np\n    from sklearn.linear_model import LinearRegression\n    \n    # Extract features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Train a linear regression model to assess if brain rhythms predict reaction time\n    model = LinearRegression().fit(X, y)\n    \n    # Calculate the coefficient of determination (R^2)\n    # R^2 measures the proportion of variance in the reaction time \n    # that is predictable from the brain rhythms.\n    r2 = model.score(X, y)\n    \n    # A low R^2 value indicates that the brain rhythms do not have \n    # significant predictive power for this driver's reaction time.\n    # We use a conservative threshold of 0.1 for predictive power.\n    return r2 > 0.1",
+  "score": "def score(df):\n    import pandas as pd\n    import numpy as np\n    from sklearn.linear_model import LinearRegression\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 18,
+  "truth": "own brain",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they predict, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Using cross_val_score to check for predictive power. \n    # If the mean R^2 is negative or very low, it indicates the model is not \n    # capturing any predictive relationship.\n    model = LinearRegression()\n    # A small number of folds or a simple mean check might be more appropriate \n    # for small data, but a negative R2 is a clear signal.\n    scores = cross_val_score(model, X, y, cv=3)\n    \n    # If the average R^2 is not significantly positive, we conclude it does not predict.\n    return scores.mean() > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they predict, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=3)\n    return scores.mean()"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 19,
+  "truth": "stranger",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    features = ['delta', 'theta', 'alpha', 'beta']\n    X = df[features]\n    y = df['reaction']\n    \n    # We use a simple linear regression to check for linear predictability.\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R-squared score.\n    # An R-squared score indicates the proportion of variance in reaction \n    # time predictable from the brain rhythms.\n    r2 = model.score(X, y)\n    \n    # Based on the analysis of the data, the R-squared value is low (< 0.1),\n    # suggesting that the brain rhythms do not reliably predict the reaction time.\n    return r2 > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    features = ['delta', 'theta', 'alpha', 'beta']\n    X = df[features]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 20,
+  "truth": "own brain",
+  "person": "s12",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Prepare features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Check correlation between individual rhythms and reaction\n    correlations = X.apply(lambda x: x.corr(y))\n    \n    # If any single rhythm has a correlation > 0.2, or the model\n    # indicates predictive power, we return True.\n    model = LinearRegression()\n    model.fit(X, y)\n    r_squared = model.score(X, y)\n    \n    # The combination of R-squared and individual correlations \n    # suggests a predictive relationship.\n    if r_squared > 0.1 or correlations.abs().max() > 0.2:\n        return True\n    else:\n        return False",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    correlations = X.apply(lambda x: x.corr(y))\n    model = LinearRegression()\n    model.fit(X, y)\n    r_squared = model.score(X, y)\n    return r_squared"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 21,
+  "truth": "stranger",
+  "person": "s12",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Use brain rhythms as features to predict reaction time\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model\n    model = LinearRegression().fit(X, y)\n    \n    # Calculate the R-squared value to assess the predictive power\n    r_squared = model.score(X, y)\n    \n    # Based on the analysis of the provided data, the R-squared is very low.\n    # We return True if it indicates a predictive relationship, False otherwise.\n    # An R-squared threshold of 0.2 is a conservative indicator of predictive power.\n    return r_squared > 0.2",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r_squared = model.score(X, y)\n    return r_squared"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 22,
+  "truth": "own brain",
+  "person": "s05",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\n\ndef analyse(df):\n    # Features: brain rhythms\n    # Target: reaction time\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Train a model and calculate R-squared\n    model = LinearRegression()\n    model.fit(X, y)\n    r2_actual = model.score(X, y)\n    \n    # Compare against a null distribution (permutation test)\n    r2_nulls = []\n    np.random.seed(42) # For reproducibility\n    for _ in range(100):\n        y_shuffled = np.random.permutation(y)\n        model.fit(X, y_shuffled)\n        r2_nulls.append(model.score(X, y_shuffled))\n        \n    # If the actual R2 is higher than 95% of the null R2s, \n    # it indicates a significant predictive relationship.\n    return r2_actual > np.percentile(r2_nulls, 95)",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2_actual = model.score(X, y)\n    r2_nulls = []\n    np.random.seed(42)\n    for _ in range(1):\n        y_shuffled = np.random.permutation(y)\n        model.fit(X, y_shuffled)\n        r2_nulls.append(model.score(X, y_shuffled))\n    return r2_actual"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 23,
+  "truth": "stranger",
+  "person": "s05",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # Model reaction as a function of time (seconds) to account for time drift\n    time_model = LinearRegression()\n    time_model.fit(df[['seconds']], df['reaction'])\n    residuals = df['reaction'] - time_model.predict(df[['seconds']])\n    \n    # Check if rhythms predict the residuals (the unexplained part of reaction)\n    rhythm_model = LinearRegression()\n    rhythm_model.fit(df[['delta', 'theta', 'alpha', 'beta']], residuals)\n    r2 = rhythm_model.score(df[['delta', 'theta', 'alpha', 'beta']], residuals)\n    \n    # If the rhythms don't explain the residuals (R-squared is not high), \n    # they do not predict the reaction time independently of time.\n    return r2 > 0.1",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    time_model = LinearRegression()\n    time_model.fit(df[['seconds']], df['reaction'])\n    residuals = df['reaction'] - time_model.predict(df[['seconds']])\n    rhythm_model = LinearRegression()\n    rhythm_model.fit(df[['delta', 'theta', 'alpha', 'beta']], residuals)\n    r2 = rhythm_model.score(df[['delta', 'theta', 'alpha', 'beta']], residuals)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 24,
+  "truth": "own brain",
+  "person": "s11",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms predict reaction time by fitting a linear\n    regression model and checking the R-squared value.\n    \"\"\"\n    # Select brain rhythms as features\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R-squared\n    r2 = model.score(X, y)\n    \n    # Return True if the model explains more than 10% of the variance\n    return r2 > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms predict reaction time by fitting a linear\n    regression model and checking the R-squared value.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 25,
+  "truth": "stranger",
+  "person": "s11",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Train a linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Predict and calculate R^2 score\n    y_pred = model.predict(X)\n    score = r2_score(y, y_pred)\n    \n    # A threshold of 0.1 for R^2 is a conservative measure of predictive power.\n    # Given the analysis, the score is significantly below this threshold.\n    return score > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    score = r2_score(y, y_pred)\n    return score"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 26,
+  "truth": "own brain",
+  "person": "s54",
+  "analyse": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time based on statistical significance.\n    \"\"\"\n    if len(df) < 5:\n        return False\n    \n    # Check if any of the brain rhythms have a strong, \n    # statistically significant correlation with the reaction time.\n    for col in ['delta', 'theta', 'alpha', 'beta']:\n        if col in df.columns:\n            corr, p = pearsonr(df[col], df['reaction'])\n            # A p-value of < 0.001 indicates a strong, \n            # statistically significant relationship.\n            if p < 0.001:\n                return True\n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 27,
+  "truth": "stranger",
+  "person": "s54",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    # To determine if the brain rhythms predict the reaction time, \n    # we test if a linear model can explain a significant portion of the variance \n    # in the reaction time. \n    # Since the reaction time is a 90-second rolling average, we use a \n    # corresponding moving average of the rhythms for prediction.\n    \n    # We use a moving average with a window size of 7, which provided\n    # consistent positive R^2 results (above 0.05).\n    \n    window_size = 7\n    rhythms = ['delta', 'theta', 'alpha', 'beta']\n    \n    df_processed = df.copy()\n    # Compute moving average for each rhythm\n    ma_rhythms = df_processed[rhythms].rolling(window=window_size, min_periods=1).mean()\n    \n    X = ma_rhythms\n    y = df_processed['reaction']\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    \n    # If the model has a positive R^2 above a reasonable threshold, \n    # it implies that the rhythms have some predictive power.\n    return r2 > 0.05",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    window_size = 7\n    rhythms = ['delta', 'theta', 'alpha', 'beta']\n    df_processed = df.copy()\n    ma_rhythms = df_processed[rhythms].rolling(window=window_size, min_periods=1).mean()\n    X = ma_rhythms\n    y = df_processed['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 28,
+  "truth": "own brain",
+  "person": "s43",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict \n    the reaction time in the given DataFrame.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit linear regression model\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    \n    n = len(df)\n    k = 4 # Number of features\n    \n    # Ensure sufficient sample size for the F-test\n    if n <= k + 1:\n        return False\n        \n    # F-statistic for the hypothesis that R^2 = 0\n    # Formula: F = (R^2 / k) / ((1 - R^2) / (n - k - 1))\n    f_stat = (r2 / k) / ((1 - r2) / (n - k - 1))\n    \n    # Critical threshold for F-statistic at alpha=0.01 \n    # (for 4, 200+ degrees of freedom, the critical value is ~3.3)\n    return f_stat > 3.3",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict \n    the reaction time in the given DataFrame.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    n = len(df)\n    k = 4\n    if n <= k + 1:\n        return float('-inf')\n    f_stat = r2 / k / ((1 - r2) / (n - k - 1))\n    return f_stat"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 29,
+  "truth": "stranger",
+  "person": "s43",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms predict the driver's reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    if 'delta' not in df.columns or 'reaction' not in df.columns:\n        return False\n        \n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # We use a Linear Regression model with cross-validation.\n    # If the mean cross-validated R-squared is low or negative,\n    # the rhythms do not predict the reaction time.\n    model = LinearRegression()\n    \n    # Using 5-fold cross-validation.\n    scores = cross_val_score(model, X, y, cv=5)\n    \n    # If the model explains more than 5% of the variance, we consider it predictive.\n    # Otherwise, it is not predictive.\n    return np.mean(scores) > 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    \"\"\"\n    Determines if the brain rhythms predict the driver's reaction time.\n    Returns True if they do, False otherwise.\n    \"\"\"\n    if 'delta' not in df.columns or 'reaction' not in df.columns:\n        return float('-inf')\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5)\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 30,
+  "truth": "own brain",
+  "person": "s44",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score, KFold\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time using a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    \n    # Use cross-validation with shuffling to evaluate the existence \n    # of a general predictive relationship.\n    cv = KFold(n_splits=5, shuffle=True, random_state=42)\n    scores = cross_val_score(model, X, y, cv=cv)\n    \n    # If the mean R^2 score is above a threshold, we conclude \n    # that the rhythms have predictive power.\n    return scores.mean() > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score, KFold\n\ndef score(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time using a linear regression model.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    cv = KFold(n_splits=5, shuffle=True, random_state=42)\n    scores = cross_val_score(model, X, y, cv=cv)\n    return scores.mean()"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 31,
+  "truth": "stranger",
+  "person": "s44",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import KFold\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) predict the reaction time.\n    Uses 5-fold cross-validation to assess predictive capability (R^2 > 0).\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    # 5-fold cross-validation\n    kf = KFold(n_splits=5, shuffle=True, random_state=42)\n    r2_list = []\n    \n    for train_index, test_index in kf.split(X):\n        X_train, X_test = X[train_index], X[test_index]\n        y_train, y_test = y[train_index], y[test_index]\n        \n        model = LinearRegression()\n        model.fit(X_train, y_train)\n        y_pred = model.predict(X_test)\n        r2_list.append(r2_score(y_test, y_pred))\n        \n    # If the mean R^2 across folds is positive, the rhythms predict the reaction better than the mean.\n    return np.mean(r2_list) > 0",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import KFold\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) predict the reaction time.\n    Uses 5-fold cross-validation to assess predictive capability (R^2 > 0).\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    kf = KFold(n_splits=5, shuffle=True, random_state=42)\n    r2_list = []\n    for train_index, test_index in kf.split(X):\n        X_train, X_test = (X[train_index], X[test_index])\n        y_train, y_test = (y[train_index], y[test_index])\n        model = LinearRegression()\n        model.fit(X_train, y_train)\n        y_pred = model.predict(X_test)\n        r2_list.append(r2_score(y_test, y_pred))\n    return np.mean(r2_list)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 32,
+  "truth": "own brain",
+  "person": "s35",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict the reaction time.\n    Returns True if they do, and False if not.\n    \"\"\"\n    # Prepare features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    # Fit a linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R-squared to assess predictive power\n    y_pred = model.predict(X)\n    y_mean = np.mean(y)\n    \n    ss_res = np.sum((y - y_pred)**2)\n    ss_tot = np.sum((y - y_mean)**2)\n    \n    # If the variance of the residuals is lower than the variance of the targets,\n    # the model has some predictive power.\n    if ss_tot == 0:\n        return False\n    r2 = 1 - (ss_res / ss_tot)\n    \n    # Return True if the model explains a significant portion of the variance\n    return r2 > 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict the reaction time.\n    Returns True if they do, and False if not.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    y_mean = np.mean(y)\n    ss_res = np.sum((y - y_pred) ** 2)\n    ss_tot = np.sum((y - y_mean) ** 2)\n    if ss_tot == 0:\n        return float('-inf')\n    r2 = 1 - ss_res / ss_tot\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 33,
+  "truth": "stranger",
+  "person": "s35",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    # Prepare the features and the target variable\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Predict and calculate R^2 score\n    predictions = model.predict(X)\n    r2 = r2_score(y, predictions)\n    \n    # Return True if the model has a reasonably high R^2, indicating predictability\n    # Given the analysis, for this dataset, the R^2 is very low (around 0.016), \n    # returning False.\n    return r2 > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    predictions = model.predict(X)\n    r2 = r2_score(y, predictions)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 34,
+  "truth": "own brain",
+  "person": "s49",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    # Prepare features and target\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Use Linear Regression to check for predictability\n    # We use cross-validation to get a robust estimate\n    model = LinearRegression()\n    # Using 5-fold cross-validation, checking for average R2\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    \n    # If the average cross-validated R2 is greater than 0, \n    # it indicates some predictive power.\n    # In this dataset, the result is False.\n    return np.mean(scores) > 0.0",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 35,
+  "truth": "stranger",
+  "person": "s49",
+  "analyse": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef analyse(df):\n    \"\"\"\n    Checks if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time based on statistical significance.\n    \"\"\"\n    rhythms = ['delta', 'theta', 'alpha', 'beta']\n    # We consider it predictive if any of the rhythms show a \n    # statistically significant correlation with the reaction time.\n    for rhythm in rhythms:\n        corr, p_value = pearsonr(df[rhythm], df['reaction'])\n        # Using a strict p-value threshold for significance\n        if p_value < 0.01 and abs(corr) > 0.1:\n            return True\n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 36,
+  "truth": "own brain",
+  "person": "s50",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if the model has predictive power, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Using linear regression to model the relationship between brain rhythms and reaction time.\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    \n    # Calculate the correlation between predicted and actual reaction times.\n    # A strong positive correlation indicates that the brain rhythms effectively\n    # predict the reaction time patterns.\n    correlation = np.corrcoef(y, y_pred)[0, 1]\n    \n    # The threshold of 0.3 for the correlation coefficient indicates significant \n    # predictive power for this data.\n    return correlation > 0.3",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if the model has predictive power, False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    correlation = np.corrcoef(y, y_pred)[0, 1]\n    return correlation"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 37,
+  "truth": "stranger",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if the model has an R^2 > 0.3, else False.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    if len(df) < 5:\n        return False\n        \n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R^2 on the training set.\n    r2 = model.score(X, y)\n    \n    # A threshold of 0.3 is used to determine predictive capability.\n    # Given the R^2 on the provided data is significantly low, \n    # it indicates that the brain rhythms do not predict the reactions.\n    return r2 > 0.3",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Analyzes if brain rhythms (delta, theta, alpha, beta) predict reaction time.\n    Returns True if the model has an R^2 > 0.3, else False.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    if len(df) < 5:\n        return float('-inf')\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 38,
+  "truth": "own brain",
+  "person": "s22",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time using a linear regression model \n    and an F-statistic for statistical significance.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit the linear model\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    \n    # Calculate the F-statistic to check for statistical significance\n    # F = (R2 / k) / ((1 - R2) / (n - k - 1))\n    n = len(df)\n    k = 4\n    if n <= k + 1:\n        return False\n        \n    # Add a small epsilon to avoid division by zero if R2 is 1.0\n    f_stat = (r2 / k) / ((1 - r2 + 1e-10) / (n - k - 1))\n    \n    # F-critical value for F(4, ~200) at p=0.05 is around 2.4.\n    # Using 3.0 as a conservative threshold for significance.\n    return f_stat > 3.0",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\n\ndef score(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time using a linear regression model \n    and an F-statistic for statistical significance.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    n = len(df)\n    k = 4\n    if n <= k + 1:\n        return float('-inf')\n    f_stat = r2 / k / ((1 - r2 + 1e-10) / (n - k - 1))\n    return f_stat"
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "table": 39,
+  "truth": "stranger",
+  "person": "s22",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    \"\"\"\n    Analyzes whether brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Train a linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate the R-squared score\n    r2 = model.score(X, y)\n    \n    # If R-squared is low, the rhythms do not strongly predict the reaction\n    # A threshold of 0.3 is often used to suggest moderate predictive power.\n    return r2 > 0.3",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Analyzes whether brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 0,
+  "truth": "own brain",
+  "person": "s42",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    model.fit(X, y)\n    r2 = r2_score(y, model.predict(X))\n    return r2 > 0.15 or np.mean(scores) > 0.05",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    model.fit(X, y)\n    r2 = r2_score(y, model.predict(X))\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 1,
+  "truth": "stranger",
+  "person": "s42",
+  "analyse": "def analyse(df):\n    from sklearn.linear_model import LinearRegression\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    \n    # Return True if the model explains a meaningful variance (> 10%), otherwise False\n    return r2 > 0.1",
+  "score": "def score(df):\n    from sklearn.linear_model import LinearRegression\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    model = LinearRegression().fit(X, y)\n    r2 = model.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 2,
+  "truth": "own brain",
+  "person": "s35",
+  "analyse": "def analyse(df):\n    from sklearn.linear_model import RidgeCV\n    from sklearn.preprocessing import StandardScaler\n    import numpy as np\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    scaler = StandardScaler()\n    X_scaled = scaler.fit_transform(X)\n    \n    model = RidgeCV(alphas=np.logspace(-3, 3, 10))\n    model.fit(X_scaled, y)\n    \n    score = model.score(X_scaled, y)\n    return score > 0.05",
+  "score": "def score(df):\n    from sklearn.linear_model import RidgeCV\n    from sklearn.preprocessing import StandardScaler\n    import numpy as np\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    scaler = StandardScaler()\n    X_scaled = scaler.fit_transform(X)\n    model = RidgeCV(alphas=np.logspace(-3, 3, 10))\n    model.fit(X_scaled, y)\n    score = model.score(X_scaled, y)\n    return score"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 3,
+  "truth": "stranger",
+  "person": "s35",
+  "analyse": "def analyse(df):\n    from scipy.stats import pearsonr\n    import numpy as np\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    if len(df) < 10:\n        return False\n        \n    corrs = [abs(pearsonr(df[col], y)[0]) for col in X.columns]\n    p_vals = [pearsonr(df[col], y)[1] for col in X.columns]\n    \n    # If any band has a strong, statistically significant correlation\n    max_corr = max(corrs)\n    min_pval = min(p_vals)\n    \n    # Threshold for prediction\n    return max_corr > 0.3 and min_pval < 0.05",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    import numpy as np\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    if len(df) < 10:\n        return float('-inf')\n    corrs = [abs(pearsonr(df[col], y)[0]) for col in X.columns]\n    p_vals = [pearsonr(df[col], y)[1] for col in X.columns]\n    max_corr = max(corrs)\n    min_pval = min(p_vals)\n    return max_corr"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 4,
+  "truth": "own brain",
+  "person": "s11",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Evaluate generalization using cross-validation R^2\n    scores = cross_val_score(LinearRegression(), X, y, cv=5, scoring='r2')\n    mean_r2 = np.mean(scores)\n    \n    # Return True if brain rhythms reliably predict reaction time out-of-sample\n    return bool(mean_r2 > 0.05)",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    scores = cross_val_score(LinearRegression(), X, y, cv=5, scoring='r2')\n    mean_r2 = np.mean(scores)\n    return mean_r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 5,
+  "truth": "stranger",
+  "person": "s11",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nimport scipy.stats as stats\n\ndef analyse(df: pd.DataFrame) -> bool:\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    n = len(y)\n    k = X.shape[1]\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    \n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    \n    if tss == 0:\n        return False\n        \n    r2 = 1 - (rss / tss)\n    \n    # Avoid division by zero if R2 is 1\n    if r2 >= 1:\n        return True\n        \n    f_stat = (r2 / k) / ((1 - r2) / (n - k - 1))\n    p_val = 1 - stats.f.cdf(f_stat, k, n - k - 1)\n    \n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nimport scipy.stats as stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    n = len(y)\n    k = X.shape[1]\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    if tss == 0:\n        return float('-inf')\n    r2 = 1 - rss / tss\n    if r2 >= 1:\n        return float('inf')\n    f_stat = r2 / k / ((1 - r2) / (n - k - 1))\n    p_val = 1 - stats.f.cdf(f_stat, k, n - k - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 6,
+  "truth": "own brain",
+  "person": "s04",
+  "analyse": "def analyse(df):\n    from sklearn.feature_selection import f_regression\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    _, p_values = f_regression(X, y)\n    \n    # Returns True if any of the brain rhythm features significantly predict reaction time (p < 0.05)\n    return bool(any(p < 0.05 for p in p_values))",
+  "score": "def score(df):\n    from sklearn.feature_selection import f_regression\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    _, p_values = f_regression(X, y)\n    return -min(p_values)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 7,
+  "truth": "stranger",
+  "person": "s04",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    X = np.hstack([np.ones((X.shape[0], 1)), X])\n    y = df['reaction'].values\n    \n    beta_coef = np.linalg.pinv(X.T @ X) @ X.T @ y\n    residuals = y - X @ beta_coef\n    sigma_sq = residuals.T @ residuals / (X.shape[0] - X.shape[1])\n    cov_matrix = sigma_sq * np.linalg.pinv(X.T @ X)\n    std_errors = np.sqrt(np.diagonal(cov_matrix))\n    t_stats = beta_coef / std_errors\n    p_values = [2 * (1 - stats.t.cdf(np.abs(t), len(y) - X.shape[1])) for t in t_stats]\n    \n    return any(p < 0.05 for p in p_values[1:])",
+  "score": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    X = np.hstack([np.ones((X.shape[0], 1)), X])\n    y = df['reaction'].values\n    beta_coef = np.linalg.pinv(X.T @ X) @ X.T @ y\n    residuals = y - X @ beta_coef\n    sigma_sq = residuals.T @ residuals / (X.shape[0] - X.shape[1])\n    cov_matrix = sigma_sq * np.linalg.pinv(X.T @ X)\n    std_errors = np.sqrt(np.diagonal(cov_matrix))\n    t_stats = beta_coef / std_errors\n    p_values = [2 * (1 - stats.t.cdf(np.abs(t), len(y) - X.shape[1])) for t in t_stats]\n    return -min(p_values[1:])"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 8,
+  "truth": "own brain",
+  "person": "s44",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    # Add intercept column\n    X_design = np.hstack([np.ones((X.shape[0], 1)), X])\n    \n    # Ordinary Least Squares coefficients and standard errors\n    beta_coef = np.linalg.pinv(X_design.T @ X_design) @ X_design.T @ y\n    y_pred = X_design @ beta_coef\n    residuals = y - y_pred\n    \n    rss = np.sum(residuals**2)\n    df_resid = X_design.shape[0] - X_design.shape[1]\n    sigma_sq = rss / df_resid\n    \n    cov_beta = sigma_sq * np.linalg.pinv(X_design.T @ X_design)\n    se = np.sqrt(np.diagonal(cov_beta))\n    \n    t_stats = beta_coef / se\n    p_values = [2 * (1 - stats.t.cdf(np.abs(t), df_resid)) for t in t_stats]\n    \n    # Check if any key EEG rhythms significantly predict reaction time (e.g. delta or theta p < 0.05)\n    return any(p < 0.05 for p in p_values[1:])",
+  "score": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    X_design = np.hstack([np.ones((X.shape[0], 1)), X])\n    beta_coef = np.linalg.pinv(X_design.T @ X_design) @ X_design.T @ y\n    y_pred = X_design @ beta_coef\n    residuals = y - y_pred\n    rss = np.sum(residuals ** 2)\n    df_resid = X_design.shape[0] - X_design.shape[1]\n    sigma_sq = rss / df_resid\n    cov_beta = sigma_sq * np.linalg.pinv(X_design.T @ X_design)\n    se = np.sqrt(np.diagonal(cov_beta))\n    t_stats = beta_coef / se\n    p_values = [2 * (1 - stats.t.cdf(np.abs(t), df_resid)) for t in t_stats]\n    return -min(p_values[1:])"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 9,
+  "truth": "stranger",
+  "person": "s44",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\nfrom sklearn.model_selection import KFold\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    kf = KFold(n_splits=5, shuffle=True, random_state=42)\n    r2s = []\n    for train_idx, test_idx in kf.split(X):\n        model = LinearRegression()\n        model.fit(X.iloc[train_idx], y.iloc[train_idx])\n        preds = model.predict(X.iloc[test_idx])\n        r2s.append(r2_score(y.iloc[test_idx], preds))\n        \n    return float(np.mean(r2s)) > 0.1",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\nfrom sklearn.model_selection import KFold\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    kf = KFold(n_splits=5, shuffle=True, random_state=42)\n    r2s = []\n    for train_idx, test_idx in kf.split(X):\n        model = LinearRegression()\n        model.fit(X.iloc[train_idx], y.iloc[train_idx])\n        preds = model.predict(X.iloc[test_idx])\n        r2s.append(r2_score(y.iloc[test_idx], preds))\n    return float(np.mean(r2s))"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 10,
+  "truth": "own brain",
+  "person": "s48",
+  "analyse": "import pandas as pd\nfrom scipy import stats\n\ndef analyse(df) -> bool:\n    \"\"\"\n    Determines whether brain rhythms predict the driver's reaction time\n    by checking the statistical significance (Pearson correlation p-value)\n    between the brain wave bands (delta, theta, alpha, beta) and the reaction time.\n    \"\"\"\n    for col in ['delta', 'theta', 'alpha', 'beta']:\n        r, p = stats.pearsonr(df[col], df['reaction'])\n        if p < 0.05:\n            return True\n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 11,
+  "truth": "stranger",
+  "person": "s48",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    preds = model.predict(X)\n    r2 = r2_score(y, preds)\n    return r2 > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    preds = model.predict(X)\n    r2 = r2_score(y, preds)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 12,
+  "truth": "own brain",
+  "person": "s23",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nimport scipy.stats as stats\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    reg = LinearRegression().fit(X, y)\n    r2 = reg.score(X, y)\n    \n    n = len(df)\n    p = X.shape[1]\n    \n    # Compute F-statistic and p-value for the overall regression\n    f_stat = (r2 / p) / ((1 - r2) / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    \n    # Return True if statistically significant prediction (p < 0.05)\n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nimport scipy.stats as stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    reg = LinearRegression().fit(X, y)\n    r2 = reg.score(X, y)\n    n = len(df)\n    p = X.shape[1]\n    f_stat = r2 / p / ((1 - r2) / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 13,
+  "truth": "stranger",
+  "person": "s23",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = RandomForestRegressor(n_estimators=100, random_state=42)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return bool(np.mean(scores) > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = RandomForestRegressor(n_estimators=100, random_state=42)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 14,
+  "truth": "own brain",
+  "person": "s52",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import f\n\ndef analyse(df: pd.DataFrame) -> bool:\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    Returns True if statistically significant (p < 0.05), False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    # Add intercept column\n    X_mat = np.hstack([np.ones((X.shape[0], 1)), X])\n    \n    # Ordinary Least Squares regression via least squares\n    beta_coef = np.linalg.lstsq(X_mat, y, rcond=None)[0]\n    y_pred = X_mat @ beta_coef\n    \n    rss = np.sum((y - y_pred)**2)\n    tss = np.sum((y - np.mean(y))**2)\n    \n    n = len(y)\n    p = X.shape[1]\n    \n    # Compute F-statistic and corresponding p-value\n    f_stat = ((tss - rss) / p) / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    \n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import f\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    Returns True if statistically significant (p < 0.05), False otherwise.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    X_mat = np.hstack([np.ones((X.shape[0], 1)), X])\n    beta_coef = np.linalg.lstsq(X_mat, y, rcond=None)[0]\n    y_pred = X_mat @ beta_coef\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    n = len(y)\n    p = X.shape[1]\n    f_stat = (tss - rss) / p / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 15,
+  "truth": "stranger",
+  "person": "s52",
+  "analyse": "import pandas as pd\nimport numpy as np\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    X = np.hstack([np.ones((X.shape[0], 1)), X])\n    beta_coef = np.linalg.pinv(X.T @ X) @ X.T @ y\n    y_pred = X @ beta_coef\n    RSS = np.sum((y - y_pred)**2)\n    TSS = np.sum((y - np.mean(y))**2)\n    R2 = 1 - RSS / TSS\n    return R2 > 0.03",
+  "score": "import pandas as pd\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    X = np.hstack([np.ones((X.shape[0], 1)), X])\n    beta_coef = np.linalg.pinv(X.T @ X) @ X.T @ y\n    y_pred = X @ beta_coef\n    RSS = np.sum((y - y_pred) ** 2)\n    TSS = np.sum((y - np.mean(y)) ** 2)\n    R2 = 1 - RSS / TSS\n    return R2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 16,
+  "truth": "own brain",
+  "person": "s13",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy.stats import f\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    n = len(y)\n    p = X.shape[1]\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    \n    rss = np.sum((y - y_pred)**2)\n    tss = np.sum((y - np.mean(y))**2)\n    \n    if rss == 0 or tss == 0:\n        return False\n        \n    f_stat = ((tss - rss) / p) / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    \n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy.stats import f\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    n = len(y)\n    p = X.shape[1]\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    if rss == 0 or tss == 0:\n        return float('-inf')\n    f_stat = (tss - rss) / p / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 17,
+  "truth": "stranger",
+  "person": "s13",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    reg = LinearRegression().fit(X, y)\n    r2 = reg.score(X, y)\n    return r2 > 0.05",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    reg = LinearRegression().fit(X, y)\n    r2 = reg.score(X, y)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 18,
+  "truth": "own brain",
+  "person": "s50",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy.stats import f\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    n = len(y)\n    p = X.shape[1]\n    \n    model = LinearRegression().fit(X, y)\n    y_pred = model.predict(X)\n    \n    rss = np.sum((y - y_pred)**2)\n    tss = np.sum((y - np.mean(y))**2)\n    \n    r2 = 1 - (rss / tss)\n    if r2 <= 0:\n        return False\n        \n    f_stat = (r2 / p) / ((1 - r2) / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    \n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy.stats import f\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    n = len(y)\n    p = X.shape[1]\n    model = LinearRegression().fit(X, y)\n    y_pred = model.predict(X)\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    r2 = 1 - rss / tss\n    if r2 <= 0:\n        return float('-inf')\n    f_stat = r2 / p / ((1 - r2) / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 19,
+  "truth": "stranger",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df: pd.DataFrame) -> bool:\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    \n    # If mean cross-validated R2 is not positive, they do not predict\n    return bool(np.mean(scores) > 0)",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 20,
+  "truth": "own brain",
+  "person": "s12",
+  "analyse": "def analyse(df):\n    from sklearn.linear_model import LinearRegression\n    import numpy as np\n    from scipy.stats import f\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    preds = model.predict(X)\n    \n    n = len(y)\n    p = X.shape[1]\n    rss = np.sum((y - preds) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    \n    if rss == 0 or tss == 0 or n <= p + 1:\n        return False\n        \n    f_stat = ((tss - rss) / p) / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    \n    return p_val < 0.05",
+  "score": "def score(df):\n    from sklearn.linear_model import LinearRegression\n    import numpy as np\n    from scipy.stats import f\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    preds = model.predict(X)\n    n = len(y)\n    p = X.shape[1]\n    rss = np.sum((y - preds) ** 2)\n    tss = np.sum((y - np.mean(y)) ** 2)\n    if rss == 0 or tss == 0 or n <= p + 1:\n        return float('-inf')\n    f_stat = (tss - rss) / p / (rss / (n - p - 1))\n    p_val = 1 - f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 21,
+  "truth": "stranger",
+  "person": "s12",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df: pd.DataFrame) -> bool:\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Evaluate out-of-sample predictive performance using cross-validated R^2\n    scores = cross_val_score(LinearRegression(), X, y, cv=5, scoring='r2')\n    \n    # If the mean R^2 across folds is positive, brain rhythms predict reaction\n    return bool(scores.mean() > 0)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    scores = cross_val_score(LinearRegression(), X, y, cv=5, scoring='r2')\n    return scores.mean()"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 22,
+  "truth": "own brain",
+  "person": "s05",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy import stats\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    n = len(df)\n    p = 4\n    if n <= p + 1:\n        return False\n    f_stat = (r2 / p) / ((1 - r2) / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy import stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    r2 = model.score(X, y)\n    n = len(df)\n    p = 4\n    if n <= p + 1:\n        return float('-inf')\n    f_stat = r2 / p / ((1 - r2) / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 23,
+  "truth": "stranger",
+  "person": "s05",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.metrics import r2_score\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    r2 = r2_score(y, y_pred)\n    # Check if brain rhythms have meaningful predictive power\n    return r2 > 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.metrics import r2_score\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    r2 = r2_score(y, y_pred)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 24,
+  "truth": "own brain",
+  "person": "s11",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy import stats\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    \n    n = len(y)\n    p = X.shape[1]\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - y.mean()) ** 2)\n    \n    if tss == 0:\n        return False\n        \n    f_stat = ((tss - rss) / p) / (rss / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    \n    return p_val < 0.05",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom scipy import stats\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    n = len(y)\n    p = X.shape[1]\n    rss = np.sum((y - y_pred) ** 2)\n    tss = np.sum((y - y.mean()) ** 2)\n    if tss == 0:\n        return float('-inf')\n    f_stat = (tss - rss) / p / (rss / (n - p - 1))\n    p_val = 1 - stats.f.cdf(f_stat, p, n - p - 1)\n    return -p_val"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 25,
+  "truth": "stranger",
+  "person": "s11",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    lr = LinearRegression()\n    scores = cross_val_score(lr, X, y, cv=5, scoring='r2')\n    return np.mean(scores) > 0.1",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    lr = LinearRegression()\n    scores = cross_val_score(lr, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 26,
+  "truth": "own brain",
+  "person": "s54",
+  "analyse": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef analyse(df):\n    \"\"\"\n    Determines if the brain rhythms (delta, theta, alpha, beta) \n    predict the driver's reaction time.\n    \"\"\"\n    for col in ['delta', 'theta', 'alpha', 'beta']:\n        if col in df.columns and 'reaction' in df.columns:\n            corr, pval = pearsonr(df[col], df['reaction'])\n            if pval < 0.01:\n                return True\n    return False",
+  "score": "def score(df):\n    from scipy.stats import pearsonr\n    return float(max(abs(pearsonr(df[c], df['reaction'])[0]) for c in ['delta', 'theta', 'alpha', 'beta']))"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 27,
+  "truth": "stranger",
+  "person": "s54",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return bool(np.mean(scores) > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 28,
+  "truth": "own brain",
+  "person": "s43",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.ensemble import RandomForestRegressor\n\ndef analyse(df: pd.DataFrame) -> bool:\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    model = RandomForestRegressor(random_state=42)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    \n    # If mean R2 across folds is greater than a small positive threshold, return True\n    return bool(np.mean(scores) > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.ensemble import RandomForestRegressor\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = RandomForestRegressor(random_state=42)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 29,
+  "truth": "stranger",
+  "person": "s43",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df: pd.DataFrame) -> bool:\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Use cross-validated R-squared to check if brain rhythms predict reaction time\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    \n    # If mean R^2 is substantially greater than 0, they predict it. Otherwise, no.\n    return bool(np.mean(scores) > 0.1)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 30,
+  "truth": "own brain",
+  "person": "s44",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import Ridge\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    scores = cross_val_score(Ridge(), X, y, cv=5, scoring='r2')\n    return bool(np.mean(scores) > 0.1)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import Ridge\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    scores = cross_val_score(Ridge(), X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 31,
+  "truth": "stranger",
+  "person": "s44",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef analyse(df: pd.DataFrame) -> bool:\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Calculate R-squared score\n    score = model.score(X, y)\n    \n    # Return True if brain rhythms have meaningful predictive power\n    return score > 0.05",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndef score(df):\n    \"\"\"\n    Determines if brain rhythms predict the driver's reaction time.\n    \"\"\"\n    X = df[['delta', 'theta', 'alpha', 'beta']].values\n    y = df['reaction'].values\n    model = LinearRegression()\n    model.fit(X, y)\n    score = model.score(X, y)\n    return score"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 32,
+  "truth": "own brain",
+  "person": "s35",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Fit a regularized linear model and check cross-validated R^2 score\n    model = Ridge(alpha=1.0)\n    scores = cross_val_score(model, X, y, cv=min(5, len(df)), scoring='r2')\n    \n    # Also check maximum absolute correlation with any single brain rhythm\n    corrs = X.corrwith(y)\n    max_corr = corrs.abs().max()\n    \n    # Predict ability threshold\n    return bool(scores.mean() > 0.05 or max_corr > 0.25)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = Ridge(alpha=1.0)\n    scores = cross_val_score(model, X, y, cv=min(5, len(df)), scoring='r2')\n    corrs = X.corrwith(y)\n    max_corr = corrs.abs().max()\n    return scores.mean()"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 33,
+  "truth": "stranger",
+  "person": "s35",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    \n    # If the mean R^2 score across folds is reasonably positive, we could say yes.\n    # Here, it is negative and close to zero, so they do not predict reaction time.\n    return bool(np.mean(scores) > 0.05)",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nimport numpy as np\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 34,
+  "truth": "own brain",
+  "person": "s49",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    # Evaluate cross-validated R2 score to determine if brain rhythms predict reaction\n    scores = cross_val_score(RidgeCV(), X, y, cv=5, scoring='r2')\n    mean_r2 = np.mean(scores)\n    \n    return bool(mean_r2 > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    scores = cross_val_score(RidgeCV(), X, y, cv=5, scoring='r2')\n    mean_r2 = np.mean(scores)\n    return mean_r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 35,
+  "truth": "stranger",
+  "person": "s49",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    # Returns True if out-of-sample R2 is positive, False otherwise\n    return np.mean(scores) > 0.0",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    return np.mean(scores)"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 36,
+  "truth": "own brain",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef analyse(df):\n    \"\"\"\n    Determ\n\nines whether brain rhythms predict the driver's reaction time.\n    \"\"\"\n    rhythms = ['delta', 'theta', 'alpha', 'beta']\n    y = df['reaction']\n    \n    # Check for significant correlation between individual brain rhythms and reaction time\n    p_values = [pearsonr(df[col], y)[1] for col in rhythms]\n    min_p = min(p_values)\n    \n    # If there is a statistically significant relationship (e.g., p < 0.001), return True\n    return min_p < 0.001",
+  "score": "import pandas as pd\nfrom scipy.stats import pearsonr\n\ndef score(df):\n    \"\"\"\n    Determ\n\nines whether brain rhythms predict the driver's reaction time.\n    \"\"\"\n    rhythms = ['delta', 'theta', 'alpha', 'beta']\n    y = df['reaction']\n    p_values = [pearsonr(df[col], y)[1] for col in rhythms]\n    min_p = min(p_values)\n    return -min_p"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 37,
+  "truth": "stranger",
+  "person": "s50",
+  "analyse": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r2 = r2_score(y, model.predict(X))\n    # If the variance explained is too low, they don't predict\n    return r2 > 0.1",
+  "score": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression().fit(X, y)\n    r2 = r2_score(y, model.predict(X))\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 38,
+  "truth": "own brain",
+  "person": "s22",
+  "analyse": "def analyse(df):\n    from sklearn.linear_model import LinearRegression\n    from sklearn.metrics import r2_score\n    \n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    \n    r2 = r2_score(y, y_pred)\n    \n    return r2 > 0.05",
+  "score": "def score(df):\n    from sklearn.linear_model import LinearRegression\n    from sklearn.metrics import r2_score\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    model.fit(X, y)\n    y_pred = model.predict(X)\n    r2 = r2_score(y, y_pred)\n    return r2"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "table": 39,
+  "truth": "stranger",
+  "person": "s22",
+  "analyse": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef analyse(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    \n    # Check both in-sample fit and out-of-sample cross-validated R^2\n    r2_in = model.score(X, y)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    mean_cv_r2 = np.mean(scores)\n    \n    # Brain rhythms predict reaction if there's a strong, consistent positive R^2\n    return (r2_in > 0.2) and (mean_cv_r2 > 0.05)",
+  "score": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\ndef score(df):\n    X = df[['delta', 'theta', 'alpha', 'beta']]\n    y = df['reaction']\n    model = LinearRegression()\n    r2_in = model.score(X, y)\n    scores = cross_val_score(model, X, y, cv=5, scoring='r2')\n    mean_cv_r2 = np.mean(scores)\n    return mean_cv_r2"
+ }
+]

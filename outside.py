@@ -10,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from scipy.stats import binom
 
 PROFILE = """(version 1)
@@ -20,15 +21,20 @@ PROFILE = """(version 1)
                   (subpath "{venv}") (subpath "{room}"))
 (allow file-write* (subpath "{room}") (literal "/dev/null"))
 """
-RUNNER = """import json, warnings
+RUNNER = """import json, sys, warnings
 warnings.filterwarnings("ignore")
 import pandas as pd
-scope, out = {"__name__": "analysis"}, []
+def number(x):
+    x = float(x)
+    if x != x:
+        raise ValueError("not a number")
+    return max(-1e300, min(1e300, x))
+scope, out, answer = {"__name__": "analysis"}, [], number if sys.argv[1] == "score" else bool
 try:
     exec(compile(open("analysis.py").read(), "analysis.py", "exec"), scope)
     for name in json.load(open("tables.json")):
         try:
-            out.append(bool(scope["analyse"](pd.read_csv(name))))
+            out.append(answer(scope[sys.argv[1]](pd.read_csv(name))))
         except Exception as e:
             out.append(f"{type(e).__name__}: {e}"[:200])
 except Exception as e:
@@ -37,8 +43,8 @@ open("answers.json", "w").write(json.dumps(out))
 """
 
 
-def run(code, tables, seconds=100):
-    """One True or False per table, or the error message. A string if the code did not run at all."""
+def run(code, tables, seconds=100, name="analyse"):
+    """One True or False per table from analyse(), or one number from score(), or the error message. A string if the code did not run at all."""
     with tempfile.TemporaryDirectory() as room:
         room = Path(room).resolve()
         for k, t in enumerate(tables):
@@ -51,7 +57,7 @@ def run(code, tables, seconds=100):
                "LOKY_MAX_CPU_COUNT": "1", "PYTHONDONTWRITEBYTECODE": "1",
                "__CF_USER_TEXT_ENCODING": f"{os.getuid():#x}:0:0"}      # without it macOS looks up the user at the start, and in the sandbox that can wait for ever
         try:
-            subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, os.path.join(sys.prefix, "bin", "python"), "-I", "runner.py"], cwd=room, env=env,
+            subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, os.path.join(sys.prefix, "bin", "python"), "-I", "runner.py", name], cwd=room, env=env,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds)
         except subprocess.TimeoutExpired:
             return "took too long"
@@ -62,3 +68,18 @@ def run(code, tables, seconds=100):
 def stands(yes, n):
     """Is the number of yes to strangers still in line with a sound test, which is wrong 5% of the time?"""
     return bool(binom.sf(yes - 1, n, 0.05) > 0.05)
+
+
+def place(own, far):
+    """Where the real one comes among the strangers: 1 if it scores higher than all of them. own[k] and far[k] are scores on the
+    same rows, because many scores grow with the size of the table. A tie or a failed score counts for the stranger."""
+    ok = lambda x: isinstance(x, float)
+    return 1 + sum(not (ok(o) and ok(f) and o > f) for o, f in zip(own, far, strict=True))
+
+
+def chance(places, n):
+    """How likely it is that places drawn at random from 1 to n + 1, one for each driver, add up to this or less."""
+    p = np.ones(1)
+    for _ in places:
+        p = np.convolve(p, np.full(n + 1, 1 / (n + 1)))
+    return float(p[:sum(places) - len(places) + 1].sum())

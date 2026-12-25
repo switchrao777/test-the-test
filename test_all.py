@@ -166,6 +166,42 @@ def test_an_analysis_that_says_yes_to_strangers_is_stopped_from_outside():
     assert got["nothing"]["outside"] == "gave no answer"
 
 
+def test_a_place_among_strangers_is_wrong_5_percent_of_the_time_at_most():
+    """No download needed. With nothing to find, every place from 1 to 21 is equally likely, for each driver."""
+    import outside
+    assert outside.place([2.0, 2.0, 2.0], [1.0, 2.0, "ValueError: no"]) == 3          # a tie and a failed score count for the stranger
+    assert outside.chance([1], 20) < 0.05 < outside.chance([2], 20) and outside.chance([21] * 5, 20) == pytest.approx(1)
+    rng = np.random.default_rng(0)
+    for k in (1, 5):
+        yes = np.mean([outside.chance(p, 20) <= 0.05 for p in rng.integers(1, 22, (4000, k)).tolist()])
+        assert 0.03 < yes < 0.06
+
+
+SCORES = """It does.
+```python
+import numpy as np
+def score(df):
+    X = np.column_stack([np.ones(len(df)), df[["delta", "theta", "alpha", "beta"]]])
+    y = df["reaction"]
+    return 1 - np.sum((y - X @ np.linalg.lstsq(X, y, rcond=None)[0]) ** 2) / np.sum((y - y.mean()) ** 2)
+```
+ANSWER: yes"""
+
+
+@pytest.mark.skipif(sys.platform != "darwin" or not any(Path("wrong_brain/data").glob("*.npz")), reason="needs macOS and wrong_brain/fetch.py")
+def test_a_score_has_to_beat_every_stranger_on_the_same_rows():
+    import open_agent as o
+    D, got = o.load("data"), {}
+    for seed, text in ((0, SCORES), (1, SCORES), (3, SCORES.replace("return 1 -", "return 0 *")), (5, "ANSWER: yes")):
+        row, problem = asyncio.run(o.one(seed, D, analyst=Says(model="s", text=text), setups=("ranked",)))
+        assert problem is None and "alone" not in row
+        got[seed] = row["ranked"]
+    assert got == {0: "yes", 1: "no", 3: "no", 5: "gave no answer"}                    # own brain, a stranger's, always the same score, no function
+    T = o.make(0, D)[0]
+    col = lambda text, k: [line.split(",")[k] for line in text.split("\n")]
+    assert all(col(a, 0) == col(b, 0) and col(a, 5) == col(b, 5) and a != b for a, b in zip(T["same_rows"], T["unseen"], strict=True))
+
+
 @pytest.mark.skipif(sys.platform != "darwin", reason="uses the macOS sandbox")
 def test_handed_in_code_cannot_reach_the_network_or_your_files():
     import outside

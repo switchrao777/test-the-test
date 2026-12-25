@@ -35,7 +35,9 @@ one_model() {
 }
 
 for m in ${MODELS:-gemini-4-hydrogen gemini-3.8-flash gemini-3.5-flash-lite}; do
-  one_model "$m" 2>&1 | sed -l "s/^/[$m] /" &
+  for w in $(seq 0 $((${WORKERS:-1} - 1))); do                 # WORKERS=4 splits the tables of open_agent.py over four workers
+    SHARE="$w/${WORKERS:-1}" one_model "$m" 2>&1 | sed -l "s/^/[$m] /" &
+  done
 done
 wait
 echo "ALL DONE"
