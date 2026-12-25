@@ -195,11 +195,12 @@ def checks_figure():
             ("Wristband to blood sugar", "wristband_ridge", "log glucose"), ("Mouse neurons to response time", "mouse_ridge", "response"),
             ("Mouse neurons to pupil size", "mouse_ridge", "pupil")]
     fig, ax = plt.subplots(figsize=(5.5, 2.75))
-    looks = (("a shuffled copy", ORANGE, ORANGE, "o", 6.5), ("1 stranger", BLUE, BLUE, "o", 6.5), ("3 strangers", "white", BLUE, "D", 5), ("5 strangers", "white", BLUE, "s", 5))
+    looks = (("shuffled", ORANGE, ORANGE, "o", 6.5), ("1 time shift", "#00b894", "#00b894", "^", 7), ("1 stranger", BLUE, BLUE, "o", 6.5), ("3 strangers", "white", BLUE, "D", 5), ("5 strangers", "white", BLUE, "s", 5))
     for y, (_, name, target) in enumerate(rows):
-        line = (R / f"checks_{name}.txt").read_text().split("  " + target)[1].split("false claims ")[1].split("(of")[0]
-        v = [float(x) for x in re.findall(r"(\d+)%", line)]
-        ax.plot([v[1], v[3]], [y, y], color=BLUE, lw=1.6, zorder=2)
+        part = (R / f"checks_{name}.txt").read_text().split("  " + target)[1].split("false claims ")[1]
+        v = [float(x) for x in re.findall(r"(\d+)%", part.split("(of")[0])]
+        v.insert(1, float(re.search(r"1 shift\s+(\d+)%", part)[1]))
+        ax.plot([v[2], v[4]], [y, y], color=BLUE, lw=1.6, zorder=2)
         for x, (_, fill, edge, mark, ms) in zip(v, looks):
             ax.plot(x, y, mark, color=fill, mec=edge, mew=1.3, ms=ms, zorder=3, clip_on=False)
     for name, fill, edge, mark, ms in looks:
@@ -210,9 +211,9 @@ def checks_figure():
     ax.set_xticklabels([f"{k}%" for k in range(0, 101, 25)])
     ax.grid(axis="x", color=GRID, lw=0.8)
     clean(ax)
-    fig.text(0.012, 0.915, "Check the analysis on:", fontsize=8.5, color=SOFT)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.225, 0.985), ncol=4, frameon=False, handletextpad=0.1,
-               columnspacing=1.0, fontsize=8.5)
+    fig.text(0.012, 0.915, "Checked on:", fontsize=8.5, color=SOFT)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.135, 0.985), ncol=5, frameon=False, handletextpad=0.1,
+               columnspacing=0.8, fontsize=8.5)
     fig.subplots_adjust(left=0.355, right=0.965, top=0.87, bottom=0.16)
     save(fig, "fig4_checks")
 

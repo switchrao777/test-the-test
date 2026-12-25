@@ -24,7 +24,7 @@ The cause is slow drift: both individuals change over the session, and shuffling
 
 ## A shuffled check does not catch it
 
-A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 3,216 false claims, because shuffling also removes the drift that caused them. One stranger's signal lets through 5 to 59%, and five strangers 0 to 17% (`what_gets_past.py`).
+A recent proposal for AI agents that analyse data is to compare the agent's answers with those it gives on shuffled data, and trust a yes only if the two differ (Rewolinski et al. 2026). On these recordings a one-run version of that check lets through 93 to 96% of 3,216 false claims, because shuffling also removes the drift that caused them. The same signal rolled in time lets through 9 to 73%, so even a single recording allows a far better check. One stranger's signal lets through 5 to 59%, and five strangers 0 to 17% (`what_gets_past.py`).
 
 ![What gets past each check](figures/fig4_checks.png)
 
