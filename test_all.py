@@ -269,6 +269,9 @@ def test_the_web_service_checks_a_table_and_refuses_bad_ones():
     ask = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "check_claim", "arguments": {"csv_text": Path("examples/drift.csv").read_text()}}}
     with TestClient(app.app) as web:
         assert web.get("/").status_code == 200 and web.get("/examples/other.csv").status_code == 404
+        for name in ("drift", "real"):                                       # the page draws these two without running the check
+            saved, fresh = web.get(f"/examples/{name}.json").json(), web.post("/check?pairs=1", content=Path(f"examples/{name}.csv").read_bytes()).json()
+            assert saved.pop("pairs")["usual_test_yes"] == fresh.pop("pairs")["usual_test_yes"] and saved == fresh
         assert web.post("/check", content=Path("examples/real.csv").read_bytes()).json()["supported"] is True
         pairs = web.post("/check?pairs=1", content=Path("examples/real.csv").read_bytes()).json()["pairs"]
         assert len(pairs["usual_test_yes"]) == len(pairs["people"]) == 12 and pairs["own_minus_stranger_r2"][0][0] is None      # nobody is their own stranger

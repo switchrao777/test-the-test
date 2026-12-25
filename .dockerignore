@@ -2,4 +2,5 @@
 !impossible.py
 !wrong_brain/wrong_driver.py
 !examples/*.csv
+!examples/*.json
 !cloud_run

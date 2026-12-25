@@ -12,27 +12,35 @@ import asyncio
 import io
 import os
 import sys
+import threading
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 from mcp.server import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import FileResponse, JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import impossible  # noqa: E402
 
 MOST = {"bytes": 2_000_000, "rows": 20_000, "individuals": 40, "signals": 16}      # keeps one request to a few seconds
 one_at_a_time = asyncio.Lock()                                                     # check() sets a module-wide value
 server = MCPServer("impossible-pairs", instructions="Before you claim that a signal predicts an outcome within individuals, check the claim with check_claim.")
 
 
+def load():
+    """The slow imports. They wait until the page is out, so a service that was asleep shows something sooner."""
+    import numpy
+    import pandas
+
+    import impossible
+    return numpy, pandas, impossible
+
+
 async def judge(text, gap=None, pairs=False):
     """The result of impossible.check, or {"error": why}."""
     if len(text) > MOST["bytes"]:
         return {"error": f"The table is too large. The limit here is {MOST['bytes'] // 1_000_000} MB. Run impossible.py on your computer for more."}
+    np, pd, impossible = await asyncio.to_thread(load)
     try:
         table = pd.read_csv(io.BytesIO(text)).replace([np.inf, -np.inf], np.nan)
         size = {"rows": len(table), "individuals": table["individual"].nunique() if "individual" in table else 0, "signals": len(table.columns) - 3}
@@ -65,6 +73,7 @@ async def check(request):
 
 @server.custom_route("/", methods=["GET"])
 async def page(request):
+    threading.Thread(target=load, daemon=True).start()
     return FileResponse(ROOT / "cloud_run" / "page.html")
 
 
@@ -73,10 +82,11 @@ async def font(request):
     return FileResponse(ROOT / "cloud_run" / "archivo.woff2", headers={"cache-control": "public, max-age=31536000, immutable"})
 
 
-@server.custom_route("/examples/{name}.csv", methods=["GET"])
+@server.custom_route("/examples/{name}", methods=["GET"])
 async def example(request):
     name = request.path_params["name"]
-    return FileResponse(ROOT / "examples" / f"{name}.csv") if name in ("drift", "real") else JSONResponse({"error": "no such example"}, status_code=404)
+    known = name in ("drift.csv", "real.csv", "drift.json", "real.json")           # the tables, and what the check says about them
+    return FileResponse(ROOT / "examples" / name) if known else JSONResponse({"error": "no such example"}, status_code=404)
 
 
 # The service has no login and no cookies, so there is nothing for a rebinding attack to reach. Cloud Run checks the host itself.

@@ -169,10 +169,13 @@ function say(title, lines, answer) {
   for (const parts of lines) { const p = box.appendChild(document.createElement("p")); for (const [text, strong] of parts) p.appendChild(strong ? Object.assign(document.createElement("strong"), { textContent: text }) : document.createTextNode(text)) }
 }
 
-async function check(table) {
+let turn = 0;
+async function show(address, options) {
+  const mine = ++turn;                                                          // a slower earlier answer must not replace this one
   $("tool").classList.add("busy");
   let r;
-  try { r = await (await fetch("/check?pairs=1", { method: "POST", body: table })).json() } catch { r = { error: "The check could not be reached. Try again in a moment." } }
+  try { r = await (await fetch(address, options)).json() } catch { r = { error: "The check could not be reached. Try again in a moment." } }
+  if (mine !== turn) return;
   $("tool").classList.remove("busy");
   if (r.error) { $("svg").replaceChildren(); return say("This table can't be checked yet.", [[[r.error]]]) }
   const alarm = Math.round(100 * r.usual_test_false_alarms), p = r.p_value < .001 ? "p < 0.001" : `p = ${r.p_value.toFixed(2)}`;
@@ -183,7 +186,7 @@ async function check(table) {
   $("alt").textContent = r.in_words;
   draw(r);
 }
-const example = async name => check(await (await fetch(`/examples/${name}.csv`)).blob());
+const example = name => show(`/examples/${name}.json`), check = table => show("/check?pairs=1", { method: "POST", body: table });
 $("form").addEventListener("change", e => {
   if (e.target.id !== "file") return example(e.target.value);
   const f = e.target.files[0]; if (!f) return;

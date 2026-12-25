@@ -1,8 +1,11 @@
 """Two made-up tables to try the check on. In drift.csv everything only drifts, so no claim is true.
-In real.csv the outcome also follows the first signal.
+In real.csv the outcome also follows the first signal. The .json files hold what the check says about them, so that the
+web page can draw both at once.
 
     python examples/make_examples.py
 """
+import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -22,5 +25,9 @@ def table(real, people=12, n=200, seed=0):
 
 
 if __name__ == "__main__":
+    here = Path(__file__).resolve().parent
+    sys.path.insert(0, str(here.parent))
+    import impossible
     for name in ("drift", "real"):
-        table(name == "real").to_csv(Path(__file__).resolve().parent / f"{name}.csv", index=False)
+        table(name == "real").to_csv(here / f"{name}.csv", index=False)
+        (here / f"{name}.json").write_text(json.dumps(impossible.check(pd.read_csv(here / f"{name}.csv"), pairs=True), separators=(",", ":")) + "\n")
