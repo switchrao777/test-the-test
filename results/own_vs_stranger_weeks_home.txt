@@ -1,0 +1,4 @@
+[weeks home]
+  Appliances    R2: own  0.349, strangers  0.217
+    mean: own signal wins for 6 of 6 people, p = 0.01562, false alarms 2%
+    rank: own signal wins for 6 of 6 people, p = 0.01562, false alarms 2%

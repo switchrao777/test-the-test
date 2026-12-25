@@ -1,0 +1,6 @@
+[weeks traffic]
+  traffic_volume false claims: 686 of 828 impossible pairs (83%), yes to shuffled data 6%
+    false claims       that pass: shuffled  94%   1 stranger  17%   3 strangers   0%   5 strangers   0%   (of 686)
+                                                1 shift     36%   3 shifts     11%   5 shifts      5%
+    own-signal claims  that pass: shuffled 100%   1 stranger  18%   3 strangers   0%   5 strangers   0%   (of 27)
+                                                1 shift     37%   3 shifts     11%   5 shifts      4%

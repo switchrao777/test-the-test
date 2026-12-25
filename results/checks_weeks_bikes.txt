@@ -1,0 +1,6 @@
+[weeks bikes]
+  cnt           false claims: 837 of 870 impossible pairs (96%), yes to shuffled data 5%
+    false claims       that pass: shuffled  95%   1 stranger   4%   3 strangers   0%   5 strangers   0%   (of 837)
+                                                1 shift     19%   3 shifts      2%   5 shifts      0%
+    own-signal claims  that pass: shuffled  97%   1 stranger   4%   3 strangers   0%   5 strangers   0%   (of 30)
+                                                1 shift     15%   3 shifts      1%   5 shifts      0%

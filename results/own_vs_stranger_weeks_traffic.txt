@@ -1,0 +1,4 @@
+[weeks traffic]
+  traffic_volume R2: own  0.088, strangers  0.088
+    mean: own signal wins for 12 of 30 people, p = 0.58821, false alarms 2%
+    rank: own signal wins for 14 of 30 people, p = 0.54505, false alarms 4%

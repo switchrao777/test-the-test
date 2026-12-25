@@ -1,0 +1,6 @@
+[weeks home]
+  Appliances    false claims: 30 of 30 impossible pairs (100%), yes to shuffled data 7%
+    false claims       that pass: shuffled  93%   1 stranger   0%   3 strangers   0%   5 strangers nan%   (of 30)
+                                                1 shift      0%   3 shifts      0%   5 shifts      0%
+    own-signal claims  that pass: shuffled 100%   1 stranger   0%   3 strangers   0%   5 strangers   0%   (of 6)
+                                                1 shift      0%   3 shifts      0%   5 shifts      0%

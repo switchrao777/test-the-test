@@ -1,0 +1,4 @@
+[weeks air]
+  pm2.5         R2: own  0.533, strangers  0.166
+    mean: own signal wins for 30 of 30 people, p = 0.00000, false alarms 2%
+    rank: own signal wins for 30 of 30 people, p = 0.00000, false alarms 6%

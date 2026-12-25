@@ -1,0 +1,4 @@
+[weeks power]
+  Zone 1 Power Consumption R2: own -0.076, strangers -0.066
+    mean: own signal wins for 16 of 17 people, p = 0.00158, false alarms 93%
+    rank: own signal wins for 6 of 17 people, p = 0.61061, false alarms 5%

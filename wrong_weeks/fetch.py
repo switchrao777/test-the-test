@@ -16,6 +16,9 @@ Rules, fixed on 24 Dec 2026 before anything was computed (the files had only bee
   5. Predictions: the usual test says yes to more than half of the impossible pairs in all five. Shuffling lets
      through at least 90% of these false claims, and one stranger less than half. Ranking against strangers gives at
      most 8% false alarms in all five, and finds the real effect in at least four.
+Result: all but the last came true. The usual test says yes to 83 to 100% of the impossible pairs, shuffling lets
+through 93 to 95% of these claims and one stranger 0 to 17%, and ranking gives 2 to 6% false alarms. But the
+right weeks beat other weeks in three tables only (bikes, home, air). For traffic and power they do not.
 
     python wrong_weeks/fetch.py          # then: python what_gets_past.py weeks bikes, and so on
 """

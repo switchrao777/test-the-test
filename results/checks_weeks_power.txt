@@ -1,0 +1,6 @@
+[weeks power]
+  Zone 1 Power Consumption false claims: 256 of 272 impossible pairs (94%), yes to shuffled data 6%
+    false claims       that pass: shuffled  94%   1 stranger   6%   3 strangers   0%   5 strangers   0%   (of 256)
+                                                1 shift      0%   3 shifts      0%   5 shifts      0%
+    own-signal claims  that pass: shuffled 100%   1 stranger   6%   3 strangers   0%   5 strangers   0%   (of 16)
+                                                1 shift      0%   3 shifts      0%   5 shifts      0%

@@ -1,0 +1,4 @@
+[weeks bikes]
+  cnt           R2: own  0.256, strangers  0.153
+    mean: own signal wins for 26 of 30 people, p = 0.00000, false alarms 4%
+    rank: own signal wins for 26 of 30 people, p = 0.00000, false alarms 5%
