@@ -30,7 +30,7 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **20 of 20** | settings with people and mice where the real effect is still found, so the check does not just say no |
 | **726,098 rows** | joined into 86,096 correlations by one BigQuery query in 5.8 seconds, with the same numbers as DuckDB |
 | **26 of 30** | papers where hybrid retrieval puts the right passage in the top 5 (vectors alone 21, keywords alone 22) |
-| **13 to 0** | false claims by Gemini agents on 36 impossible cases once the check runs outside the agent. A reviewer agent only gets to 12. True links found also fall, from 31 to 7 of 36 |
+| **13 to 0** | false claims by Gemini agents on 36 impossible cases once the check runs outside the agent. A reviewer agent only gets to 12. True links found also fall, from 32 to 8 of 37 |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34% |
 
 ## How it works
@@ -154,13 +154,13 @@ The fifth one exists because of what the first tables showed: an agent that runs
 
 | Set-up | A stranger's brain: false claims | The driver's own brain: links found |
 |---|---|---|
-| alone | 13 of 36 | 31 of 36 |
-| a second agent reviews it | 12 of 36 | 27 of 36 |
-| checks itself on shuffled data | 17 of 36 | 34 of 36 |
-| checks itself on a stranger | 7 of 36 | 27 of 36 |
-| **checked from outside** | **0 of 36** | 7 of 36 |
+| alone | 13 of 36 | 32 of 37 |
+| a second agent reviews it | 12 of 36 | 28 of 37 |
+| checks itself on shuffled data | 17 of 36 | 35 of 37 |
+| checks itself on a stranger | 7 of 36 | 28 of 37 |
+| **checked from outside** | **0 of 36** | 8 of 37 |
 
-Gemini 3.1 Flash-Lite (39 of 40 tables) and Gemini 3.5 Flash-Lite (33 of 40) together, the rest are still running. Every answer is in [`results/open_agent_answers.csv`](results/open_agent_answers.csv). A reviewer agent stops almost nothing, and a self-check on shuffled data does not help either: on shuffled data alone the agents say yes in only 5 of 72 tables, so that check looks clean while the false claims stay. The outside check stops all of them. Its price is high: with one driver at a time there is often too little data to tell, and most true links are missed too.
+Gemini 3.1 Flash-Lite (40 of 40 tables) and Gemini 3.5 Flash-Lite (33 of 40) together, the rest are still running. Every answer is in [`results/open_agent_answers.csv`](results/open_agent_answers.csv). A reviewer agent stops almost nothing, and a self-check on shuffled data does not help either: on shuffled data alone the agents say yes in only 5 of 73 tables, so that check looks clean while the false claims stay. The outside check stops all of them. Its price is high: with one driver at a time there is often too little data to tell, and most true links are missed too.
 
 [`brain_agent.py`](brain_agent.py) and [`agent.py`](agent.py) are earlier versions with fixed tools and the guardrail callback. With simple scripted workers, claims about a stranger's brain fall from 82% to 7% on the 90 s average. True claims also fall, from 100% to 34%, because the stricter test has less power.
 
