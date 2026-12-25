@@ -155,7 +155,7 @@ The fifth one exists because of what the first tables showed: an agent that runs
 
 ## Retrieval over papers
 
-[`literature/ask.py`](literature/ask.py) asks a paper how its model was tested, and answers only from passages found in that paper. On 30 papers chosen by fixed searches and rules, the right passage is in the first five results for 21 with embeddings (bge-small), 22 with keywords (BM25) and 26 with both. The answering agent has to give a quote, and a gate blocks any answer whose quote is not in the paper. Its answers are being scored now. The readings they are compared with are left out of this repo until they have been checked by hand.
+[`literature/ask.py`](literature/ask.py) asks a paper how its model was tested, and answers only from passages found in that paper. On 30 papers chosen by fixed searches and rules, the right passage is in the first five results for 21 with embeddings (bge-small), 22 with keywords (BM25) and 26 with both. The answering agent has to give a quote, and a gate blocks any answer whose quote is not in the paper. With Gemini 3.1 Flash-Lite the answers agree with our own readings on 25 of 30 papers, at about 2 seconds a paper, and the gate stopped 2 wrong quotes. The rule set beforehand asked for 27, so the agent is not used to count more papers. Our readings are left out of this repo until they have been checked by hand.
 
 ## Run everything
 

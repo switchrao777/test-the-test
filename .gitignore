@@ -17,3 +17,4 @@ wrong_weeks/data/
 /literature/table.csv
 /literature/read.py
 /literature/candidates.json
+/results/literature_answer_*
