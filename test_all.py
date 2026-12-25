@@ -282,3 +282,48 @@ def test_an_agent_can_call_it_over_mcp(tmp_path):
                 return names, await s.call_tool("check_claim", {"csv_path": str(tmp_path / "t.csv")})
     names, out = asyncio.run(go())
     assert names == ["check_claim"] and json.loads(out.content[0].text)["supported"] is True
+
+
+class SavesAnEmptyPicture(BaseLlm):
+    """Runs code that leaves an empty picture, then answers, unless the empty picture is sent back to it."""
+    model: str = "scripted"
+    calls: list = []
+
+    async def generate_content_async(self, llm_request, stream=False):
+        self.calls.append(1)
+        if any(p.inline_data and not p.inline_data.data for c in llm_request.contents for p in c.parts or []):
+            raise ValueError("400 INVALID_ARGUMENT. Unable to process input: file data and URI are both empty.")
+        if len(self.calls) == 1:
+            yield LlmResponse(content=types.Content(role="model", parts=[
+                types.Part(inline_data=types.Blob(mime_type="image/png", data=b"")),
+                types.Part(function_call=types.FunctionCall(name="look", args={}))]))
+        else:
+            yield LlmResponse(content=types.Content(role="model", parts=[types.Part(text="ANSWER: no")]))
+
+
+class CannotBeReadOnce(BaseLlm):
+    model: str = "scripted"
+    calls: list = []
+
+    async def generate_content_async(self, llm_request, stream=False):
+        self.calls.append(1)
+        if len(self.calls) == 1:
+            raise ValueError("400 INVALID_ARGUMENT. Unable to process input: file data and URI are both empty.")
+        yield LlmResponse(content=types.Content(role="model", parts=[types.Part(text="ANSWER: no")]))
+
+
+def test_an_empty_picture_does_not_stop_the_run():
+    from google.adk.agents import LlmAgent
+    import harness, open_agent
+    said = []
+    agent = LlmAgent(name="analyst", model=SavesAnEmptyPicture(calls=[]), instruction="x", tools=[look],
+                     before_model_callback=open_agent.drop_empty_files)
+    asyncio.run(harness.talk(agent, "go", lambda e: said.extend(p.text for p in e.content.parts if p.text) if e.content else None, [0, 0]))
+    assert said == ["ANSWER: no"]
+    text, _ = asyncio.run(open_agent.write_and_run("analyst", "x", "go", CannotBeReadOnce(calls=[])))
+    assert text == "ANSWER: no"
+
+
+def look() -> str:
+    """Looks at the table."""
+    return "done"

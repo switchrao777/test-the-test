@@ -182,6 +182,15 @@ def said(word, text):
     return found[-1].lower() if found else "gave no answer"
 
 
+def drop_empty_files(callback_context, llm_request):
+    """An agent that saves an empty picture gets it back as an empty file, and Google rejects the next request."""
+    for c in llm_request.contents:
+        for p in c.parts or []:
+            if (p.inline_data and not p.inline_data.data) or (p.file_data and not p.file_data.file_uri):
+                p.inline_data = p.file_data = None
+                p.text = "(an empty file)"
+
+
 async def write_and_run(name, rules, message, model=None, code=True):
     """One agent. Returns everything it wrote (words, code and what the code printed), and [tokens in, out, seconds]."""
     out, tokens, began = [], [0, 0], time.time()
@@ -196,8 +205,16 @@ async def write_and_run(name, rules, message, model=None, code=True):
                 out.append(f"Output:\n{p.code_execution_result.output}")
 
     agent = LlmAgent(name=name, model=model or harness.gemini(), instruction=rules,
+                     before_model_callback=drop_empty_files,
                      code_executor=BuiltInCodeExecutor() if code and model is None else None)
-    await harness.talk(agent, message, each, tokens, limit=8)
+    for last in (False, False, True):                          # a request that Google cannot read starts over, at most twice
+        try:
+            await harness.talk(agent, message, each, tokens, limit=8)
+            break
+        except Exception as e:
+            if last or "Unable to process input" not in str(e):
+                raise
+            out.clear()
     return "\n\n".join(out), [*tokens, round(time.time() - began, 1)]
 
 
