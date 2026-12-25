@@ -31,7 +31,7 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **726,098 rows** | joined into 86,096 correlations by one BigQuery query in 5.8 seconds, with the same numbers as DuckDB |
 | **26 of 30** | papers where hybrid retrieval puts the right passage in the top 5 (vectors alone 21, keywords alone 22) |
 | **16 to 0** | false claims by Gemini agents on 40 impossible cases once the check runs outside the agent (13 to 0 after the first 36). A reviewer agent only gets to 15. True links found also fall, from 35 to 8 of 40 |
-| **4% to 18%** | true links the outside check keeps on 35 recordings no agent had seen, once the agent hands in a score that is ranked against strangers. With five people per case 40%. False claims stay at 1 to 2%, see [version two](#version-two-keeps-more) |
+| **18 to 40%** | true links that version two of the outside check keeps on 35 recordings no agent had seen: 18% with one person, 40% with five people per case. False claims stay at 1 to 2%. Version one kept 4% there, in a test that was harder for it, see [version two](#version-two-keeps-more) |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34%. With Gemini in its place it had nothing to block, see [The agents](#the-agents) |
 
 Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 483 runs of Gemini agents with 13 million tokens.
