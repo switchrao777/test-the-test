@@ -62,7 +62,7 @@ async def bench(name, make, solve, test_tool, cases):
     if path.exists():
         done = list(csv.DictReader(open(path)))
     seen = {(int(r["seed"]), r["mode"]) for r in done}
-    with open(path, "a", newline="") as f:
+    with open(path, "a" if done else "w", newline="") as f:      # a file with only a header starts over
         w = csv.DictWriter(f, FIELDS)
         if not done:
             w.writeheader()
