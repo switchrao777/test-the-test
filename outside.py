@@ -78,8 +78,9 @@ def place(own, far):
 
 
 def chance(places, n):
-    """How likely it is that places drawn at random from 1 to n + 1, one for each driver, add up to this or less."""
+    """How likely it is that places drawn at random from 1 to n + 1, one for each driver, add up to this or less.
+    n is the number of strangers, or one number for each driver."""
     p = np.ones(1)
-    for _ in places:
-        p = np.convolve(p, np.full(n + 1, 1 / (n + 1)))
+    for m in [n] * len(places) if isinstance(n, int) else n:
+        p = np.convolve(p, np.full(m + 1, 1 / (m + 1)))
     return float(p[:sum(places) - len(places) + 1].sum())

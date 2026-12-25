@@ -202,6 +202,16 @@ def test_a_score_has_to_beat_every_stranger_on_the_same_rows():
     assert all(col(a, 0) == col(b, 0) and col(a, 5) == col(b, 5) and a != b for a, b in zip(T["same_rows"], T["unseen"], strict=True))
 
 
+def test_the_third_check_allows_no_more_than_five_percent():
+    import outside
+    import sharper
+    for n in ((25,), (56,), (59,), (25, 24), (56, 45, 59), (57,) * 5):
+        top, k = sharper.highest(n), len(n)
+        chance = lambda total: outside.chance([1] * (k - 1) + [total - k + 1], list(n))
+        assert chance(top) <= 0.05 + 1e-9 < chance(top + 1)
+    assert [sharper.highest((n,)) - 1 for n in (18, 19, 38, 39, 59)] == [-1, 0, 0, 1, 2]        # how many strangers may win
+
+
 @pytest.mark.skipif(sys.platform != "darwin", reason="uses the macOS sandbox")
 def test_handed_in_code_cannot_reach_the_network_or_your_files():
     import outside

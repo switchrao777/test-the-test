@@ -1,0 +1,17 @@
+  80 functions, 20 recordings of 15 people
+  each function on the driver it was written for, own brain: yes in 8 / 14 / 34 of 40 (first / second / third version)
+  each function on the driver it was written for, stranger : yes in 0 / 0 / 0 of 40 (first / second / third version)
+  Percent of cases with a yes, and 95% ranges from resampling people
+  all recordings: 20 recordings of 15 people
+    one driver, first  version: true links kept   8% (4-12), false claims   1% (0-3)
+    one driver, second version: true links kept  27% (10-48), false claims   2% (0-5)
+    one driver, third  version: true links kept  76% (57-91), false claims   0% (0-0)
+    gain of the third over the second: +48 (+26 to +68)
+    2 drivers, third version: true links kept  78% (49-99), false claims   2% (0-8)
+    3 drivers, third version: true links kept  79% (48-99), false claims   1% (0-5)
+    5 drivers, third version: true links kept  99% (67-99), false claims   0% (0-7)
+  slowest tenth of the reactions at least 1.5 x the median: 18 recordings of 13 people
+    one driver, first  version: true links kept   8% (3-13), false claims   0% (0-1)
+    one driver, second version: true links kept  30% (11-52), false claims   2% (0-6)
+    one driver, third  version: true links kept  88% (69-98), false claims   0% (0-0)
+    gain of the third over the second: +58 (+36 to +79)
