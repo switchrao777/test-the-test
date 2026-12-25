@@ -48,7 +48,8 @@ def run(code, tables, seconds=100):
         (room / "runner.py").write_text(RUNNER)
         rules = PROFILE.format(venv=Path(sys.prefix).resolve(), room=room)
         env = {"PATH": "/usr/bin:/bin", "HOME": str(room), "TMPDIR": str(room), "MPLBACKEND": "Agg", "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1",
-               "LOKY_MAX_CPU_COUNT": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+               "LOKY_MAX_CPU_COUNT": "1", "PYTHONDONTWRITEBYTECODE": "1",
+               "__CF_USER_TEXT_ENCODING": f"{os.getuid():#x}:0:0"}      # without it macOS looks up the user at the start, and in the sandbox that can wait for ever
         try:
             subprocess.run(["/usr/bin/sandbox-exec", "-p", rules, os.path.join(sys.prefix, "bin", "python"), "-I", "runner.py"], cwd=room, env=env,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds)
