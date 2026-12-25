@@ -10,6 +10,10 @@ answer is known to be no. If it says yes there too, the claim is withdrawn.
   stranger   the known no is one more stranger's signal, left in its own order
   shifted    the known no is the same signal rolled in time by at least 10% of the session, the usual
              way to keep a signal's drift when there is no second person
+  audit      not a known no, but a second look: the model is fitted on half of the rows, and its predictions are
+             tested once on the other half, against 200 permutations of the outcomes (Spearman, p < 0.05). This is
+             a version for one claim of the audit for scientific agents by Liu et al. (2026, "Controlling False
+             Discoveries via Auditing Scientific Agents"). The claim stands if the audit says yes as well
 
 Rules, fixed on 24 Dec 2026 before the first run:
   1. Sessions, matching, folds, ridge regression and the 5% level are those of stress.py.
@@ -25,6 +29,11 @@ Rules, fixed on 24 Dec 2026 before the first run:
      of 1, 3 or 5 of them. Prediction: a shift keeps most of the drift, so it stops at least twice as many
      false claims as shuffling in every setting. It breaks the drift where the end meets the beginning, so it
      stops fewer than the same number of strangers in at least five of the seven settings.
+  6. Added at 21:27 that day, before the first run of this one: audit, on all twelve settings (the seven and the five
+     everyday tables). Rows are withheld in two ways: a random half, or the later half of the recording. Prediction:
+     permuting rows makes the same mistake on withheld rows as on the others. So a random half lets through at least
+     90% of the false claims in every setting. The later half lets through less, but at least 25% in at least
+     eight of the twelve.
 
     python what_gets_past.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge, weeks bikes
 """
@@ -34,6 +43,7 @@ from math import comb
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import rankdata
 
 from own_vs_stranger import people, r2, wrong_driver
 
@@ -53,6 +63,19 @@ def shifts(model, Z, v, seed):
     """How many of five shifted copies of the signal get a yes."""
     n, rng = len(v), np.random.default_rng(seed)
     return sum(yes(model, np.roll(Z, by, axis=0), v, [*seed, s]) for s, by in enumerate(rng.integers(n // 10, n - n // 10, SHIFTS)))
+
+
+def audit(Z, v, seed, later):
+    """Ridge fitted on one half of the rows. Do its predictions rank the outcomes of the withheld half?"""
+    n, rng = len(v), np.random.default_rng(seed)
+    order = np.arange(n) if later else rng.permutation(n)
+    a, b = order[:n // 2], order[n // 2:]
+    m, s = Z[a].mean(0), Z[a].std(0) + 1e-9
+    A = (Z[a] - m) / s
+    w = np.linalg.solve(A.T @ A + wrong_driver.LAM * np.eye(A.shape[1]), A.T @ (v[a] - v[a].mean()))
+    x, y = rankdata((Z[b] - m) / s @ w), rankdata(v[b])
+    r = (x - x.mean()) @ np.column_stack([y] + [rng.permutation(y) for _ in range(DRAWS)])
+    return bool((1 + (r[1:] >= r[0]).sum()) / (1 + DRAWS) < 0.05)
 
 
 def passes(others, k):
@@ -77,7 +100,9 @@ def main(kind, which):
             for g, (target, y) in enumerate(D[b][3].items()):
                 claim = yes(model, Z, y[j], [k, q, g])
                 rows.append({"a": a, "b": b, "target": target, "own": own, "claim": claim, "on_shuffled": yes(model, mixed, y[j], [k, q, g, 1]),
-                             "yes_to_shifts": shifts(model, Z, y[j], [k, q, g, 2]) if claim else ""})
+                             "yes_to_shifts": shifts(model, Z, y[j], [k, q, g, 2]) if claim else "",
+                             "audit_random_half": audit(Z, y[j], [k, q, g, 3], False) if claim else "",
+                             "audit_later_half": audit(Z, y[j], [k, q, g, 4], True) if claim else ""})
     out = HERE / "results" / f"checks_{kind}_{which}"
     with open(f"{out}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0])
@@ -100,6 +125,8 @@ def main(kind, which):
             L.append(f"    {what:18s} that pass: shuffled {100 * np.mean([not r['on_shuffled'] for r in claims]):3.0f}%   " +
                      "   ".join(f"{k} stranger{'s' * (k > 1)} {100 * np.mean(S[k] or [np.nan]):3.0f}%" for k in STRANGERS) + f"   (of {len(claims)})")
             P = {k: 100 * np.mean([passes([1] * r["yes_to_shifts"] + [0] * (SHIFTS - r["yes_to_shifts"]), k) for r in claims]) for k in STRANGERS}
+            L.append(f"    {'':18s}            audit on withheld rows: " + "   ".join(
+                f"{name} half {100 * np.mean([r[f'audit_{name}_half'] for r in claims]):3.0f}%" for name in ("random", "later")))
             L.append(f"    {'':18s}                          " + "   ".join(f"{k} shift{'s' * (k > 1)}    {P[k]:3.0f}%" for k in STRANGERS))
     Path(f"{out}.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L), flush=True)
