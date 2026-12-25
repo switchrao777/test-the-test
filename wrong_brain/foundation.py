@@ -86,6 +86,22 @@ def embed(model, W, dev):
     return np.concatenate(out)
 
 
+def save(name, turn, windows, table):
+    """Every session's windows -> embeddings -> 20 principal components, in {table}_{name}/."""
+    out = HERE / f"{table}_{name}"
+    out.mkdir(exist_ok=True)
+    for f in sorted(Path(windows).glob("*.npz")):
+        w, d = np.load(f), dict(np.load(HERE / table / f.name))
+        assert np.allclose(w["t"], d["t"])
+        Z = turn(w["W"], [str(n) for n in w["names"]]).astype(float)
+        assert np.isfinite(Z).all(), f.name
+        U, s, _ = np.linalg.svd(Z - Z.mean(0), full_matrices=False)
+        np.savez(out / f.name, regions=U[:, :20] * s[:20], t=d["t"], rt=d["rt"],
+                 kept=(s[:20] ** 2).sum() / (s ** 2).sum())
+    print(name, len(list(out.glob("*.npz"))), "sessions, variance kept by 20 components (median)",
+          round(float(np.median([np.load(g)["kept"] for g in out.glob("*.npz")])), 2), flush=True)
+
+
 def main(weights, windows, table):
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     torch.manual_seed(0)
@@ -93,18 +109,7 @@ def main(weights, windows, table):
     trained.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True), strict=True)
     for name, model in (("cbramod", trained), ("untrained", blank)):
         model.eval().to(dev)
-        out = HERE / f"{table}_{name}"
-        out.mkdir(exist_ok=True)
-        for f in sorted(Path(windows).glob("*.npz")):
-            w, d = np.load(f), dict(np.load(HERE / table / f.name))
-            assert np.allclose(w["t"], d["t"])
-            Z = embed(model, w["W"], dev).astype(float)
-            assert np.isfinite(Z).all(), f.name
-            U, s, _ = np.linalg.svd(Z - Z.mean(0), full_matrices=False)
-            np.savez(out / f.name, regions=U[:, :20] * s[:20], t=d["t"], rt=d["rt"],
-                     kept=(s[:20] ** 2).sum() / (s ** 2).sum())
-        print(name, len(list(out.glob("*.npz"))), "sessions, variance kept by 20 components (median)",
-              round(float(np.median([np.load(g)["kept"] for g in out.glob("*.npz")])), 2), flush=True)
+        save(name, lambda W, names: embed(model, W, dev), windows, table)
 
 
 if __name__ == "__main__":
