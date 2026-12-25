@@ -8,8 +8,14 @@
 # from public or made-up data. Never point them at private recordings.
 cd "$(dirname "$0")" || exit 1
 if [ -z "$GOOGLE_API_KEY" ]; then
-  read -rs -p "Paste your Gemini API key (nothing will show), then press Return: " GOOGLE_API_KEY; echo; export GOOGLE_API_KEY
+  if [ -t 0 ]; then
+    read -rs -p "Paste your Gemini API key (nothing will show), then press Return: " GOOGLE_API_KEY; echo
+  else                                                         # no terminal: ask in a small window
+    GOOGLE_API_KEY=$(osascript -e 'text returned of (display dialog "Paste your Gemini API key for the agent runs. It is used for this run only and is not saved." with title "Gemini run" default answer "" with hidden answer)') || exit 3
+  fi
+  export GOOGLE_API_KEY
 fi
+[ -n "$GOOGLE_API_KEY" ] || { echo "No key given."; exit 3; }
 command -v caffeinate >/dev/null && (caffeinate -i -w $$ &)    # keep the Mac awake until this ends
 
 one_model() {
