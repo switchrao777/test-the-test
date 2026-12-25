@@ -65,7 +65,9 @@ async def run(case, mode, rules, question, test_tool, model=None):
 
 def stop(e, where):
     """Says why a run stopped. Exit code 1 means it is worth trying again later."""
-    why, busy = str(e).split("\n")[0][:200], getattr(e, "code", None) in (429, 500, 502, 503, 504)
+    lines = [s.strip() for s in str(e).split("\n") if s.strip()] or [type(e).__name__]
+    why = " | ".join([lines[0][:160]] + [s[:160] for s in lines[1:] if "limit" in s.lower() or "retry in" in s.lower()][:3])
+    busy = getattr(e, "code", None) in (429, 500, 502, 503, 504)
     if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
         why = "Google did not accept that API key. Check it and try again."
     print(f"\nStopped at {where}: {why}\nFinished cases are saved. Run the same command again to carry on.")
