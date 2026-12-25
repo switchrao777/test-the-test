@@ -188,6 +188,35 @@ def drift_figure():
     save(fig, "fig3_drift_simulation")
 
 
+def checks_figure():
+    """What gets past each check, from the .txt files of checks.py."""
+    rows = [("Brain waves to each reaction", "drivers_data", "log reaction"), ("  35 sessions kept aside", "drivers_confirm", "log reaction"),
+            ("Brain waves to 90 s average", "drivers_data", "90 s average"), ("  35 sessions kept aside", "drivers_confirm", "90 s average"),
+            ("Wristband to blood sugar", "wristband_ridge", "log glucose"), ("Mouse neurons to response time", "mouse_ridge", "response"),
+            ("Mouse neurons to pupil size", "mouse_ridge", "pupil")]
+    fig, ax = plt.subplots(figsize=(5.5, 2.75))
+    looks = (("a shuffled copy", ORANGE, ORANGE, "o", 6.5), ("1 stranger", BLUE, BLUE, "o", 6.5), ("3 strangers", "white", BLUE, "D", 5), ("5 strangers", "white", BLUE, "s", 5))
+    for y, (_, name, target) in enumerate(rows):
+        line = (R / f"checks_{name}.txt").read_text().split("  " + target)[1].split("false claims ")[1].split("(of")[0]
+        v = [float(x) for x in re.findall(r"(\d+)%", line)]
+        ax.plot([v[1], v[3]], [y, y], color=BLUE, lw=1.6, zorder=2)
+        for x, (_, fill, edge, mark, ms) in zip(v, looks):
+            ax.plot(x, y, mark, color=fill, mec=edge, mew=1.3, ms=ms, zorder=3, clip_on=False)
+    for name, fill, edge, mark, ms in looks:
+        ax.plot([], [], mark, color=fill, mec=edge, mew=1.3, ms=ms, label=name)
+    ax.set(xlim=(-2, 102), ylim=(len(rows) - 0.5, -0.5), yticks=range(len(rows)), xticks=range(0, 101, 25),
+           xlabel="False claims that get past the check")
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_xticklabels([f"{k}%" for k in range(0, 101, 25)])
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    clean(ax)
+    fig.text(0.012, 0.915, "Check the analysis on:", fontsize=8.5, color=SOFT)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.225, 0.985), ncol=4, frameon=False, handletextpad=0.1,
+               columnspacing=1.0, fontsize=8.5)
+    fig.subplots_adjust(left=0.355, right=0.965, top=0.87, bottom=0.16)
+    save(fig, "fig4_checks")
+
+
 def save(fig, name):
     out = HERE / "figures"
     out.mkdir(exist_ok=True)
@@ -201,3 +230,4 @@ if __name__ == "__main__":
     main_figure()
     second_figure()
     drift_figure()
+    checks_figure()
