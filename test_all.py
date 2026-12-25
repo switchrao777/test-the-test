@@ -270,6 +270,8 @@ def test_the_web_service_checks_a_table_and_refuses_bad_ones():
     with TestClient(app.app) as web:
         assert web.get("/").status_code == 200 and web.get("/examples/other.csv").status_code == 404
         assert web.post("/check", content=Path("examples/real.csv").read_bytes()).json()["supported"] is True
+        pairs = web.post("/check?pairs=1", content=Path("examples/real.csv").read_bytes()).json()["pairs"]
+        assert len(pairs["usual_test_yes"]) == len(pairs["people"]) == 12 and pairs["own_minus_stranger_r2"][0][0] is None      # nobody is their own stranger
         for bad in (b"", b"hello", b"individual,time,outcome,s\na,1,x,2\n", b"0" * (app.MOST["bytes"] + 1)):
             reply = web.post("/check", content=bad)
             assert reply.status_code == 400 and reply.json()["error"]

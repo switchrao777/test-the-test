@@ -4,66 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test the test</title>
-<meta name="description" content="Checks whether a signal really predicts an outcome, or whether both just drift.">
+<meta name="description" content="Checks whether a signal really predicts an outcome, or whether a stranger's signal would do just as well.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%23c42f16' d='M0 0h2v2H0z'/%3E%3Cpath fill='%231b45c4' d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E">
 <style>
-:root { color-scheme: light dark; --ink: #1c1c1a; --soft: #5d5d58; --line: #d9d8d2; --page: #fbfaf7; --card: #ffffff; --blue: #1f6fd6; --bad: #b3400f; --good: #0b7a57 }
-@media (prefers-color-scheme: dark) { :root { --ink: #f1f0ec; --soft: #a9a8a1; --line: #3a3a37; --page: #191918; --card: #232321; --blue: #6aa8f7; --bad: #ff9a6b; --good: #4fd0a2 } }
-* { box-sizing: border-box }
-body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, sans-serif }
-main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px }
-h1 { font-size: 40px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em }
-p { margin: 0 0 16px } .soft { color: var(--soft); font-size: 15px }
-.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 }
-button, .file { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer }
-button:hover, .file:hover { border-color: var(--blue) }
-button:focus-visible, .file:focus-within { outline: 3px solid var(--blue); outline-offset: 2px }
-.file input { position: absolute; opacity: 0; width: 1px; height: 1px }
-#out { min-height: 210px }
-.verdict { font-size: 26px; font-weight: 700; margin: 0 0 14px } .no { color: var(--bad) } .yes { color: var(--good) }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px }
-.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px }
-.tile b { display: block; font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums }
-.tile span { color: var(--soft); font-size: 15px }
-code { font: 14px/1.5 ui-monospace, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere }
-h2 { font-size: 20px; margin: 40px 0 10px } a { color: var(--blue) }
+@font-face { font-family: Archivo; src: url(/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+:root {
+  color-scheme: light;
+  --red: #c42f16; --red-deep: #8f1d0a; --red-tint: #ffd9cf; --blue: #1b45c4; --blue-deep: #122f8c; --blue-tint: #d5dfff;
+  --ink: #14171f; --soft: #4d5464; --line: #c9cfda; --none: #e3e7ee; --page: #ffffff;
+  --field: var(--ink); --field-tint: #d9dde6; --field-deep: #2b303c;
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; text-wrap: pretty }
+::selection { background: var(--ink); color: #fff }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+
+.tool { display: grid; grid-template-columns: minmax(21rem, 5fr) 8fr; min-height: min(100vh, 52rem) }
+.field { background: var(--field); color: #fff; padding: 1.5rem clamp(1.25rem, 3vw, 2.75rem) 2rem; display: flex; flex-direction: column }
+[data-answer=no] { --field: var(--red); --field-tint: var(--red-tint); --field-deep: var(--red-deep) }
+[data-answer=yes] { --field: var(--blue); --field-tint: var(--blue-tint); --field-deep: var(--blue-deep) }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem }
+h1 { font-size: 1.0625rem; font-weight: 750; font-stretch: 112% }
+.answer { margin: auto 0; padding: 2.5rem 0 }
+.answer h2 { font-size: clamp(2.1rem, 3.5vw, 3.35rem); line-height: 1.04; font-weight: 720; font-stretch: 108%; letter-spacing: -.022em; text-wrap: balance; margin-bottom: 1.1rem; overflow-wrap: anywhere }
+.answer p { max-width: 34rem; color: var(--field-tint) } .answer p + p { margin-top: .7rem } .answer strong { color: #fff; font-weight: 650 }
+
+fieldset { border: 0; padding: 0; min-width: 0 }
+legend { padding: 0; margin-bottom: .6rem; font-weight: 650 }
+.tables { display: flex; flex-wrap: wrap; gap: .5rem }
+.tables label { position: relative; display: inline-block; padding: .55rem .95rem; border-radius: 6px; background: var(--field-deep); font-weight: 600; cursor: pointer; transition: background-color .2s }
+.tables label:hover { background: #0006 }
+.tables label:has(:checked) { background: #fff; color: var(--field-deep) }
+.tables label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px }
+.tables input { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer }
+.busy .tables { opacity: .6; pointer-events: none }
+
+.picture { padding: 1.5rem clamp(1.25rem, 3vw, 2.75rem) 2rem; display: flex; flex-direction: column; min-width: 0 }
+.picture svg { display: block; width: 100%; height: auto; margin: auto 0; padding: 1.75rem 0 .5rem; overflow: visible }
+.picture text { font: 500 12px Archivo, Arial, sans-serif; fill: var(--soft); font-variant-numeric: tabular-nums }
+.picture .title { font-size: 15px; font-weight: 700; fill: var(--ink) }
+.key { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; font-size: .9375rem; color: var(--soft) }
+.key span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; background: var(--c); vertical-align: -.06em }
+#read { min-height: 1.5em; font-size: .9375rem; color: var(--soft); margin-top: .5rem }
+.cell { transition: fill .15s } .hot { stroke: var(--ink); stroke-width: 2 }
+@media (prefers-reduced-motion: no-preference) { .field { transition: background-color .5s cubic-bezier(.16, 1, .3, 1) } .new { animation: light .5s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--k) * 14ms) } @keyframes light { from { fill: var(--none) } } }
+
+.more { border-top: 1px solid var(--line); padding: 3.5rem clamp(1.25rem, 3vw, 2.75rem) 3rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3rem 2rem }
+.more h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -.012em; margin-bottom: .7rem; text-wrap: balance }
+.more p { max-width: 62ch } .more p + p { margin-top: .8rem }
+.a { grid-column: 1 / span 6 } .b { grid-column: 8 / span 5 } .c { grid-column: 1 / span 7 }
+table { border-collapse: collapse; margin-top: 1.1rem; font-size: .9375rem; font-variant-numeric: tabular-nums; width: 100% }
+th, td { text-align: left; padding: .4rem 1rem .4rem 0; border-bottom: 1px solid var(--line) } th { font-weight: 650 } td.n, th.n { text-align: right }
+pre { font: .875rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; background: var(--ink); color: #eef1f7; border-radius: 6px; padding: 1rem 1.1rem; margin-top: 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere }
+footer { border-top: 1px solid var(--line); padding: 1.25rem clamp(1.25rem, 3vw, 2.75rem) 2rem; color: var(--soft); font-size: .9375rem; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+@media (max-width: 860px) {
+  .tool { grid-template-columns: 1fr; min-height: 0 } .answer { padding: 2rem 0 1.75rem }
+  .more { grid-template-columns: 1fr; padding-top: 2.5rem } .a, .b, .c { grid-column: 1 }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Test the test</h1>
-<p>Does this signal really predict this outcome, or do both just drift over time? The check pairs each person's signal with <em>other people's</em> outcomes, where the answer must be no. If the usual test still says yes, its yes means little.</p>
-<div class="row">
-  <button data-example="drift">Try: only drift</button>
-  <button data-example="real">Try: a real effect</button>
-  <label class="file">Check your own CSV<input type="file" accept=".csv,text/csv"></label>
-</div>
-<div id="out" aria-live="polite"><p class="soft">Pick an example to see the result here.</p></div>
-<h2>Your own table</h2>
-<p class="soft">Columns: <code>individual</code>, <code>time</code>, <code>outcome</code>, and one or more signals. At least 6 people with 50 rows each, up to 2 MB. The table is checked in memory and not kept.</p>
-<h2>For AI agents</h2>
-<p class="soft">The same check is an MCP tool named <code>check_claim</code> at <code id="mcp">/mcp</code>. An agent calls it before it reports a finding.</p>
-<p class="soft"><a href="https://github.com/switchrao777/test-the-test">Code, evals and results on GitHub</a></p>
+<main class="tool" id="tool">
+  <section class="field" aria-label="Answer">
+    <div class="top"><h1>Test the test</h1><a href="https://github.com/switchrao777/test-the-test">Code on GitHub</a></div>
+    <div class="answer" id="answer" role="status"><h2>Would a stranger's signal do just as well?</h2></div>
+    <form id="form">
+      <fieldset>
+        <legend>Table to check</legend>
+        <div class="tables">
+          <label><input type="radio" name="t" value="drift" checked>Only drift</label>
+          <label><input type="radio" name="t" value="real">A real effect</label>
+          <label><input type="file" id="file" accept=".csv,text/csv">Your own CSV</label>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+  <section class="picture" aria-label="Every pair of people">
+    <div class="key"><span style="--c: var(--red)">yes to a stranger's signal, always false</span><span style="--c: var(--blue)">the person's own signal</span><span style="--c: var(--none)">no</span></div>
+    <svg id="svg" role="img" aria-labelledby="alt"></svg>
+    <p id="read">Point at or tap a square to see whose signal was tested on whom.</p>
+    <p class="sr" id="alt"></p>
+  </section>
 </main>
+
+<section class="more">
+  <div class="a">
+    <h3>Shuffling can't catch this</h3>
+    <p>When two things drift over time, a model finds a link between them even if they have nothing to do with each other. The usual test compares the model with shuffled data. Shuffling removes the drift, so the test says yes to almost anything that drifts.</p>
+    <p>So this check asks the question with strangers instead. One person's signal can say nothing about another person's outcome. A finding counts only if people's own signals beat strangers' signals.</p>
+    <p>On public recordings of brains, blood sugar, traffic and power use, a published shuffled-data check lets 93 to 96% of 5,853 false claims through. <a href="https://github.com/switchrao777/test-the-test#results">See the results</a>.</p>
+  </div>
+  <div class="b">
+    <h3>Your own table</h3>
+    <p>One row per person and time. At least 6 people with 50 rows each, up to 2 MB. It is checked in memory and not kept.</p>
+    <table>
+      <thead><tr><th>individual</th><th class="n">time</th><th class="n">outcome</th><th class="n">any signals</th></tr></thead>
+      <tbody><tr><td>p01</td><td class="n">0</td><td class="n">5.4</td><td class="n">0.31</td></tr><tr><td>p01</td><td class="n">10</td><td class="n">5.6</td><td class="n">0.28</td></tr><tr><td>p02</td><td class="n">0</td><td class="n">4.9</td><td class="n">0.44</td></tr></tbody>
+    </table>
+  </div>
+  <div class="c">
+    <h3>Give it to an AI agent</h3>
+    <p>The same check is a tool over the Model Context Protocol. An agent calls <code>check_claim</code> before it reports a finding. With Google ADK:</p>
+    <pre id="adk"></pre>
+  </div>
+</section>
+<footer><span>Built by <a href="https://github.com/switchrao777">Suchith Rao</a></span><span>Both examples are made-up data.</span></footer>
+
 <script>
-const out = document.getElementById("out");
-document.getElementById("mcp").textContent = location.origin + "/mcp";
-const add = (parent, tag, text, cls) => { const e = parent.appendChild(document.createElement(tag)); e.textContent = text; if (cls) e.className = cls; return e };
-async function check(table, name) {
-  out.replaceChildren(); add(out, "p", "Checking " + name + " …", "soft");
-  let r;
-  try { r = await (await fetch("/check", { method: "POST", body: table })).json() } catch { r = { error: "The check could not be reached. Please try again." } }
-  out.replaceChildren();
-  if (r.error) return void add(out, "p", r.error, "no");
-  add(out, "p", r.supported ? "Supported: people's own signals beat strangers' signals." : "Not supported: strangers' signals do as well.", "verdict " + (r.supported ? "yes" : "no"));
-  const tiles = add(out, "div", "", "tiles");
-  for (const [big, small] of [[Math.round(100 * r.usual_test_false_alarms) + "%", "of impossible pairs fool the usual test. About 5% is sound."],
-                              [r.own_beats_strangers.replace(" individuals", ""), "people whose own signal beats strangers' signals."],
-                              [r.p_value < 0.001 ? "< 0.001" : r.p_value.toFixed(3), "p value of the rank test over people."]]) {
-    const t = add(tiles, "div", "", "tile"); add(t, "b", big); add(t, "span", small);
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+$("adk").textContent = `McpToolset(connection_params=StreamableHTTPConnectionParams(\n    url="${location.origin}/mcp"))`;
+const el = (parent, tag, attrs, text) => { const e = parent.appendChild(document.createElementNS(NS, tag)); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e };
+let last;
+const start = ["drift", "real"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "drift";      // /#real opens the second example
+document.querySelector(`[value=${start}]`).checked = true;
+
+function draw(r) {
+  last = r;
+  const svg = $("svg"), { people, usual_test_yes: yes, own_minus_stranger_r2: gap } = r.pairs, n = people.length;
+  const still = document.hidden ? "" : " new", narrow = svg.parentNode.clientWidth < 560, W = narrow ? 360 : 700, names = n <= 20 && !narrow ? 34 : 0;
+  const left = names, grid = narrow ? 172 : 336, c = grid / n, top = narrow ? 48 : 50, x0 = left + grid + (narrow ? 22 : 40), x1 = W - 6;
+  const far = Math.max(.05, ...gap.flat().filter(v => v != null).map(Math.abs)), most = Math.min(1, far), mid = (x0 + x1) / 2;
+  const x = v => mid + Math.max(-1, Math.min(1, v / most)) * (x1 - x0) / 2;
+  svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${top + grid + 44}`);
+  el(svg, "text", { x: left, y: 16, class: "title" }, narrow ? "The usual test" : "What the usual test says");
+  el(svg, "text", { x: left, y: 34 }, narrow ? "one column per signal" : "one column per signal, one row per outcome");
+  el(svg, "text", { x: x0, y: 16, class: "title" }, narrow ? "Own against strangers" : "Own signal against each stranger's");
+  el(svg, "text", { x: x0, y: 34 }, narrow ? "stranger" : "stranger better");
+  el(svg, "text", { x: x1, y: 34, "text-anchor": "end" }, narrow ? "own" : "own better");
+  el(svg, "line", { x1: mid, x2: mid, y1: top - 6, y2: top + grid + 4, stroke: "var(--ink)", "stroke-width": 1 });
+  for (let b = 0; b < n; b++) {
+    const y = top + b * c;
+    if (names) el(svg, "text", { x: 0, y: y + c / 2 + 4 }, people[b].slice(0, 5));
+    el(svg, "line", { x1: x0, x2: x1, y1: y + c / 2, y2: y + c / 2, stroke: "var(--none)" });
+    for (let a = 0; a < n; a++) {
+      const own = a === b, v = yes[b][a];
+      if (v == null) continue;
+      const cell = el(svg, "rect", { x: left + a * c + .75, y: y + .75, width: Math.max(1, c - 1.5), height: Math.max(1, c - 1.5), fill: v ? (own ? "var(--blue)" : "var(--red)") : "var(--none)", class: "cell" + still, style: `--k:${a + b}`, "data-a": a, "data-b": b });
+      if (own && !v) { cell.setAttribute("stroke", "var(--blue)"); cell.setAttribute("stroke-width", 1.5) }
+      if (gap[b][a] != null) el(svg, "rect", { x: x(gap[b][a]) - (narrow ? 1.25 : 1.75), y: y + c * .16, width: narrow ? 2.5 : 3.5, height: c * .68, fill: gap[b][a] > 0 ? "var(--blue)" : "var(--red)", class: "tick" + still, style: `--k:${n + b}`, "data-a": a, "data-b": b });
+    }
   }
+  el(svg, "text", { x: mid, y: top + grid + 20, "text-anchor": "middle" }, narrow ? "equal" : "equally good");
 }
-for (const b of document.querySelectorAll("[data-example]")) b.onclick = async () => check(await (await fetch(`/examples/${b.dataset.example}.csv`)).blob(), b.textContent.replace("Try: ", "the example with "));
-document.querySelector("input[type=file]").onchange = e => { const f = e.target.files[0]; if (f) check(f, f.name); e.target.value = "" };
+
+$("svg").addEventListener("pointerover", e => {
+  const a = e.target.dataset?.a, b = e.target.dataset?.b;
+  document.querySelectorAll(".hot").forEach(m => m.classList.remove("hot"));
+  if (a == null) return;
+  document.querySelectorAll(`[data-a="${a}"][data-b="${b}"]`).forEach(m => m.classList.add("hot"));
+  const p = last.pairs, said = p.usual_test_yes[b][a] ? "yes" : "no", d = p.own_minus_stranger_r2[b][a];
+  $("read").textContent = a === b ? `${p.people[a]}'s own signal and outcome. The usual test says ${said}.`
+    : `${p.people[a]}'s signal on ${p.people[b]}'s outcome. The usual test says ${said}, and ${p.people[b]}'s own signal does ${d > 0 ? "better" : "no better"} (R² ${d > 0 ? "+" : ""}${d.toFixed(2)}).`;
+});
+
+function say(title, lines, answer) {
+  $("tool").dataset.answer = answer || "";
+  const box = $("answer"); box.replaceChildren();
+  const h = box.appendChild(document.createElement("h2")); h.textContent = title;
+  for (const parts of lines) { const p = box.appendChild(document.createElement("p")); for (const [text, strong] of parts) p.appendChild(strong ? Object.assign(document.createElement("strong"), { textContent: text }) : document.createTextNode(text)) }
+}
+
+async function check(table) {
+  $("tool").classList.add("busy");
+  let r;
+  try { r = await (await fetch("/check?pairs=1", { method: "POST", body: table })).json() } catch { r = { error: "The check could not be reached. Try again in a moment." } }
+  $("tool").classList.remove("busy");
+  if (r.error) { $("svg").replaceChildren(); return say("This table can't be checked yet.", [[[r.error]]]) }
+  const alarm = Math.round(100 * r.usual_test_false_alarms), p = r.p_value < .001 ? "p < 0.001" : `p = ${r.p_value.toFixed(2)}`;
+  say(r.supported ? "Yes. People's own signals do better." : r.p_value > .2 ? "No. A stranger's signal does just as well." : "No. Their own signals aren't reliably better.", [
+    [["Own signals beat strangers' in "], [r.own_beats_strangers.replace(" individuals", " people"), true], [` (${p}).`]],
+    [["The usual test says yes to "], [`${alarm}%`, true], [` of the pairs where the signal comes from the wrong person. ${alarm > 10 ? "About 5% would be sound, so its yes means little here." : "That is about what a sound test does."}`]]
+  ], r.supported ? "yes" : "no");
+  $("alt").textContent = r.in_words;
+  draw(r);
+}
+const example = async name => check(await (await fetch(`/examples/${name}.csv`)).blob());
+$("form").addEventListener("change", e => {
+  if (e.target.id !== "file") return example(e.target.value);
+  const f = e.target.files[0]; if (!f) return;
+  document.querySelectorAll("[name=t]").forEach(i => i.checked = false); check(f); e.target.value = "";
+});
+let wide = innerWidth; addEventListener("resize", () => { if (last && Math.abs(innerWidth - wide) > 40) { wide = innerWidth; draw(last) } });
+example(start);
 </script>
 </body>
 </html>

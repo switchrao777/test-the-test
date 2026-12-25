@@ -3,7 +3,7 @@
     uvicorn --app-dir cloud_run app:app --port 8080
 
     GET  /         a page to try it on
-    POST /check    a CSV as the body, the result as JSON
+    POST /check    a CSV as the body, the result as JSON (with ?pairs=1 also every single pair)
          /mcp      the same check over the Model Context Protocol
 
 Tables are read in memory and not kept.
@@ -29,7 +29,7 @@ one_at_a_time = asyncio.Lock()                                                  
 server = MCPServer("impossible-pairs", instructions="Before you claim that a signal predicts an outcome within individuals, check the claim with check_claim.")
 
 
-async def judge(text, gap=None):
+async def judge(text, gap=None, pairs=False):
     """The result of impossible.check, or {"error": why}."""
     if len(text) > MOST["bytes"]:
         return {"error": f"The table is too large. The limit here is {MOST['bytes'] // 1_000_000} MB. Run impossible.py on your computer for more."}
@@ -39,7 +39,7 @@ async def judge(text, gap=None):
         if over := [f"{n} {k} (at most {MOST[k]})" for k, n in size.items() if n > MOST[k]]:
             return {"error": "The table has too many " + " and ".join(over) + ". Run impossible.py on your computer for more."}
         async with one_at_a_time:
-            return await asyncio.to_thread(impossible.check, table, gap)
+            return await asyncio.to_thread(impossible.check, table, gap, pairs=pairs)
     except (ValueError, TypeError) as e:                                           # includes unreadable files and text where numbers belong
         return {"error": str(e)[:300]}
 
@@ -59,13 +59,18 @@ async def check(request):
         body += part
         if len(body) > MOST["bytes"]:
             break
-    result = await judge(body)
+    result = await judge(body, pairs="pairs" in request.query_params)
     return JSONResponse(result, status_code=400 if "error" in result else 200)
 
 
 @server.custom_route("/", methods=["GET"])
 async def page(request):
     return FileResponse(ROOT / "cloud_run" / "page.html")
+
+
+@server.custom_route("/archivo.woff2", methods=["GET"])
+async def font(request):
+    return FileResponse(ROOT / "cloud_run" / "archivo.woff2", headers={"cache-control": "public, max-age=31536000, immutable"})
 
 
 @server.custom_route("/examples/{name}.csv", methods=["GET"])

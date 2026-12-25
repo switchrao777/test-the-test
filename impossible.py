@@ -25,8 +25,9 @@ import wrong_driver as w  # noqa: E402
 LEAST_POINTS, LEAST_PEOPLE = 50, 6
 
 
-def check(table, gap=None, draws=200, seed=0):
-    """table: a data frame with the columns individual, time, outcome and at least one signal."""
+def check(table, gap=None, draws=200, seed=0, pairs=False):
+    """table: a data frame with the columns individual, time, outcome and at least one signal.
+    pairs: also return every single pair, for a picture. Rows are outcomes, columns are signals."""
     signals = [c for c in table.columns if c not in ("individual", "time", "outcome")]
     if not {"individual", "time", "outcome"} <= set(table.columns) or not signals:
         raise ValueError("The table needs the columns individual, time, outcome, and at least one signal.")
@@ -55,11 +56,14 @@ def check(table, gap=None, draws=200, seed=0):
     score = np.array([np.mean((own > far)[ok[:, b], b]) - 0.5 for b in np.where(use)[0]])
     p = float(wilcoxon(score, alternative="greater").pvalue) if np.any(score) else 1.0
     alarm, mine = float(np.nanmean(yes[off])), float(np.mean(np.diag(yes)))
+    grid = lambda m, f: [[None if not np.isfinite(v) else f(v) for v in row] for row in m.T]
+    every = {"pairs": {"people": [str(k) for k in people], "usual_test_yes": grid(yes, int),
+                       "own_minus_stranger_r2": grid(own - far, lambda v: round(float(v), 3))}} if pairs else {}
     return {"individuals": n, "impossible_pairs": int(ok.sum()), "usual_test_false_alarms": round(alarm, 3), "usual_test_yes_to_own_signal": round(mine, 3),
             "own_beats_strangers": f"{int((score > 0).sum())} of {len(score)} individuals", "p_value": round(p, 5), "supported": bool(p < 0.05),
             "in_words": (f"The usual test says yes to {100 * alarm:.0f}% of impossible pairs (about 5% is sound), so "
                          f"{'its yes means little here' if alarm > 0.1 else 'it can be trusted here'}. People's own signals "
-                         f"{'do' if p < 0.05 else 'do not reliably'} beat strangers' signals (p = {p:.2g}).")}
+                         f"{'do' if p < 0.05 else 'do not reliably'} beat strangers' signals (p = {p:.2g})."), **every}
 
 
 if __name__ == "__main__":

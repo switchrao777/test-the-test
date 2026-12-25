@@ -67,7 +67,13 @@ On `drift.csv` the usual test says yes to 92% of the impossible pairs, and the c
 
 Your own table needs the columns `individual`, `time`, `outcome` and one or more signals. On 200 made-up tables with drift and no real effect the check wrongly supported 8 (4%), while the usual test said yes to 89% of the impossible pairs. The table stays on your computer.
 
-As a web service: `docker build -t test-the-test . && docker run -p 8080:8080 test-the-test`, then open `localhost:8080`. A Google ADK agent connects to it like this:
+### As a web service
+
+`docker build -t test-the-test . && docker run -p 8080:8080 test-the-test`, then open `localhost:8080`. Every square is one person's signal tested on one person's outcome. In both examples the usual test says yes almost everywhere. Only the comparison with strangers, on the right, tells them apart.
+
+![The web page: "No. A stranger's signal does just as well." for the drift example, and "Yes. People's own signals do better." for the real one](figures/web.png)
+
+A Google ADK agent connects to it like this:
 
 ```python
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
