@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from google.adk.agents import LlmAgent
+from google.adk.agents.invocation_context import LlmCallsLimitExceededError
 from google.adk.agents.run_config import RunConfig
 from google.adk.models import Gemini
 from google.adk.runners import InMemoryRunner
@@ -37,12 +38,16 @@ async def run(case, mode, rules, question, test_tool, model=None):
     session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
     ask = types.Content(role="user", parts=[types.Part(text=question)])
     case.calls, case.model = [], MODEL
-    async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
-                                        run_config=RunConfig(max_llm_calls=20)):
-        case.calls += [c.name for c in event.get_function_calls()]
-        case.model = getattr(event, "model_version", None) or case.model
-        if case.outcome:
-            break
+    try:
+        async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
+                                            run_config=RunConfig(max_llm_calls=20)):
+            case.calls += [f"{c.name}({', '.join(str(v) for v in (c.args or {}).values())})"
+                           for c in event.get_function_calls()]
+            case.model = getattr(event, "model_version", None) or case.model
+            if case.outcome:
+                break
+    except LlmCallsLimitExceededError:
+        pass                                     # 20 steps without a final answer is an answer too
     return case.outcome or "gave no answer"
 
 
@@ -66,15 +71,16 @@ async def bench(name, make, solve, test_tool, cases):
                 try:
                     said = await solve(case, mode)
                 except Exception as e:
-                    why = str(e).split("\n")[0][:200]
+                    why, busy = str(e).split("\n")[0][:200], getattr(e, "code", None) in (429, 500, 502, 503, 504)
                     if "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
                         why = "Google did not accept that API key. Check it and try again."
                     summary(path)
                     print(f"\nStopped at case {seed} ({mode}): {why}\n"
                           "Finished cases are saved. Run the same command again to carry on.")
-                    raise SystemExit(1)
-                row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked, test_tool in case.calls,
-                                        " ".join(case.calls), case.model)))
+                    raise SystemExit(1 if busy else 2)     # 1: worth trying again later
+                row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked,
+                                        any(c.startswith(test_tool) for c in case.calls),
+                                        " > ".join(case.calls), case.model)))
                 w.writerow(row)
                 f.flush()
                 print(f"case {seed:3d}  {mode:6s} truth: {case.truth:14s} agent: {said:16s} "
