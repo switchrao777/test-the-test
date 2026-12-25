@@ -26,7 +26,7 @@ Rules, fixed on 24 Dec 2026 before the first run:
      false claims as shuffling in every setting. It breaks the drift where the end meets the beginning, so it
      stops fewer than the same number of strangers in at least five of the seven settings.
 
-    python what_gets_past.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge
+    python what_gets_past.py drivers data      # or: drivers confirm, wristband ridge, mouse ridge, weeks bikes
 """
 import csv
 import sys
@@ -95,10 +95,10 @@ def main(kind, which):
             for r in claims:
                 others = [s["claim"] for s in far if s["b"] == r["b"] and D[s["a"]][0] != D[r["a"]][0]]
                 for k in STRANGERS:
-                    if len(others) >= max(STRANGERS):
+                    if len(others) >= k:
                         S[k].append(passes(others, k))
             L.append(f"    {what:18s} that pass: shuffled {100 * np.mean([not r['on_shuffled'] for r in claims]):3.0f}%   " +
-                     "   ".join(f"{k} stranger{'s' * (k > 1)} {100 * np.mean(S[k]):3.0f}%" for k in STRANGERS) + f"   (of {len(claims)})")
+                     "   ".join(f"{k} stranger{'s' * (k > 1)} {100 * np.mean(S[k] or [np.nan]):3.0f}%" for k in STRANGERS) + f"   (of {len(claims)})")
             P = {k: 100 * np.mean([passes([1] * r["yes_to_shifts"] + [0] * (SHIFTS - r["yes_to_shifts"]), k) for r in claims]) for k in STRANGERS}
             L.append(f"    {'':18s}                          " + "   ".join(f"{k} shift{'s' * (k > 1)}    {P[k]:3.0f}%" for k in STRANGERS))
     Path(f"{out}.txt").write_text("\n".join(L) + "\n")

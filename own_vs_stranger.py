@@ -19,6 +19,7 @@ Rules, fixed on 24 Dec 2026 before the first run:
     python own_vs_stranger.py drivers data        # or: drivers confirm, drivers data_cbramod,
     python own_vs_stranger.py wristband ridge     #     drivers confirm_cbramod, wristband neighbours
     python own_vs_stranger.py mouse ridge         # opened only after the rank rule was fixed
+    python own_vs_stranger.py weeks bikes         # the same for everyday tables, see wrong_weeks/fetch.py
 """
 import sys
 from pathlib import Path
@@ -44,6 +45,10 @@ def people(kind, which):
             if np.isfinite(d["pupil"]).all() and d["pupil"].std() > 0 and np.isfinite(d["response"]).all():
                 D[f.stem] = (str(d["mouse"]), d["t"], d["F"], {"response": d["response"], "pupil": d["pupil"]})
         return D, which, 100
+    if kind == "weeks":                           # a piece of two weeks takes the place of a person
+        wrong_driver.GAP, z = 0.5, np.load(HERE / "wrong_weeks" / "data" / f"{which}.npz")
+        cut = {str(k): z["piece"] == k for k in np.unique(z["piece"])}
+        return {k: (k, z["t"][m], z["F"][m], {str(z["outcome"]): z["y"][m]}) for k, m in cut.items()}, "ridge", 200
     wrong_driver.GAP = 300.0
     D = {f.stem: dict(np.load(f)) for f in sorted((HERE / "wrong_wristband" / "data").glob("*.npz"))}
     return {k: (k, d["t"], d["F"], {"log glucose": np.log(d["glucose"])}) for k, d in D.items()}, which, 500
