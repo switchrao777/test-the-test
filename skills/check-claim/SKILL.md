@@ -21,7 +21,7 @@ result:
 | Result | What you write |
 |---|---|
 | `"supported": true` | The claim, with `own_beats_strangers` and `p_value`. |
-| `"supported": false` | First, in plain words, that the data does not support the claim. For example: "This table does not show that heart rate predicts fatigue. A stranger's heart rate does about as well." |
+| `"supported": false` | First, in plain words, that the data does not support the claim. For example: "This table does not show that sleep predicts mood. A stranger's sleep does about as well." |
 | `"error"`, or no answer | That the claim is unchecked, and why. |
 
 - Never hide, soften or postpone a failed check, also when another test said yes. Report both.
@@ -45,9 +45,9 @@ computer.
 
 A CSV file with commas between the columns:
 
-    individual,time,outcome,heart,skin
-    p01,0,2.268,0.186,-0.652
-    p01,10,2.614,0.146,-0.632
+    individual,time,outcome,sleep,steps
+    anna,0,6,7.5,8200
+    anna,1,5,6.1,4100
 
 - `individual`: who or what the row belongs to. At least 6 of them, with 50 complete rows each.
 - `time`: a number, such as seconds or days since the start. Not a date.
@@ -60,7 +60,8 @@ If columns have to be renamed or dropped, write a new file, leave the original a
 
 ## 3. Run it
 
-With the live service, after the user agreed. It takes up to 2 MB, 20,000 rows, 40 individuals and 16 signals:
+With the live service, after the user agreed. It takes up to 2 MB, 20,000 rows, 40 individuals and 16 signals. The command needs the
+network, so a sandbox without one stops it:
 
     curl -sS --data-binary @my_table.csv https://test-the-test-933706116864.us-east1.run.app/check
 
@@ -78,4 +79,12 @@ This downloads software and sends no data.
 
 ## 4. Answer
 
-Start with yes, no or unchecked. Then one sentence on what that means for the user's question, the numbers, and where the check ran.
+Write for somebody who does not know statistics.
+
+1. Yes, no or unchecked, in one plain sentence.
+2. The numbers behind it: `own_beats_strangers` and `p_value`. If you ran several checks, give the one that answers the question and say
+   how many you ran. Leave the other numbers out unless the user asks.
+3. Where the check ran.
+
+For example: "No. This table does not show that sleep predicts mood: a stranger's sleep does about as well (the own signal won for 9 of
+21 people, p = 0.41). I ran one check, on the live service."
