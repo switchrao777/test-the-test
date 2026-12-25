@@ -19,8 +19,8 @@ from google.genai import types
 
 logging.getLogger("google_adk").setLevel(logging.CRITICAL)    # errors are reported once, by bench()
 MODES = ("plain", "tool", "gate")
-MODEL = os.environ.get("MODEL", "gemini-flash-latest")
-FIELDS = ("seed", "mode", "truth", "outcome", "blocked", "tested_its_test", "calls", "model")
+MODEL = os.environ.get("MODEL", "gemini-4-hydrogen")
+FIELDS = ("seed", "mode", "truth", "outcome", "blocked", "tested_its_test", "calls", "model", "tokens_in", "tokens_out")
 
 
 def gemini():
@@ -37,13 +37,16 @@ async def run(case, mode, rules, question, test_tool, model=None):
     runner = InMemoryRunner(agent=agent, app_name="test_the_test")
     session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
     ask = types.Content(role="user", parts=[types.Part(text=question)])
-    case.calls, case.model = [], MODEL
+    case.calls, case.model, case.tokens = [], MODEL, [0, 0]
     try:
         async for event in runner.run_async(user_id="bench", session_id=session.id, new_message=ask,
                                             run_config=RunConfig(max_llm_calls=20)):
             case.calls += [f"{c.name}({', '.join(str(v) for v in (c.args or {}).values())})"
                            for c in event.get_function_calls()]
             case.model = getattr(event, "model_version", None) or case.model
+            if use := event.usage_metadata:
+                case.tokens[0] += use.prompt_token_count or 0
+                case.tokens[1] += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
             if case.outcome:
                 break
     except LlmCallsLimitExceededError:
@@ -80,7 +83,7 @@ async def bench(name, make, solve, test_tool, cases):
                     raise SystemExit(1 if busy else 2)     # 1: worth trying again later
                 row = dict(zip(FIELDS, (seed, mode, case.truth, said, case.blocked,
                                         any(c.startswith(test_tool) for c in case.calls),
-                                        " > ".join(case.calls), case.model)))
+                                        " > ".join(case.calls), case.model, *case.tokens)))
                 w.writerow(row)
                 f.flush()
                 print(f"case {seed:3d}  {mode:6s} truth: {case.truth:14s} agent: {said:16s} "

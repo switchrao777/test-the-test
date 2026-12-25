@@ -1,22 +1,34 @@
 #!/bin/bash
-# Runs both agents on two Gemini models, 20 cases each, three ways. Paste the key once.
-# It is used for this run only and is not saved. If a rate limit stops a run, this waits
-# 15 minutes and carries on, for up to 12 hours. Finished cases are kept if you stop it.
+# Runs both agents on three Gemini models that Google offers free of charge. Paste the key once.
+# It is used for this run only and is not saved. The models run side by side, 20 cases each and
+# then up to 50. If a limit stops one, it waits 15 minutes and carries on. Finished cases are
+# kept, so you can stop it at any time and run the same command later.
+#
+# Google may use free-tier prompts to improve its products. These agents only send test scores
+# from public or made-up data. Never point them at private recordings.
 cd "$(dirname "$0")" || exit 1
 if [ -z "$GOOGLE_API_KEY" ]; then
   read -rs -p "Paste your Gemini API key (nothing will show), then press Return: " GOOGLE_API_KEY; echo; export GOOGLE_API_KEY
 fi
-command -v caffeinate >/dev/null && caffeinate -i -w $$ &      # keep the Mac awake until this ends
-for MODEL in ${MODELS:-gemini-flash-latest gemini-flash-lite-latest}; do
-  export MODEL
-  for job in "brain_agent.py --cases 20" "agent.py --cases 20 --checks 4"; do
-    echo; echo "=== $MODEL: $job"
-    for try in $(seq 48); do
-      ./.venv/bin/python $job; code=$?
-      [ $code -ne 1 ] && break
-      echo "Waiting 15 minutes, then carrying on ($(date +%H:%M))."; sleep 900
+command -v caffeinate >/dev/null && (caffeinate -i -w $$ &)    # keep the Mac awake until this ends
+
+one_model() {
+  export MODEL=$1
+  for cases in 20 50; do
+    for job in "brain_agent.py --cases $cases" "agent.py --cases $cases --checks 4"; do
+      for try in $(seq 288); do
+        ./.venv/bin/python $job; code=$?
+        [ $code -ne 1 ] && break
+        echo "waiting 15 minutes, then carrying on ($(date +%H:%M))"; sleep 900
+      done
+      [ $code -eq 2 ] && echo "skipped" && return
     done
-    [ $code -eq 2 ] && echo "Skipping $MODEL." && break
   done
+  echo "finished"
+}
+
+for m in ${MODELS:-gemini-4-hydrogen gemini-3.8-flash gemini-3.5-flash-lite}; do
+  one_model "$m" 2>&1 | sed -l "s/^/[$m] /" &
 done
-echo; echo "ALL DONE"
+wait
+echo "ALL DONE"

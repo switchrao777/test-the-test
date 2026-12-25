@@ -1,0 +1,7 @@
+[data_labram_ridge_real] 27 sessions, 27 drivers
+  log reaction  WRONG  702 pairs  standard   17% (11-23)   blocked    3% (1-6)   circular    8% (4-12)
+  log reaction  right   27        standard   56%   blocked   41%   circular   56%
+  log reaction  own-brain test: right drivers 22% of 27, false alarms 4%
+  90 s average  WRONG  702 pairs  standard   53% (43-65)   blocked    2% (0-4)   circular   17% (11-25)
+  90 s average  right   27        standard   81%   blocked   19%   circular   52%
+  90 s average  own-brain test: right drivers 7% of 27, false alarms 4%

@@ -1,0 +1,7 @@
+[confirm_biot_ridge_real] 35 sessions, 19 drivers
+  log reaction  WRONG 1140 pairs  standard   37% (23-51)   blocked    3% (1-5)   circular    9% (5-13)
+  log reaction  right   35        standard   86%   blocked   63%   circular   80%
+  log reaction  own-brain test: right drivers 69% of 35, false alarms 3%
+  90 s average  WRONG 1140 pairs  standard   80% (70-89)   blocked    4% (1-6)   circular   13% (8-20)
+  90 s average  right   35        standard   97%   blocked   46%   circular   66%
+  90 s average  own-brain test: right drivers 23% of 35, false alarms 3%
