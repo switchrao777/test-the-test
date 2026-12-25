@@ -1,0 +1,11 @@
+recording,outcome_name,same_person,correlations,percent_called_significant
+drivers,90 s average,False,14040,28.4
+drivers,90 s average,True,540,54.1
+drivers,log reaction,False,14040,14.5
+drivers,log reaction,True,540,45.9
+mouse,pupil,False,26920,15.9
+mouse,pupil,True,780,31.9
+mouse,response,False,26920,11.3
+mouse,response,True,780,19.6
+wristband,log glucose,False,1440,63.6
+wristband,log glucose,True,96,79.2
