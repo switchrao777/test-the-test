@@ -266,7 +266,7 @@ def test_everyday_tables_share_the_outcome_but_not_the_weather():
     assert (own[1], other[1]) == ("right weeks", "other weeks")
     assert [(r[0], r[-1]) for r in a] == [(r[0], r[-1]) for r in b] and [r[1:-1] for r in a[1:]] != [r[1:-1] for r in b[1:]]
     assert sorted(r[1] for r in a[1:]) == sorted(r[1] for r in cut(own[0]["shuffled"])[1:])
-    assert "come from other weeks" in own[4].replace("{why}", own[5]["stranger"])
+    assert "come from other weeks" in own[4][0].replace("{why}", own[5]["stranger"])
 
 
 
