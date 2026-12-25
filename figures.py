@@ -222,24 +222,31 @@ def checks_figure():
     save(fig, "fig4_checks")
 
 
-def ranked_figure(which="new"):
-    """True links kept and false claims for more and more drivers in a case, by the second version of the outside check."""
+def outside_figure(which="new"):
+    """True links kept by the outside check, for one to five drivers in a case: second and third version, and the first with one driver."""
     number = r"(\d+)% \((\d+)-(\d+)\)"
-    rows = re.findall(rf"^\s+(\d+)\s+{number}\s+{number}\s+\S+ \(.*?\)\s+{number}\s+{number}", (R / f"ranked_{which}.txt").read_text(), re.M)
-    v = np.array(rows, float).T
-    k, first, second, alarm = v[0], v[1], v[4:7], v[10]
+    old = {int(m[0]): [float(x) for x in m[1:]] for m in re.findall(
+        rf"^\s+(\d+)\s+{number}\s+{number}\s+\S+ \(.*?\)\s+{number}\s+{number}", (R / f"ranked_{which}.txt").read_text(), re.M)}
+    text = (R / f"sharper_{which}.txt").read_text().split("  slowest tenth")[0]
+    one = {v: [float(x) for x in m] for v, *m in re.findall(rf"one driver, (\w+) +version: true links kept +{number}, false claims +{number}", text)}
+    more = {int(k): [float(x) for x in m] for k, *m in re.findall(rf"(\d) drivers, third version: true links kept +{number}, false claims +{number}", text)}
+    k = np.array([1, *more])
+    third = np.array([one["third"], *more.values()]).T
+    second = np.array([one["second"], *(old[x][3:6] + old[x][9:12] for x in more)]).T
     fig, ax = plt.subplots(figsize=(5.5, 3.5))
-    ax.fill_between(k, second[1], second[2], color=BLUE, alpha=0.13, lw=0)
     ax.axhline(5, color="#9a9a9a", lw=0.9, ls=(0, (4, 3)), zorder=1)
-    ax.plot(k, second[0], "-o", color=BLUE, lw=1.8, ms=6.5, zorder=3, clip_on=False, label="Version two: true links kept")
-    ax.plot(k, alarm, "-o", color=BLUE, mfc="white", mew=1.4, lw=1.8, ms=6.5, zorder=3, clip_on=False, label="Version two: false claims")
-    ax.plot(k[:1] - 0.28, first[:1], "D", color=ORANGE, ms=7, zorder=4, clip_on=False, label="Version one: true links kept")
-    for x, y in zip(k, second[0]):
-        ax.annotate(f"{y:.0f}%", (x, y), (0, 9), textcoords="offset points", ha="center", color=INK)
-    ax.annotate(f"{first[0]:.0f}%", (k[0] - 0.28, first[0]), (0, 9), textcoords="offset points", ha="center", color=INK)
+    ax.fill_between(k, third[1], third[2], color=BLUE, alpha=0.13, lw=0)
+    ax.plot(k, third[0], "-o", color=BLUE, lw=1.8, ms=6.5, zorder=4, clip_on=False, label="Version three: true links kept")
+    ax.plot(k, second[0], "-s", color=ORANGE, lw=1.8, ms=6, zorder=3, clip_on=False, label="Version two: true links kept")
+    ax.plot(k, third[3], "-o", color=BLUE, mfc="white", mew=1.4, lw=1.8, ms=6.5, zorder=3, clip_on=False, label="Version three: false claims")
+    ax.plot([1], one["first"][:1], "D", color=SOFT, ms=6.5, zorder=3, clip_on=False, label="Version one: true links kept")
+    for v in (third[0], second[0]):
+        for x, y in zip(k, v):
+            ax.annotate(f"{y:.0f}%", (x, y), (0, 9), textcoords="offset points", ha="center", color=INK)
+    ax.annotate(f"{one['first'][0]:.0f}%", (1, one["first"][0]), (-9, 0), textcoords="offset points", ha="right", va="center", color=INK,
+                bbox={"fc": "white", "ec": "none", "pad": 1.5})
     ax.annotate("5% false alarms allowed", (k[-1], 5), (0, 5), textcoords="offset points", ha="right", fontsize=8, color=SOFT)
-    ax.set(xlim=(0.4, 8.3), ylim=(0, 106), xticks=k, yticks=range(0, 101, 25), xlabel="Drivers in one case")
-    ax.set_xticklabels([f"{x:.0f}" for x in k])
+    ax.set(xlim=(0.55, 5.2), ylim=(0, 108), xticks=k, yticks=range(0, 101, 25), xlabel="Drivers in one case")
     ax.set_yticklabels([f"{x}%" for x in range(0, 101, 25)])
     ax.tick_params(axis="x", pad=6)
     ax.grid(axis="y", color=GRID, lw=0.8)
@@ -263,4 +270,4 @@ if __name__ == "__main__":
     second_figure()
     drift_figure()
     checks_figure()
-    save(ranked_figure(), "fig5_ranked")
+    save(outside_figure(), "fig5_outside")

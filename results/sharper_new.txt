@@ -1,0 +1,15 @@
+  80 functions, 35 recordings of 19 people
+  Percent of cases with a yes, and 95% ranges from resampling people
+  all recordings: 35 recordings of 19 people
+    one driver, first  version: true links kept   4% (2-6), false claims   0% (0-1)
+    one driver, second version: true links kept  18% (5-34), false claims   1% (0-4)
+    one driver, third  version: true links kept  45% (30-60), false claims   0% (0-0)
+    gain of the third over the second: +26 (+11 to +42)
+    2 drivers, third version: true links kept  67% (51-82), false claims   0% (0-2)
+    3 drivers, third version: true links kept  84% (70-92), false claims   0% (0-2)
+    5 drivers, third version: true links kept  95% (88-98), false claims   0% (0-1)
+  slowest tenth of the reactions at least 1.5 x the median: 34 recordings of 18 people
+    one driver, first  version: true links kept   4% (2-6), false claims   0% (0-1)
+    one driver, second version: true links kept  20% (7-36), false claims   2% (0-4)
+    one driver, third  version: true links kept  48% (33-63), false claims   0% (0-0)
+    gain of the third over the second: +28 (+11 to +45)

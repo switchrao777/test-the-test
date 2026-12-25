@@ -30,8 +30,8 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **20 of 20** | settings with people and mice where the real effect is still found, so the check does not just say no |
 | **726,098 rows** | joined into 86,096 correlations by one BigQuery query in 5.8 seconds, with the same numbers as DuckDB |
 | **26 of 30** | papers where hybrid retrieval puts the right passage in the top 5 (vectors alone 21, keywords alone 22) |
-| **16 to 0** | false claims by Gemini agents on 40 impossible cases once the check runs outside the agent (13 to 0 after the first 36). A reviewer agent only gets to 15. True links found also fall, from 35 to 8 of 40 |
-| **18 to 40%** | true links that version two of the outside check keeps on 35 recordings no agent had seen: 18% with one person, 40% with five people per case. False claims stay at 1 to 2%. Version one kept 4% there, in a test that was harder for it, see [version two](#version-two-keeps-more) |
+| **16 to 0** | false claims by Gemini agents on 40 impossible cases once the check runs outside the agent (13 to 0 after the first 36). A reviewer agent only gets to 15 |
+| **45%** | true links that check keeps with one person's data, on 35 recordings no agent had seen, with 0% false claims. The version before kept 18%. With five people per case it keeps **95%**, see [Keeping the true links](#keeping-the-true-links) |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34%. With Gemini in its place it had nothing to block, see [The agents](#the-agents) |
 
 Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 483 runs of Gemini agents with 13 million tokens.
@@ -176,30 +176,33 @@ The fifth one exists because of what the first tables showed: an agent that runs
 | checks itself on a stranger | 9 of 40 | 30 of 40 |
 | **checked from outside** | **0 of 40** | 8 of 40 |
 
-Gemini 3.1 and 3.5 Flash-Lite together, 40 tables each. Every answer is in [`results/open_agent_answers.csv`](results/open_agent_answers.csv). The newer model claims more of everything: 12 of 20 strangers against 4, and 20 of 20 true links against 15. A reviewer agent stops almost nothing, and a self-check on shuffled data does not help either: on shuffled data alone the agents say yes in only 5 of 80 tables, so that check looks clean while the false claims stay. The outside check stops all of them, once because the function handed in crashed. Its price is high: with one driver at a time there is often too little data to tell, and most true links are missed too.
+Gemini 3.1 and 3.5 Flash-Lite together, 40 tables each. Every answer is in [`results/open_agent_answers.csv`](results/open_agent_answers.csv). The newer model claims more of everything: 12 of 20 strangers against 4, and 20 of 20 true links against 15. A reviewer agent stops almost nothing, and a self-check on shuffled data does not help either: on shuffled data alone the agents say yes in only 5 of 80 tables, so that check looks clean while the false claims stay. The outside check stops all of them, once because the function handed in crashed. But it kept only 8 of 40 true links. Two versions later it keeps 34 of 40 on the same tables, and 45% on new recordings.
 
-### Version two keeps more
+### Keeping the true links
 
-Why did the outside check stop 32 of 40 true links? In 25 cases more than 3 strangers also got a yes, in 7 the function said no, and none crashed ([every case](results/why_stopped.csv)). Nearly every function compares one number, such as R2, with a cut-off that the agent guessed. [`ranked.py`](ranked.py) drops the cut-off. The function returns the number, and the claim stands if the person's own signal scores higher than all 20 strangers on the same rows. With nothing to find, that happens once in 21 times.
+Why did the first outside check stop 32 of 40 true links? In 25 cases more than 3 strangers also got a yes, in 7 the function said no, and none crashed ([every case](results/why_stopped.csv)). Two things were wrong:
 
-| | True links kept | False claims |
-|---|---|---|
-| *Old tables, used to develop it* | | |
-| Version one, one driver | 8 of 40 | 0 of 40 |
-| Version two, one driver | 14 of 40 | 0 of 40 |
-| Version two, five drivers | 88% | 1% |
-| *35 new recordings, run once* | | |
-| Version one, one driver | 4% (1 to 7) | 0% (0 to 1) |
-| Version two, one driver | 18% (4 to 35) | 1% (0 to 5) |
-| **Version two, five drivers** | **40% (16 to 73)** | **2% (0 to 11)** |
+1. **The cut-off.** Nearly every function compares one number, such as R2, with a cut-off that the agent guessed. In version two ([`ranked.py`](ranked.py)) the function returns the number, and the driver's own brain has to score higher than the strangers' on the same rows.
+2. **The question.** The tables hold the reaction time averaged over 90 seconds, a common label for drowsiness. That average moves so slowly that strangers' brains seem to follow it too. Version three ([`sharper.py`](sharper.py)) asks about each single reaction, and compares with every stranger there is instead of 20. At most 5% of them may do as well.
 
-![Share of true links kept for one to eight drivers in a case](figures/fig5_ranked.png)
+| One driver's data | Version one | Version two | Version three |
+|---|---|---|---|
+| Old tables, used to develop it: true links kept | 8 of 40 | 14 of 40 | **34 of 40** |
+| Old tables: false claims | 0 of 40 | 0 of 40 | 0 of 40 |
+| 35 new recordings, run once: true links kept | 4% (2 to 6) | 18% (5 to 34) | **45% (30 to 60)** |
+| 35 new recordings: false claims | 0% (0 to 1) | 1% (0 to 4) | 0% (0 to 0) |
 
-The rules were committed [before the run on the new recordings](https://github.com/switchrao777/test-the-test/commit/318fa33), which no agent had seen. Both versions judge the same 80 functions there, on drivers the functions were not written for. That is harder for version one, whose cut-offs were guessed for one table. On the old tables the rows for one driver use the table that each function was written for. Ranges are 95% intervals from resampling people.
+![Share of true links kept for one to five drivers in a case](figures/fig5_outside.png)
 
-By the rule set beforehand version two is better: with one driver it keeps 15 points more (2 to 28), and false claims stay at 1 to 2%. But the old tables had promised more. The prediction was about 30% with one driver and more than 80% with five. In the new recordings the link is strong in about six of the 19 people and weak or absent in the rest, and a link that is not there cannot be kept.
+The rules for version three were committed [before the run on the new recordings](https://github.com/switchrao777/test-the-test/commit/0fa820f). All versions judge the same 80 functions there, on drivers the functions were not written for. That is hard on version one, whose cut-offs were guessed for one table, and fair between versions two and three. On the old tables each function judges the driver it was written for. Ranges are 95% intervals from resampling people.
 
-One comparison is missing: both versions on functions that agents write for the new recordings themselves. The rules (number 9 in [`ranked.py`](ranked.py)) and the code are there, but it has not been run.
+By the rule set beforehand version three is better: with one driver it keeps 26 points more than version two (11 to 42). With two, three and five drivers in a case it keeps 67, 84 and 95%. Of the 2,800 false claims (80 functions on 35 recordings, one driver each) one got through.
+
+The prediction, from the old recordings, was about 60% with one driver and at least 90% with five. So one driver came out lower than expected (45%) and five came out at 95%. The old tables had flattered it, as they had for version two. What is still missed comes mostly from a few people: for five of the 19 drivers it keeps less than 20%. Leaving out drivers whose reactions hardly vary changes little here: that is one recording of 35, and the share kept with one driver becomes 48% (33 to 63).
+
+A second program, written separately, finds the same strangers. With plain R2 in place of the functions that the agents wrote it keeps 20 of the 35 recordings.
+
+The new recordings are not untouched: they were used once for version two and on 24 December for the false alarm rates of the usual tests. Nothing in version three was tuned on them. One comparison is missing: all versions on functions that agents write for the new recordings themselves. The rules (number 9 in [`ranked.py`](ranked.py)) and the code are there, but it has not been run.
 
 ### Earlier versions
 
@@ -218,7 +221,7 @@ One comparison is missing: both versions on functions that agents write for the 
 ./.venv/bin/python wrong_brain/stress.py
 ./.venv/bin/python what_gets_past.py drivers data
 ./.venv/bin/python own_vs_stranger.py mouse ridge
-./.venv/bin/python ranked.py old                 # version two of the outside check, needs macOS for the sandbox
+./.venv/bin/python sharper.py new --read         # version three of the outside check. Without --read it runs all 80 functions again, on macOS
 ./run_gemini.sh                                  # asks for your own Gemini key and does not save it
 ```
 
@@ -229,6 +232,7 @@ One comparison is missing: both versions on functions that agents write for the 
 - Three kinds of recording and five tables. The driving study's later sessions come from 19 of the same 27 drivers.
 - The agents are two small Gemini models. Two larger ones (3.8 Flash and 4 Hydrogen) and the agents on everyday tables were started, but the free tier stopped them after one to seven runs. They are not counted, and they are in [`results/unfinished/`](results/unfinished).
 - A true link here means that the brain is the driver's own. Some recordings may have no link to find, so the share of true links kept is probably understated.
+- The public driving data holds one recording twice, under two driver names (s04 and s05). Leaving one out changes no false alarm rate above by more than 2 points and no result of the agents. Version three counts it once.
 - The rank version of the fix was chosen after seeing false alarm rates on the driving and wristband data. The mouse data, LaBraM and BIOT came after it was fixed.
 - The check needs recordings from several individuals over a comparable stretch of time. It finds only what is specific to an individual.
 - Training on other drivers and testing on a new one holds up: a stranger's brain scores 52 to 56% there, where chance is 50%.
