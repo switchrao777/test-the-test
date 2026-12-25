@@ -167,7 +167,7 @@ async def ask(pmcid, model=None):
 
     import harness
     paper, tokens, began = Paper(pmcid), [0, 0], time.time()
-    agent = LlmAgent(name="reader", model=model or harness.gemini(), instruction=RULES, tools=paper.tools(), before_tool_callback=paper.gate)
+    agent = LlmAgent(name="reader", model=model or harness.gemini(45), instruction=RULES, tools=paper.tools(), before_tool_callback=paper.gate)
     await harness.talk(agent, "How was the model in this paper tested?", lambda e: paper.answer, tokens, limit=12, patience=240)
     said, quote = paper.answer or ("gave no answer", "")
     return {"pmcid": pmcid, "same individuals": said, "quote": quote, "blocked": paper.blocked, "tokens_in": tokens[0], "tokens_out": tokens[1],

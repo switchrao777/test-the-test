@@ -25,15 +25,15 @@ MODEL = os.environ.get("MODEL", "gemini-4-hydrogen")
 FIELDS = ("seed", "mode", "truth", "outcome", "blocked", "tested_its_test", "calls", "model", "tokens_in", "tokens_out")
 
 
-def gemini():
-    """Waits and tries again when the key's rate limit is hit."""
-    return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(
+def gemini(seconds=180):
+    """Waits and tries again when the key's rate limit is hit, and when a request has had no answer for so many seconds."""
+    return Gemini(model=MODEL, client_kwargs={"http_options": types.HttpOptions(timeout=1000 * seconds)}, retry_options=types.HttpRetryOptions(
         attempts=6, initial_delay=4, max_delay=60, http_status_codes=[429, 500, 502, 503, 504]))
 
 
 async def talk(agent, message, each, tokens, limit=20, patience=900):
     """Runs one agent on one message. Stops when each(event) returns something true, or at the step limit.
-    A request can hang without an error, so after so many seconds of patience it raises TimeoutError, and the case is run again."""
+    After so many seconds of patience it raises TimeoutError, and the case is run again."""
     runner = InMemoryRunner(agent=agent, app_name="test_the_test")
     session = await runner.session_service.create_session(app_name="test_the_test", user_id="bench")
     ask = types.Content(role="user", parts=[types.Part(text=message)])
