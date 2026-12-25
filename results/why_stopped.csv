@@ -1,0 +1,41 @@
+model,table,first_version,strangers_with_a_yes_of_20,place_among_21,second_version
+gemini-3.1-flash-lite,0,kept,0,1,kept
+gemini-3.1-flash-lite,2,too many strangers got a yes,8,1,kept
+gemini-3.1-flash-lite,4,too many strangers got a yes,5,1,kept
+gemini-3.1-flash-lite,6,too many strangers got a yes,14,1,kept
+gemini-3.1-flash-lite,8,too many strangers got a yes,5,2,stopped
+gemini-3.1-flash-lite,10,too many strangers got a yes,9,4,stopped
+gemini-3.1-flash-lite,12,the function said no,0,11,stopped
+gemini-3.1-flash-lite,14,too many strangers got a yes,20,5,stopped
+gemini-3.1-flash-lite,16,too many strangers got a yes,5,5,stopped
+gemini-3.1-flash-lite,18,the function said no,0,6,stopped
+gemini-3.1-flash-lite,20,too many strangers got a yes,13,3,stopped
+gemini-3.1-flash-lite,22,too many strangers got a yes,17,1,kept
+gemini-3.1-flash-lite,24,kept,1,2,stopped
+gemini-3.1-flash-lite,26,too many strangers got a yes,8,1,kept
+gemini-3.1-flash-lite,28,too many strangers got a yes,15,5,stopped
+gemini-3.1-flash-lite,30,kept,1,2,stopped
+gemini-3.1-flash-lite,32,kept,3,1,kept
+gemini-3.1-flash-lite,34,the function said no,0,17,stopped
+gemini-3.1-flash-lite,36,too many strangers got a yes,8,3,stopped
+gemini-3.1-flash-lite,38,too many strangers got a yes,14,10,stopped
+gemini-3.5-flash-lite,0,kept,0,1,kept
+gemini-3.5-flash-lite,2,kept,2,1,kept
+gemini-3.5-flash-lite,4,the function said no,0,1,kept
+gemini-3.5-flash-lite,6,too many strangers got a yes,16,1,kept
+gemini-3.5-flash-lite,8,too many strangers got a yes,9,5,stopped
+gemini-3.5-flash-lite,10,too many strangers got a yes,14,3,stopped
+gemini-3.5-flash-lite,12,too many strangers got a yes,15,11,stopped
+gemini-3.5-flash-lite,14,too many strangers got a yes,10,5,stopped
+gemini-3.5-flash-lite,16,kept,3,2,stopped
+gemini-3.5-flash-lite,18,too many strangers got a yes,12,9,stopped
+gemini-3.5-flash-lite,20,too many strangers got a yes,15,3,stopped
+gemini-3.5-flash-lite,22,too many strangers got a yes,17,1,kept
+gemini-3.5-flash-lite,24,too many strangers got a yes,10,2,stopped
+gemini-3.5-flash-lite,26,too many strangers got a yes,13,1,kept
+gemini-3.5-flash-lite,28,the function said no,0,5,stopped
+gemini-3.5-flash-lite,30,the function said no,0,1,kept
+gemini-3.5-flash-lite,32,kept,0,3,stopped
+gemini-3.5-flash-lite,34,the function said no,0,17,stopped
+gemini-3.5-flash-lite,36,too many strangers got a yes,6,4,stopped
+gemini-3.5-flash-lite,38,too many strangers got a yes,14,10,stopped

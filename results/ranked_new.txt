@@ -1,0 +1,7 @@
+  80 functions, 35 recordings of 19 people. Percent of cases with a yes, and 95% ranges from resampling people
+  drivers     true links kept: first      second version              gain     false claims: first      second version
+  1                         4% (1-7)          18% (4-35)   +15 (+2 to +28)                0% (0-1)            1% (0-5)
+  2                         0% (0-2)          21% (7-40)   +21 (+6 to +39)                0% (0-0)            2% (0-8)
+  3                         1% (0-3)          28% (9-51)   +27 (+8 to +49)                0% (0-0)            2% (0-9)
+  5                         1% (0-2)         40% (16-73)  +40 (+16 to +72)                0% (0-0)           2% (0-11)
+  8                         0% (0-1)         57% (20-88)  +57 (+20 to +88)                0% (0-0)           1% (0-16)

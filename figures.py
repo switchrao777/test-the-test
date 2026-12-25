@@ -222,6 +222,33 @@ def checks_figure():
     save(fig, "fig4_checks")
 
 
+def ranked_figure(which="new"):
+    """True links kept and false claims for more and more drivers in a case, by the second version of the outside check."""
+    number = r"(\d+)% \((\d+)-(\d+)\)"
+    rows = re.findall(rf"^\s+(\d+)\s+{number}\s+{number}\s+\S+ \(.*?\)\s+{number}\s+{number}", (R / f"ranked_{which}.txt").read_text(), re.M)
+    v = np.array(rows, float).T
+    k, first, second, alarm = v[0], v[1], v[4:7], v[10]
+    fig, ax = plt.subplots(figsize=(5.5, 3.5))
+    ax.fill_between(k, second[1], second[2], color=BLUE, alpha=0.13, lw=0)
+    ax.axhline(5, color="#9a9a9a", lw=0.9, ls=(0, (4, 3)), zorder=1)
+    ax.plot(k, second[0], "-o", color=BLUE, lw=1.8, ms=6.5, zorder=3, clip_on=False, label="Version two: true links kept")
+    ax.plot(k, alarm, "-o", color=BLUE, mfc="white", mew=1.4, lw=1.8, ms=6.5, zorder=3, clip_on=False, label="Version two: false claims")
+    ax.plot(k[:1] - 0.28, first[:1], "D", color=ORANGE, ms=7, zorder=4, clip_on=False, label="Version one: true links kept")
+    for x, y in zip(k, second[0]):
+        ax.annotate(f"{y:.0f}%", (x, y), (0, 9), textcoords="offset points", ha="center", color=INK)
+    ax.annotate(f"{first[0]:.0f}%", (k[0] - 0.28, first[0]), (0, 9), textcoords="offset points", ha="center", color=INK)
+    ax.annotate("5% false alarms allowed", (k[-1], 5), (0, 5), textcoords="offset points", ha="right", fontsize=8, color=SOFT)
+    ax.set(xlim=(0.4, 8.3), ylim=(0, 106), xticks=k, yticks=range(0, 101, 25), xlabel="Drivers in one case")
+    ax.set_xticklabels([f"{x:.0f}" for x in k])
+    ax.set_yticklabels([f"{x}%" for x in range(0, 101, 25)])
+    ax.tick_params(axis="x", pad=6)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    clean(ax)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.005, 0.995), ncol=2, frameon=False, handletextpad=0.5, columnspacing=1.4, fontsize=8.5)
+    fig.subplots_adjust(left=0.095, right=0.975, top=0.83, bottom=0.145)
+    return fig
+
+
 def save(fig, name):
     out = HERE / "figures"
     out.mkdir(exist_ok=True)
@@ -236,3 +263,4 @@ if __name__ == "__main__":
     second_figure()
     drift_figure()
     checks_figure()
+    save(ranked_figure(), "fig5_ranked")

@@ -31,6 +31,7 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **726,098 rows** | joined into 86,096 correlations by one BigQuery query in 5.8 seconds, with the same numbers as DuckDB |
 | **26 of 30** | papers where hybrid retrieval puts the right passage in the top 5 (vectors alone 21, keywords alone 22) |
 | **16 to 0** | false claims by Gemini agents on 40 impossible cases once the check runs outside the agent (13 to 0 after the first 36). A reviewer agent only gets to 15. True links found also fall, from 35 to 8 of 40 |
+| **4% to 18%** | true links the outside check keeps on 35 recordings no agent had seen, once the agent hands in a score that is ranked against strangers. With five people per case 40%. False claims stay at 1 to 2%, see [version two](#version-two-keeps-more) |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34%. With Gemini in its place it had nothing to block, see [The agents](#the-agents) |
 
 Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 483 runs of Gemini agents with 13 million tokens.
@@ -54,6 +55,7 @@ flowchart LR
 | **Multi-agent evals** | Google ADK agents on the Gemini API: an analyst and a reviewer, six set-ups, every case used twice so the right answer is known | [`open_agent.py`](open_agent.py) |
 | **Guardrail callback** | ADK `before_tool_callback` blocks the final claim until the agent's own test has been shown able to say no | [`brain_agent.py`](brain_agent.py), [`agent.py`](agent.py) |
 | **Sandboxed code execution** | Code an agent hands in runs with no network, no access to your files and a time limit (macOS) | [`outside.py`](outside.py) |
+| **Ranking against strangers** | Version two of the outside check: the agent hands in a score, and the claim stands only if the person's own signal beats 20 strangers on the same rows | [`ranked.py`](ranked.py) |
 | **MCP server** | The check as a tool any agent can call, on your computer or over HTTP | [`mcp_server.py`](mcp_server.py), [`cloud_run/`](cloud_run/app.py) |
 | **A2A agent** | The check as an agent of its own over the Agent2Agent protocol. An analyst agent hands over its table and gets a verdict. No model behind it, so nobody can talk it into a yes | [`cloud_run/a2a_agent.py`](cloud_run/a2a_agent.py) |
 | **RAG with a citation gate** | Embeddings and BM25 merged by reciprocal rank fusion over 2,541 passages. An ADK agent answers from them, and an answer is blocked if its quote is not in the paper word for word | [`literature/ask.py`](literature/ask.py) |
@@ -62,7 +64,7 @@ flowchart LR
 | **Kubernetes** | Two copies behind a service, health checks, autoscaling, no root and a read-only disk. On every push GitHub Actions starts a fresh cluster, checks the answers, and kills a copy to see it replaced | [`k8s/app.yaml`](k8s/app.yaml) |
 | **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
 | **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
-| **Tests** | 21 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
+| **Tests** | 23 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py) |
 
 The rules of each experiment were committed before its first run (see the commit history), so results could not move the goal.
 
@@ -164,6 +166,29 @@ The fifth one exists because of what the first tables showed: an agent that runs
 
 Gemini 3.1 and 3.5 Flash-Lite together, 40 tables each. Every answer is in [`results/open_agent_answers.csv`](results/open_agent_answers.csv). The newer model claims more of everything: 12 of 20 strangers against 4, and 20 of 20 true links against 15. A reviewer agent stops almost nothing, and a self-check on shuffled data does not help either: on shuffled data alone the agents say yes in only 5 of 80 tables, so that check looks clean while the false claims stay. The outside check stops all of them, once because the function handed in crashed. Its price is high: with one driver at a time there is often too little data to tell, and most true links are missed too.
 
+### Version two keeps more
+
+Why did the outside check stop 32 of 40 true links? In 25 cases more than 3 strangers also got a yes, in 7 the function said no, and none crashed ([every case](results/why_stopped.csv)). Nearly every function compares one number, such as R2, with a cut-off that the agent guessed. [`ranked.py`](ranked.py) drops the cut-off. The function returns the number, and the claim stands if the person's own signal scores higher than all 20 strangers on the same rows. With nothing to find, that happens once in 21 times.
+
+| | True links kept | False claims |
+|---|---|---|
+| *Old tables, used to develop it* | | |
+| Version one, one driver | 8 of 40 | 0 of 40 |
+| Version two, one driver | 14 of 40 | 0 of 40 |
+| Version two, five drivers | 88% | 1% |
+| *35 new recordings, run once* | | |
+| Version one, one driver | 4% (1 to 7) | 0% (0 to 1) |
+| Version two, one driver | 18% (4 to 35) | 1% (0 to 5) |
+| **Version two, five drivers** | **40% (16 to 73)** | **2% (0 to 11)** |
+
+![Share of true links kept for one to eight drivers in a case](figures/fig5_ranked.png)
+
+The rules were committed [before the run on the new recordings](https://github.com/switchrao777/test-the-test/commit/318fa33), which no agent had seen. Both versions judge the same 80 functions there, on drivers the functions were not written for. That is harder for version one, whose cut-offs were guessed for one table. On the old tables the rows for one driver use the table that each function was written for. Ranges are 95% intervals from resampling people.
+
+By the rule set beforehand version two is better: with one driver it keeps 15 points more (2 to 28), and false claims stay at 1 to 2%. But the old tables had promised more. The prediction was about 30% with one driver and more than 80% with five. In the new recordings the link is strong in about six of the 19 people and weak or absent in the rest, and a link that is not there cannot be kept.
+
+### Earlier versions
+
 [`brain_agent.py`](brain_agent.py) and [`agent.py`](agent.py) are earlier versions with fixed tools and the guardrail callback. With simple scripted workers, claims about a stranger's brain fall from 82% to 7% on the 90 s average. True claims also fall, from 100% to 34%, because the stricter test has less power. With Gemini 3.5 Flash-Lite in the worker's place the guardrail never had to step in. Given a short list of tests, the agent ran the sound one by itself in 58 of 60 runs: 2 of 10 false claims without the guardrail, 1 of 10 with it, and 2 of 10 true links either way ([every run](results/brain_agent_90_s_average_gemini-3.5-flash-lite.csv)).
 
 ## Retrieval over papers
@@ -179,6 +204,7 @@ Gemini 3.1 and 3.5 Flash-Lite together, 40 tables each. Every answer is in [`res
 ./.venv/bin/python wrong_brain/stress.py
 ./.venv/bin/python what_gets_past.py drivers data
 ./.venv/bin/python own_vs_stranger.py mouse ridge
+./.venv/bin/python ranked.py old                 # version two of the outside check, needs macOS for the sandbox
 ./run_gemini.sh                                  # asks for your own Gemini key and does not save it
 ```
 
@@ -187,6 +213,7 @@ Gemini 3.1 and 3.5 Flash-Lite together, 40 tables each. Every answer is in [`res
 ## Limits
 
 - Three kinds of recording and five tables. The driving study's later sessions come from 19 of the same 27 drivers.
+- A true link here means that the brain is the driver's own. Some recordings may have no link to find, so the share of true links kept is probably understated.
 - The rank version of the fix was chosen after seeing false alarm rates on the driving and wristband data. The mouse data, LaBraM and BIOT came after it was fixed.
 - The check needs recordings from several individuals over a comparable stretch of time. It finds only what is specific to an individual.
 - Training on other drivers and testing on a new one holds up: a stranger's brain scores 52 to 56% there, where chance is 50%.
