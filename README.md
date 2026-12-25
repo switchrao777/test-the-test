@@ -33,6 +33,8 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **13 to 0** | false claims by Gemini agents on 36 impossible cases once the check runs outside the agent. A reviewer agent only gets to 12. True links found also fall, from 32 to 8 of 37 |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34% |
 
+Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 391 runs of Gemini agents with 12 million tokens so far.
+
 ## How it works
 
 ```mermaid
