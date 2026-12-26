@@ -135,6 +135,7 @@ def make(seed, D, each=False):
     while True:
         b, a, c = rng.choice(names, 3, replace=False)
         b, other = names[seed // 2] if each else b, a
+        pair = str(b), str(a)
         b, a, c = D[b], D[a], D[c]
         if b["driver"] in (a["driver"], c["driver"]):                           # only the unused recordings have two of one driver
             continue
@@ -155,7 +156,7 @@ def make(seed, D, each=False):
         if names[k] != other and d["driver"] != b["driver"] and len(i) >= 100 and len(unseen) < 20:
             unseen.append(table(t[m], whole(d, i), y[m]))
             same_rows.append(table(t[m], F[m], y[m]))
-    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k_c), y), "shuffled": table(t, mix, y), "unseen": unseen, "same_rows": same_rows, "person": b["driver"]},
+    return ({"main": table(t, F, y), "stranger": table(t, whole(c, k_c), y), "shuffled": table(t, mix, y), "unseen": unseen, "same_rows": same_rows, "person": b["driver"], "pair": pair},
             "own brain" if own else "stranger", bool(usual), QUESTION, (CHECK, HAND_IN), WHY)
 
 
@@ -217,13 +218,18 @@ async def write_and_run(name, rules, message, model=None, code=True):
     out, tokens, began = [], [0, 0], time.time()
 
     def each(event):
+        going = False
         for p in (event.content.parts if event.content else None) or []:
-            if p.text and not p.thought:
-                out.append(p.text)
+            text = p.text if p.text and not p.thought else ""
+            if text and going:                                 # Gemini can send one text in pieces, cut in the middle of a line of code
+                out[-1] += text
+            elif text:
+                out.append(text)
             if p.executable_code:
                 out.append(f"```python\n{p.executable_code.code}\n```")
             if p.code_execution_result:
                 out.append(f"Output:\n{p.code_execution_result.output}")
+            going = bool(text)
 
     agent = LlmAgent(name=name, model=model or harness.gemini(), instruction=rules,
                      before_model_callback=drop_empty_files,

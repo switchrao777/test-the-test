@@ -42,6 +42,7 @@ Rules, written down on 25 Dec 2026 after development on the 40 old tables, and b
      the 40 old tables first, only to find bugs. Nothing in this rule changes after the results of rule 8 are in.
 """
 import argparse
+import ast
 import csv
 import json
 from collections import Counter
@@ -56,6 +57,7 @@ import outside
 HERE = Path(__file__).resolve().parent
 SIZES = (1, 2, 3, 5, 8)
 FIELDS = ("model", "table", "truth", "seen", "person", "recording", "yes_own", "yes_stranger", "yes_unseen", "place_own", "place_stranger")
+A_NO = {"analyse": {"yes_own": 0, "yes_stranger": 0, "yes_unseen": 0}, "score": {"place_own": 21, "place_stranger": 21}}
 
 
 def why():
@@ -96,13 +98,26 @@ def judge(f, P, last=False):
     return out
 
 
+def mend(code):
+    """During the fresh run open_agent.py put a blank line wherever Gemini had sent one text in two pieces, even in the middle of a line
+    of code. A function that Python cannot read gets that blank line taken out again, if there is only one that helps."""
+    def reads(c):
+        try:
+            return bool(ast.parse(c))
+        except SyntaxError:
+            return False
+    whole = [] if reads(code) else [c for i in range(len(code)) if code[i:i + 2] == "\n\n" and reads(c := code[:i] + code[i + 2:])]
+    return whole[0] if len(whole) == 1 else code
+
+
 def functions(which, P):
     if which != "fresh":
         return json.load(open(HERE / "results" / "handed_in_functions.json"))
     from open_agent import function
     rows = [r for f in sorted((HERE / "results").glob("open_agent_new_outside_ranked_*.jsonl")) for r in {r["seed"]: r for r in map(json.loads, open(f))}.values()]
-    return [{"model": r["model"], "table": r["seed"], "truth": r["truth"], "person": P[r["seed"] // 2]["person"],
-             "analyse": function(r["outside_text"]) or "", "score": function(r["ranked_text"], "score") or ""} for r in rows]
+    got = [{"model": r["model"], "table": r["seed"], "truth": r["truth"], "person": P[r["seed"] // 2]["person"],
+            "analyse": function(r["outside_text"]) or "", "score": function(r["ranked_text"], "score") or ""} for r in rows]
+    return [f | {k: mend(f[k]) for k in A_NO} | {"mended": " ".join(k for k in A_NO if mend(f[k]) != f[k])} for f in got]
 
 
 def run(which, share="0/1"):
@@ -117,9 +132,10 @@ def run(which, share="0/1"):
             said[i] = (said[i] or []) + got
     with open(HERE / "results" / f"ranked_{which}{f'_part{part}' * (of > 1)}.csv", "w", newline="") as out:
         w = csv.writer(out)
-        w.writerow(FIELDS)
+        more = ["mended"] * (which == "fresh")
+        w.writerow((*FIELDS, *more))
         for f, rows in zip(F, said):
-            w.writerows((f["model"], f["table"], f["truth"], f["person"], P[k]["person"], k, *map(int, r)) for k, r in enumerate(rows))
+            w.writerows((f["model"], f["table"], f["truth"], f["person"], P[k]["person"], k, *map(int, r), *(f[m] for m in more)) for k, r in enumerate(rows))
 
 
 def cases(rows, k, rng, draws):
@@ -152,8 +168,33 @@ def cases(rows, k, rng, draws):
     return middle, spread.T
 
 
+def own_table(rows, draws=2000):
+    """The same five numbers as in cases(), for each function on the table it was written for (one driver, rule 9)."""
+    q = {}
+    for r in rows:
+        if int(r["table"]) // 2 == int(r["recording"]):
+            side = "own" if r["truth"] == "own brain" else "stranger"
+            first = int(r[f"yes_{side}"]) and outside.stands(int(r["yes_unseen"]), 20)
+            q.setdefault(r["person"], np.zeros((2, 3)))[int(side == "stranger")] += first, int(r[f"place_{side}"]) == 1, 1
+
+    def share(pool):
+        (a, b, n), (c, d, m) = sum(q[p] for p in pool)
+        return 100 * np.array([a / n, c / m, b / n, d / m, (b - a) / n])
+    names, rng = sorted(q), np.random.default_rng(0)
+    return share(names), np.percentile([share([names[i] for i in rng.integers(len(names), size=len(names))]) for _ in range(draws)], [2.5, 97.5], axis=0).T
+
+
 def summary(which):
     rows = list(csv.DictReader(open(HERE / "results" / f"ranked_{which}.csv")))
+    if which == "fresh":
+        broken = {(r["model"], r["table"]) for r in rows if r["mended"]}
+        print(f"As run. {len(broken)} functions that our program had broken count as a no (see mend)")
+        show([r | {c: v for k in r["mended"].split() for c, v in A_NO[k].items()} for r in rows], which)
+        print("\nWith those functions as the agents wrote them")
+    show(rows, which)
+
+
+def show(rows, which):
     if which != "new":
         q = [r for r in rows if int(r["table"]) // 2 == int(r["recording"])]
         for truth, side in (("own brain", "own"), ("stranger", "stranger")):
@@ -163,11 +204,11 @@ def summary(which):
     print(f"  {len({(r['model'], r['table']) for r in rows})} functions, {len({r['recording'] for r in rows})} recordings of {len({r['person'] for r in rows})} people. "
           "Percent of cases with a yes, and 95% ranges from resampling people")
     print(f"  {'drivers':8s}{'true links kept: first':>26s}{'second version':>20s}{'gain':>18s}{'false claims: first':>24s}{'second version':>20s}")
-    for k in SIZES:
-        middle, spread = cases(rows, k, np.random.default_rng(k), 500)
+    for k in (*["own table"] * (which == "fresh"), *SIZES):
+        middle, spread = own_table(rows) if k == "own table" else cases(rows, k, np.random.default_rng(k), 500)
         cell = [f"{m:.0f}% ({lo:.0f}-{hi:.0f})" for m, (lo, hi) in zip(middle, spread)]
         gain = f"{middle[4]:+.0f} ({spread[4][0]:+.0f} to {spread[4][1]:+.0f})"
-        print(f"  {k:<8d}{cell[0]:>26s}{cell[2]:>20s}{gain:>18s}{cell[1]:>24s}{cell[3]:>20s}", flush=True)
+        print(f"  {k!s:<9s}{cell[0]:>25s}{cell[2]:>20s}{gain:>18s}{cell[1]:>24s}{cell[3]:>20s}", flush=True)
 
 
 if __name__ == "__main__":

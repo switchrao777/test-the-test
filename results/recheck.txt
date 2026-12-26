@@ -33,4 +33,4 @@
    Verdicts of the outside check (first version) that change without the copy: 0 of the 55 that saw it
 4. Impossible pairs: 42,484 with people and mice (all models, time only, random numbers) + 2,856 with everyday tables = 45,340
    Fitted models: 34,494 ridge tests x 600 versions of the outcome x 5 folds = 103,482,000
-   Runs of Gemini agents: 423 that write their own code + 60 with fixed tools = 483, 13,181,769 tokens
+   Runs of Gemini agents: 703 that write their own code + 60 with fixed tools = 763, 20,229,330 tokens

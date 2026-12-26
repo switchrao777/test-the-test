@@ -130,9 +130,9 @@ def without_the_copy():
     print(f"   Verdicts of the outside check (first version) that change without the copy: {changed} of the {looked} that saw it")
 
 
-def agents():
+def agents(name="open_agent"):
     for model in ("3.1", "3.5"):
-        with open(HERE / "results" / f"open_agent_gemini-{model}-flash-lite.jsonl") as f:
+        with open(HERE / "results" / f"{name}_gemini-{model}-flash-lite.jsonl") as f:
             yield from map(json.loads, f)
 
 
@@ -145,7 +145,7 @@ def totals():
     weeks = sum(r["a"] != r["b"] for f in (HERE / "results").glob("checks_weeks_*.csv") for r in rows(f.name))
     print(f"4. Impossible pairs: {pairs:,} with people and mice (all models, time only, random numbers) + {weeks:,} with everyday tables = {pairs + weeks:,}\n"
           f"   Fitted models: {ridge:,} ridge tests x 600 versions of the outcome x 5 folds = {ridge * 3000:,}")
-    free = [x for r in agents() for x in r["runs"].values()]
+    free = [x for name in ("open_agent", "open_agent_new_outside_ranked") for r in agents(name) for x in r["runs"].values()]
     fixed = rows("brain_agent_90_s_average_gemini-3.5-flash-lite.csv")
     tokens = sum(x[0] + x[1] for x in free) + sum(int(float(r["tokens_in"])) + int(float(r["tokens_out"])) for r in fixed)
     print(f"   Runs of Gemini agents: {len(free)} that write their own code + {len(fixed)} with fixed tools = {len(free) + len(fixed)}, {tokens:,} tokens")

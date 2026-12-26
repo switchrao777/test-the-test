@@ -34,7 +34,7 @@ This project grew out of my work on [hroc-ncan](https://github.com/switchrao777/
 | **45%** | true links that check keeps with one driver's data, on 35 later recordings no agent had seen, with 1 false claim in 2,800 tries. The version before kept 18%. With five drivers per case it keeps **95%**. See [Keeping the true links](#keeping-the-true-links) |
 | **82% to 7%** | false claims by a scripted agent once a guardrail makes it prove its test can say no. True claims also fall, from 100% to 34%. With Gemini in its place it had nothing to block, see [The agents](#the-agents) |
 
-Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 483 runs of Gemini agents with 13 million tokens ([how they add up](results/recheck.txt)).
+Behind these numbers: 45,340 tests on impossible pairs, more than 100 million fitted models (34,494 ridge tests, each against 600 shuffled or shifted versions of the outcome in five folds, solved in batches), and 763 runs of Gemini agents with 20 million tokens ([how they add up](results/recheck.txt)).
 
 ## How it works
 
@@ -65,7 +65,7 @@ flowchart LR
 | **Kubernetes** | Two copies behind a service, health checks, autoscaling, no root and a read-only disk. On every push GitHub Actions starts a fresh cluster, checks the answers, and kills a copy to see it replaced | [`k8s/app.yaml`](k8s/app.yaml) |
 | **Foundation models** | CBraMod, LaBraM and BIOT in PyTorch, frozen, plus a small network trained from scratch | [`wrong_brain/`](wrong_brain) |
 | **Observability and reliability** | Tokens, cost and latency per run, retries with backoff, step limits, runs that resume where they stopped | [`harness.py`](harness.py), [`open_agent.py`](open_agent.py) |
-| **Tests** | 56 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py), [`test_errors.py`](test_errors.py), [`test_plugin.py`](test_plugin.py) |
+| **Tests** | 57 tests that need no API key, with scripted models in place of Gemini | [`test_all.py`](test_all.py), [`test_errors.py`](test_errors.py), [`test_plugin.py`](test_plugin.py) |
 
 The rules of each experiment were committed before its first run (see the commit history), so results could not move the goal.
 
@@ -207,7 +207,7 @@ The prediction, from the old recordings, was about 60% with one driver and at le
 
 A second program, written separately, finds the same strangers. With plain R2 in place of the functions that the agents wrote it keeps 20 of the 35 recordings ([`recheck.py`](recheck.py), [output](results/recheck.txt)).
 
-The new recordings are not untouched: they were used once for version two and on 24 December for the false alarm rates of the usual tests. Nothing in version three was tuned on them. One comparison is missing: all versions on functions that agents write for the new recordings themselves. The rules (number 9 in [`ranked.py`](ranked.py)) and the code are there, but it has not been run.
+The new recordings are not untouched: they were used once for version two and on 24 December for the false alarm rates of the usual tests. Nothing in version three was tuned on them. One comparison is still open: all versions on functions that agents write for the new recordings themselves. Both Gemini models have now written them (280 runs, in [`results/`](results)), and they are being scored by rules fixed beforehand: number 9 in [`ranked.py`](ranked.py) for the first two versions and number 12 in [`sharper.py`](sharper.py) for the third.
 
 ### Earlier versions
 

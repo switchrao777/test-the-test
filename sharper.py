@@ -2,6 +2,7 @@
 
     python sharper.py old      # development: the 40 tables the agents were given
     python sharper.py new      # the test, run once: 35 recordings that no agent had seen
+    python sharper.py fresh    # the same recordings with functions that agents wrote for them (rule 12)
 
 With one driver, the second version (ranked.py) keeps few true links: 14 of 40 on the old tables, 18% on the new recordings. The
 averaging is to blame. Its tables hold the reaction time averaged over the last 90 seconds, a common label for drowsiness. That
@@ -37,6 +38,12 @@ Rules, written down on 25 Dec 2026 after that, and before anything here was run 
      (own_vs_stranger.py: the own signal wins for 17 of 19 people, single reactions), and the test of the second version this
      morning. Nothing in this check was tuned on them.
  11. The public data has one recording twice, as s04_051130m and as s05_051120m. Here it counts once.
+ 12. Added on 25 Dec in the evening, when the results of rule 9 in ranked.py were in (the first two versions with functions that agents
+     wrote for the new recordings), and before anything here was run with those functions: fresh. The same check and the same recordings
+     with those 140 scores, as the agents wrote them (ranked.mend). One driver is the recording that a function was written for, with
+     the brain that the agent saw: the driver's own or the stranger's. Several drivers are other people's recordings, as in rule 5.
+     Prediction: with one driver it keeps about half of the true links, with five at least 90%, and false claims are 5% or less for any
+     number of drivers. It is run once, and reported whatever comes out.
 """
 import argparse
 import csv
@@ -73,6 +80,8 @@ def recordings(which):
         return D, cases
     new = o.load("confirm")
     D |= new
+    if which == "fresh":                                         # the strangers that the agents saw
+        return D, [o.make(2 * k, new, each=True)[0]["pair"] for k in range(len(new))]
     cases = []
     for k, b in enumerate(new):
         far = [a for a in D if D[a]["driver"] != D[b]["driver"] and a != COPY and len(o.match(D[a]["t"], D[b]["t"])[0]) >= LEAST]
@@ -120,9 +129,13 @@ def run(which, workers=8):
     P = [(tables(D, b, b), tables(D, b, a)) for b, a in cases]
     varies = [np.quantile(D[b]["rt"], 0.9) / np.median(D[b]["rt"]) for b, _ in cases]
     F = json.load(open(HERE / "results" / "handed_in_functions.json"))
+    if which == "fresh":
+        import ranked
+        F = ranked.functions(which, [{"person": D[b]["driver"]} for b, _ in cases])
     f = HERE / "results" / f"sharper_{which}.csv"
     done = {(r["model"], r["table"], r["recording"]) for r in csv.DictReader(open(f))} if f.exists() else set()
     left = [(k, i) for k in range(len(P)) for i in range(len(F)) if (F[i]["model"], str(F[i]["table"]), str(k)) not in done]
+    left.sort(key=lambda j: which == "fresh" and F[j[1]]["table"] // 2 != j[0])               # first the recording that a function was written for
     with open(f, "a", newline="") as out, ThreadPoolExecutor(workers) as ex:
         w = csv.writer(out)
         if not done:
@@ -149,6 +162,21 @@ def one_driver(rows, pool):
         got.append(np.mean([np.mean([r["yes"] for r in Q[p]], 0) for p in pool if p != seen and p in Q], 0))
     m = 100 * np.mean(got, 0)
     return np.append(m, m[2] - m[1])
+
+
+def own_table(every):
+    """The same seven numbers as in one_driver(), for each function on the recording it was written for (rule 12)."""
+    q = {}
+    for r in every:
+        if int(r["table"]) // 2 == int(r["recording"]):
+            far = r["truth"] == "stranger"
+            q.setdefault(r["person"], np.zeros((2, 4)))[int(far)] += *r["yes"][3 * far:3 * far + 3], 1
+
+    def share(pool):
+        a, b = sum(q[p] for p in pool)
+        return 100 * np.array([*a[:3] / a[3], *b[:3] / b[3], (a[2] - a[1]) / a[3]])
+    names, rng = sorted(q), np.random.default_rng(0)
+    return share(names), *np.percentile([share([names[i] for i in rng.integers(len(names), size=len(names))]) for _ in range(2000)], [2.5, 97.5], axis=0)
 
 
 def several(rows, k, pool, draws, rng):
@@ -180,11 +208,18 @@ def summary(which):
     rows = read(which)
     every = [r for Q in rows.values() for q in Q.values() for r in q]
     print(f"  {len(rows)} functions, {len({r['recording'] for r in every})} recordings of {len({r['person'] for r in every})} people")
-    if which == "old":
+    if which != "new":
         for truth, side, at in (("own brain", "own", 0), ("stranger", "stranger", 3)):
             t = [r["yes"] for r in every if int(r["table"]) // 2 == int(r["recording"]) and r["truth"] == truth]
             print(f"  each function on the driver it was written for, {truth:9s}: yes in {' / '.join(str(sum(y[at + v] for y in t)) for v in range(3))} of {len(t)} (first / second / third version)")
     print("  Percent of cases with a yes, and 95% ranges from resampling people")
+    if which == "fresh":
+        m, lo, hi = own_table(every)
+        cell = lambda i: f"{m[i]:3.0f}% ({lo[i]:.0f}-{hi[i]:.0f})"
+        print("  each function on the recording it was written for")
+        for v, version in enumerate(("first", "second", "third")):
+            print(f"    one driver, {version:6s} version: true links kept {cell(v)}, false claims {cell(3 + v)}")
+        print(f"    gain of the third over the second: {m[6]:+.0f} ({lo[6]:+.0f} to {hi[6]:+.0f})", flush=True)
     for name, keep in (("all recordings", 0), (f"slowest tenth of the reactions at least {VARIES} x the median", VARIES)):
         part = {f: {p: q for p, q in ((p, [r for r in q if float(r["varies"]) >= keep]) for p, q in Q.items()) if q} for f, Q in rows.items()}
         people = sorted({p for Q in part.values() for p in Q})
@@ -204,7 +239,7 @@ def summary(which):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("old", "new"))
+    ap.add_argument("what", choices=("old", "new", "fresh"))
     ap.add_argument("--read", action="store_true", help="only print the summary of the saved results")
     a = ap.parse_args()
     if not a.read:

@@ -166,6 +166,28 @@ def test_an_analysis_that_says_yes_to_strangers_is_stopped_from_outside():
     assert got["nothing"]["outside"] == "gave no answer"
 
 
+class InPieces(Says):
+    """Sends its text in two pieces, cut in the middle of a line of code, then runs some code and says one more thing."""
+
+    async def generate_content_async(self, llm_request, stream=False):
+        cut = self.text.index("from ") + 4
+        yield LlmResponse(content=types.Content(role="model", parts=[
+            types.Part(text=self.text[:cut]), types.Part(text=self.text[cut:]),
+            types.Part(executable_code=types.ExecutableCode(code="1 + 1", language="PYTHON")),
+            types.Part(code_execution_result=types.CodeExecutionResult(outcome="OUTCOME_OK", output="2")), types.Part(text="Done.")]))
+
+
+def test_a_function_that_comes_in_pieces_still_works():
+    import open_agent as o
+    import ranked
+    text, _ = asyncio.run(o.write_and_run("analyst", "rules", "go", model=InPieces(model="s", text=HASTY)))
+    assert text == HASTY + "\n\n```python\n1 + 1\n```\n\nOutput:\n2\n\nDone."
+    code = o.function(text)
+    broken = code.replace("from scipy", "from\n\n scipy")                              # how the program used to join the pieces
+    assert ranked.mend(broken) == ranked.mend(code) == code
+    assert ranked.mend("import (\n\nx = 1\n\ny = 2") == "import (\n\nx = 1\n\ny = 2"       # broken in another way: left as it is
+
+
 def test_a_place_among_strangers_is_wrong_5_percent_of_the_time_at_most():
     """No download needed. With nothing to find, every place from 1 to 21 is equally likely, for each driver."""
     import outside
