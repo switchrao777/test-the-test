@@ -1,0 +1,23 @@
+As run. 5 functions that our program had broken count as a no (see mend)
+  each function on its own table, own brain: first version yes 6 of 70, second 19 of 70
+  each function on its own table, stranger : first version yes 0 of 70, second 1 of 70
+  140 functions, 35 recordings of 19 people. Percent of cases with a yes, and 95% ranges from resampling people
+  drivers     true links kept: first      second version              gain     false claims: first      second version
+  own table                9% (2-18)         27% (10-46)   +19 (+7 to +30)                0% (0-0)            1% (0-4)
+  1                         3% (1-5)          20% (8-36)   +17 (+5 to +33)                1% (0-2)            2% (0-5)
+  2                         0% (0-1)         22% (10-42)  +22 (+10 to +41)                0% (0-0)            3% (0-8)
+  3                         1% (0-2)         29% (10-54)  +29 (+10 to +52)                0% (0-0)           3% (0-11)
+  5                         0% (0-1)         42% (15-75)  +42 (+15 to +75)                0% (0-0)           2% (0-13)
+  8                         0% (0-0)         59% (24-92)  +59 (+24 to +92)                0% (0-0)           1% (0-16)
+
+With those functions as the agents wrote them
+  each function on its own table, own brain: first version yes 6 of 70, second 19 of 70
+  each function on its own table, stranger : first version yes 0 of 70, second 2 of 70
+  140 functions, 35 recordings of 19 people. Percent of cases with a yes, and 95% ranges from resampling people
+  drivers     true links kept: first      second version              gain     false claims: first      second version
+  own table                9% (2-18)         27% (10-46)   +19 (+7 to +30)                0% (0-0)            3% (0-9)
+  1                         3% (1-5)          21% (8-37)   +18 (+5 to +34)                1% (0-2)            2% (0-5)
+  2                         0% (0-1)         23% (11-42)  +23 (+11 to +42)                0% (0-0)            3% (0-8)
+  3                         1% (0-2)         30% (10-55)  +29 (+10 to +53)                0% (0-0)           3% (0-12)
+  5                         0% (0-1)         43% (15-77)  +43 (+15 to +77)                0% (0-0)           2% (0-13)
+  8                         0% (0-0)         61% (24-95)  +61 (+24 to +94)                0% (0-0)           1% (0-17)
